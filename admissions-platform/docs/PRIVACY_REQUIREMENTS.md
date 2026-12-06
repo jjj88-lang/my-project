@@ -24,7 +24,9 @@ Most of the people this business serves are 14 to 18. Some families are outside 
 | Hashed IP address | Every form | Rate limiting and the audit log. The raw address is never stored | Nobody (a keyed hash) |
 | Audit log | The system | Security investigations | Administrators |
 
-**Not collected:** card numbers (Stripe holds them), Social Security numbers, immigration documents, home addresses, phone numbers, photographs of students, school transcripts as files, health information, family income. There are no file uploads. There are no analytics, advertising or tracking scripts and no third-party cookies.
+**Not collected:** card numbers (Stripe holds them), Social Security numbers, immigration documents, home addresses, families' phone numbers, photographs of students, school transcripts as files, health information, family income. There are no file uploads. There are no analytics, advertising or tracking scripts and no third-party cookies.
+
+**The founders' own details.** The site publishes, at the founders' request, one phone number and one cornell.edu address for each of them, with their school, program, test score and named honors. That is their choice about their own data and is the only personal contact information on the site. Nothing else from their résumés is published, and the résumés are not in this repository.
 
 **Never do:** sell or share student data for marketing; use a student's essays, scores or results in marketing without written consent (a parent's, for a minor); train any model on student work; put student work into outside tools that keep it.
 

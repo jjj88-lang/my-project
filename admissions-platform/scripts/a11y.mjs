@@ -13,7 +13,7 @@ const DEFAULT_PATHS = [
   "/en", "/zh", "/ko", "/en/about", "/en/founders", "/en/founders/justin-jeon", "/en/methodology", "/en/services", "/en/services/essay-coaching",
   "/en/pricing", "/en/how-it-works", "/en/parents", "/en/students", "/en/international", "/en/colleges", "/en/colleges/cornell", "/en/colleges/compare?c=cornell,ucla",
   "/en/tools", "/en/tools/readiness", "/en/tools/timeline", "/en/tools/score-planner", "/en/tools/checklist", "/en/resources", "/en/resources/sat-or-act",
-  "/en/faq", "/en/book", "/en/contact", "/en/legal/privacy", "/en/data-methodology", "/en/login", "/en/signup", "/en/forgot-password", "/en/checkout/single-session",
+  "/en/faq", "/en/book", "/en/contact", "/en/legal/privacy", "/en/data-methodology", "/en/photo-credits", "/en/login", "/en/signup", "/en/forgot-password", "/en/checkout/single-session",
 ];
 const args = process.argv.slice(2);
 const base = args[0] || "http://localhost:3100";

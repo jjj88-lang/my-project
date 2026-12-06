@@ -7,6 +7,7 @@ import { ContactMenu } from "./ContactMenu";
 import { Logo } from "./Logo";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileNav } from "./MobileNav";
+import { Island } from "./Island";
 
 export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const t = dict.site.nav;
@@ -54,10 +55,14 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
           <AccountLink signIn={signIn} dashboard={dashboard} className="hidden rounded-full px-2 py-2 text-[0.94rem] font-medium text-ink/75 hover:text-ink lg:block" />
           <div className="hidden md:block">
-            <ContactMenu
-              people={people}
-              labels={{ open: t.contact, title: c.title, body: c.body, call: c.call, email: c.email, form: c.form, book: t.bookShort }}
-              links={{ contact: href(locale, "/contact"), book: href(locale, "/book") }}
+            <Island
+              name="ContactMenu"
+              component={ContactMenu}
+              props={{
+                people,
+                labels: { open: t.contact, title: c.title, body: c.body, call: c.call, email: c.email, form: c.form, book: t.bookShort },
+                links: { contact: href(locale, "/contact"), book: href(locale, "/book") },
+              }}
             />
           </div>
           <Link
@@ -67,14 +72,18 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <span className="hidden md:max-lg:inline min-[1380px]:inline">{t.book}</span>
             <span className="md:max-lg:hidden min-[1380px]:hidden">{t.bookShort}</span>
           </Link>
-          <MobileNav
-            items={primary}
-            secondary={secondary}
-            account={{ signIn, dashboard }}
-            cta={{ href: href(locale, "/book"), label: t.book }}
-            labels={{ menu: t.menu, close: t.close }}
-            contact={{ title: c.title, people, call: c.call, email: c.email }}
-            footer={<LocaleSwitcher current={locale} label={t.language} />}
+          <Island
+            name="MobileNav"
+            component={MobileNav}
+            props={{
+              items: primary,
+              secondary,
+              account: { signIn, dashboard },
+              cta: { href: href(locale, "/book"), label: t.book },
+              labels: { menu: t.menu, close: t.close },
+              contact: { title: c.title, people, call: c.call, email: c.email },
+            }}
+            extra={{ footer: <LocaleSwitcher current={locale} label={t.language} /> }}
           />
         </div>
       </div>

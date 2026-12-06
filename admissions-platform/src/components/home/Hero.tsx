@@ -7,6 +7,7 @@ import { founders } from "@/data/founders";
 import { collegeBySlug } from "@/lib/colleges";
 import { photoBySlug } from "@/lib/photos";
 import { HeroGallery, type Slide } from "./HeroGallery";
+import { Island } from "@/components/site/Island";
 
 /** Cornell first (where the founders study), then other campuses from the College Explorer. */
 const GALLERY = ["cornell", "ucla", "michigan", "uc-berkeley", "georgia-tech", "unc-chapel-hill"];
@@ -64,7 +65,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </div>
 
         <div className="relative">
-          <HeroGallery slides={slides} label={t.galleryLabel} slideLabel={t.slide} creditHref={href(locale, "/photo-credits")} />
+          <Island name="HeroGallery" component={HeroGallery} props={{ slides, label: t.galleryLabel, slideLabel: t.slide, creditHref: href(locale, "/photo-credits") }} />
 
           {/* Who you will work with */}
           <Link

@@ -17,6 +17,7 @@ import { CostExplorer } from "./CostExplorer";
 import { FirstSessionPicker } from "./FirstSessionPicker";
 import { Journey } from "./Journey";
 import { ServiceTabs } from "./ServiceTabs";
+import { Island } from "@/components/site/Island";
 
 type P = { locale: Locale; dict: Dictionary };
 
@@ -164,7 +165,7 @@ export function FirstSessionSection({ locale, dict }: P) {
           <p className="mt-5 text-sm text-muted">{t.fine}</p>
         </div>
         <div className="reveal">
-          <FirstSessionPicker options={t.options} chooseLabel={t.chooseLabel} cta={t.cta} bookHref={href(locale, "/book")} />
+          <Island name="FirstSessionPicker" component={FirstSessionPicker} props={{ options: t.options, chooseLabel: t.chooseLabel, cta: t.cta, bookHref: href(locale, "/book") }} />
         </div>
       </div>
     </Section>
@@ -249,7 +250,11 @@ export function ServicesSection({ locale, dict }: P) {
           {t.cta}
         </ButtonLink>
       </div>
-      <ServiceTabs items={items} labels={{ tabs: t.tabsLabel, includes: t.includes, mentors: t.mentors, details: t.details, book: dict.site.nav.bookShort }} bookHref={href(locale, "/book")} />
+      <Island
+        name="ServiceTabs"
+        component={ServiceTabs}
+        props={{ items, labels: { tabs: t.tabsLabel, includes: t.includes, mentors: t.mentors, details: t.details, book: dict.site.nav.bookShort }, bookHref: href(locale, "/book") }}
+      />
     </Section>
   );
 }
@@ -259,7 +264,7 @@ export function JourneySection({ locale, dict }: P) {
   return (
     <Section tone="paper-2" labelledBy="home-journey">
       <SectionHead id="home-journey" eyebrow={t.eyebrow} title={t.title} body={t.body} />
-      <Journey stages={t.stages} oursLabel={t.oursLabel} cta={t.cta} ctaHref={href(locale, "/tools/timeline")} />
+      <Island name="Journey" component={Journey} props={{ stages: t.stages, oursLabel: t.oursLabel, cta: t.cta, ctaHref: href(locale, "/tools/timeline") }} />
     </Section>
   );
 }
@@ -321,21 +326,25 @@ export function MapSection({ locale, dict }: P) {
           </ButtonLink>
         </div>
       </div>
-      <CollegeMap
-        colleges={list}
-        labels={{
-          map: fmt(t.mapLabel, { count: colleges.length }),
-          region: t.regionLabel,
-          regions: t.regions,
-          filter: dict.colleges.explorer.filterLabel,
-          filters: { all: f.all, ivy: f.ivy, public: f.public, private: f.private, "liberal-arts": f["liberal-arts"] },
-          list: t.listLabel,
-          profile: t.profile,
+      <Island
+        name="CollegeMap"
+        component={CollegeMap}
+        props={{
+          colleges: list,
+          labels: {
+            map: fmt(t.mapLabel, { count: colleges.length }),
+            region: t.regionLabel,
+            regions: t.regions,
+            filter: dict.colleges.explorer.filterLabel,
+            filters: { all: f.all, ivy: f.ivy, public: f.public, private: f.private, "liberal-arts": f["liberal-arts"] },
+            list: t.listLabel,
+            profile: t.profile,
+          },
         }}
       >
         <path d={usMap.nation} fill="#e9f0e6" />
         <path d={usMap.borders} fill="none" stroke="#ffffff" strokeWidth="1.2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      </CollegeMap>
+      </Island>
       <p className="mt-4 text-xs leading-relaxed text-muted">{fmt(t.note, { admYear: dataLabels.admissionsYear ?? "", costYear: dataLabels.costAcademicYear ?? "" })}</p>
     </Section>
   );
@@ -354,10 +363,14 @@ export function CostSection({ locale, dict }: P) {
   return (
     <Section tone="paper-2" labelledBy="home-cost">
       <SectionHead id="home-cost" eyebrow={t.eyebrow} title={t.title} body={t.body} />
-      <CostExplorer
-        rows={rows}
-        brackets={Object.entries(income).map(([key, label]) => ({ key, label }))}
-        labels={{ income: t.incomeLabel, net: t.net, sticker: t.sticker, showAll: t.showAll, showFewer: t.showFewer, none: dict.site.common.notPublished }}
+      <Island
+        name="CostExplorer"
+        component={CostExplorer}
+        props={{
+          rows,
+          brackets: Object.entries(income).map(([key, label]) => ({ key, label })),
+          labels: { income: t.incomeLabel, net: t.net, sticker: t.sticker, showAll: t.showAll, showFewer: t.showFewer, none: dict.site.common.notPublished },
+        }}
       />
       <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted">{fmt(t.note, { costYear: dataLabels.costAcademicYear ?? "" })}</p>
     </Section>

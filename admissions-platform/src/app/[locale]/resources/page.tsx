@@ -3,6 +3,9 @@ import { FinalCta } from "@/components/home/sections";
 import { Arrow, PageHero, Section, Tag, fmt } from "@/components/ui/primitives";
 import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
+import { heroPhoto } from "@/components/site/HeroPhoto";
+
+const PAGE_PHOTO = "uw-madison";
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale, dict } = await loadLocale(params);
@@ -15,7 +18,7 @@ export default async function ResourcesPage({ params }: LocaleParams) {
   const [lead, ...rest] = t.articles;
   return (
     <>
-      <PageHero eyebrow={t.page.eyebrow} title={t.page.title} body={t.page.body} />
+      <PageHero media={heroPhoto(PAGE_PHOTO, dict)} eyebrow={t.page.eyebrow} title={t.page.title} body={t.page.body} />
       <Section>
         <Link href={href(locale, `/resources/${lead.slug}`)} className="reveal group grid gap-6 rounded-2xl border border-line bg-card p-8 transition-colors hover:bg-paper-2 sm:p-12 lg:grid-cols-[7fr_5fr] lg:items-end">
           <div>

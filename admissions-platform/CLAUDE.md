@@ -38,6 +38,7 @@ In Claude Code cloud sessions: set `PLAYWRIGHT_CHROMIUM=/opt/pw-browsers/chromiu
 - `src/brand.config.ts` holds the name and contact details.
 - Design tokens are in `src/app/globals.css`: white surfaces, evergreen (`pine-*`) and one amber accent (`sun`). The amber button (`variant="accent"`) is reserved for booking the complimentary first session. Text on amber is `ink`; use `pine-700` for small evergreen text and `gold` for amber-coloured text on white.
 - `src/components/home/` holds the homepage sections and their interactive pieces (gallery, first-session picker, service tabs, college map, cost explorer). The map outline in `src/data/us-map.generated.json` is built by `npm run build-map`; never edit it by hand.
+- Interactive client components on public pages are rendered through `Island` (`src/components/site/Island.tsx`) with plain-data props, so the one-file offline preview (`scripts/preview/`, `npm run preview:file`) can run them. When you add one, wrap it the same way and register it in `scripts/preview/islands.tsx`. `PREVIEW_ISLANDS=1` is for that preview build only.
 
 ## Engineering rules learned the hard way
 

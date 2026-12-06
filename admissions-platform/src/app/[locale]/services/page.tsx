@@ -4,6 +4,9 @@ import { Arrow, ButtonLink, PageHero, Section } from "@/components/ui/primitives
 import { serviceMeta } from "@/content/en/services";
 import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
+import { heroPhoto } from "@/components/site/HeroPhoto";
+
+const PAGE_PHOTO = "cornell-4";
 
 const GROUPS = ["mentorship", "testing", "writing", "strategy"] as const;
 
@@ -17,7 +20,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
   const t = dict.services;
   return (
     <>
-      <PageHero eyebrow={t.page.eyebrow} title={t.page.title} body={t.page.body}>
+      <PageHero media={heroPhoto(PAGE_PHOTO, dict)} eyebrow={t.page.eyebrow} title={t.page.title} body={t.page.body}>
         <ButtonLink href={href(locale, "/book")} arrow>
           {dict.site.nav.book}
         </ButtonLink>

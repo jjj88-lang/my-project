@@ -3,6 +3,7 @@ import { colleges } from "@/lib/colleges";
 import { ButtonLink, PageHero, Section } from "@/components/ui/primitives";
 import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
+import { Island } from "@/components/site/Island";
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale, dict } = await loadLocale(params);
@@ -16,7 +17,11 @@ export default async function Page({ params }: LocaleParams) {
     <>
       <PageHero eyebrow={t.checklist.eyebrow} title={t.checklist.title} body={t.checklist.body} />
       <Section className="!pt-12">
-        <Checklist t={t.checklist} options={[...colleges].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ slug: c.slug, name: c.name, url: c.websiteUrl }))} />
+        <Island
+          name="Checklist"
+          component={Checklist}
+          props={{ t: t.checklist, options: [...colleges].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ slug: c.slug, name: c.name, url: c.websiteUrl })) }}
+        />
         <p className="mt-6 text-xs text-muted">{t.page.privacy}</p>
         <div className="no-print mt-12 flex flex-wrap gap-3 border-t border-line pt-8">
           <ButtonLink href={href(locale, "/book")} arrow>

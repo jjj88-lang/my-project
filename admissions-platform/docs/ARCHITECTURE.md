@@ -7,7 +7,7 @@ Last updated: 2026-12-06
 One Next.js application that serves three things from the same codebase:
 
 1. **The public website** in English, Simplified Chinese and Korean (marketing pages, College Explorer, planning tools, guides, legal pages).
-2. **Booking and checkout** (free consultations, paid session scheduling, test-mode payments).
+2. **Booking and checkout** (the complimentary first session, paid session scheduling, test-mode payments).
 3. **The signed-in platform** for students, parents, mentors and administrators.
 
 There is no separate API server, no client-side state library and no CMS. Content lives in typed TypeScript files; data lives in Postgres.
@@ -39,7 +39,8 @@ src/
     robots.ts, sitemap.ts, global-error.tsx
   components/            UI, grouped by area (site, home, booking, colleges, tools, dash, forms, ui)
   content/{en,zh,ko}/    all copy, one file per namespace; zh and ko are layered over en
-  data/                  founders.ts, pricing.ts, colleges.generated.json (imported, never hand-edited)
+  data/                  founders.ts, pricing.ts, colleges.generated.json and us-map.generated.json (both generated,
+                         never hand-edited), campus-photos.json (every photograph with its author and licence)
   i18n/                  locale config, dictionary loader, structure checker
   lib/                   small client/server helpers
   server/                everything that touches the database or secrets (marked `server-only`)
@@ -48,15 +49,26 @@ src/
   brand.config.ts        company name, descriptor, contact details: the one place to rename the company
   proxy.ts               sends `/path` to `/{locale}/path` using the saved preference or Accept-Language
 drizzle/                 SQL migrations (generated from the schema)
-scripts/                 college import, migrations, admin creation, i18n check, screenshots, a11y, keyboard checks
+scripts/                 college import, map outline, migrations, admin creation, i18n check, screenshots, a11y, keyboard checks
+  preview/               builds and tests the single-file offline preview (see below)
 test/, e2e/              unit/integration tests and Playwright specs
 ```
 
 ## Rendering model
 
-- Marketing pages are **statically prerendered** for each locale at build time (333 pages). Cache Components is intentionally off; see `docs/DECISION_LOG.md`.
+- Marketing pages are **statically prerendered** for each locale at build time (336 pages). Cache Components is intentionally off; see `docs/DECISION_LOG.md`.
 - Anything that reads the session or live data sets `export const dynamic = "force-dynamic"`: the dashboard, booking, checkout, login and signup.
 - Because public pages are static, the shared header cannot read the session. It reads a non-secret hint cookie (`signed_in=1`) on the client to switch "Sign in" to "Dashboard". The hint decides only which link is shown; every protected page checks the real session on the server.
+
+## Interactive pieces
+
+The homepage gallery, first-session picker, service tabs, year-by-year path, college map and cost explorer, the header contact panel and phone menu, the college explorer and the four planning tools are client components. They take plain data as props from the server page and keep their state in the browser; none of them calls the server. The map and the cost explorer read the same generated college data as the explorer, so a figure cannot differ between them.
+
+Each of these is rendered through `Island` (`src/components/site/Island.tsx`), which normally adds nothing. In a build made with `PREVIEW_ISLANDS=1` it also writes the component's name and props on a wrapper element. `scripts/preview/build-preview.mjs` uses that to produce one self-contained HTML file: it crawls the running demo site, removes the site's scripts, embeds styles, fonts and images, and bundles the same components with esbuild (with small stand-ins for `next/image`, `next/link`, `next/navigation` and the signed-in hint) so they work offline. Booking, sign-in, forms and payments are not in the file; it says so when one is pressed. Never set `PREVIEW_ISLANDS` on a deployment: it only adds weight to every page.
+
+## Photographs
+
+Campus photographs are stored in `public/images/campus/` and listed in `src/data/campus-photos.json` with the title, author, licence and source page of each. `heroPhoto()` and the college pages read that list and show nothing when a college has no entry, so a missing photograph never breaks a page. `/photo-credits` is generated from the same list.
 
 ## Request flow
 

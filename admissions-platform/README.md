@@ -88,7 +88,32 @@ Results of the last full run are in [`docs/TESTING_REPORT.md`](docs/TESTING_REPO
 | `npm run db:generate` | Writes a migration after a schema change |
 | `npm run db:migrate` | Applies migrations to `DATABASE_URL` |
 | `npm run create-admin` | Creates a mentor/administrator account (see the deployment guide) |
+| `npm run build-map` | Rebuilds the map outline used on the homepage |
 | `node scripts/shots.mjs` | Takes screenshots of pages at several widths |
+
+### One-file offline preview
+
+To show the site to someone without running it, build one HTML file that holds every public page in all three languages, the sample dashboards, and working copies of the homepage tools, the college explorer and the planning tools. Booking, sign-in and payments are not in it.
+
+```bash
+PREVIEW_ISLANDS=1 npm run build
+```
+
+```bash
+PREVIEW_ISLANDS=1 npm run start:e2e
+```
+
+Then, in a second terminal:
+
+```bash
+npm run preview:file -- http://localhost:3100 Trailmark_site_preview.html
+```
+
+```bash
+npm run preview:test -- Trailmark_site_preview.html
+```
+
+`PREVIEW_ISLANDS=1` is only for this. Rebuild without it before running the browser tests or deploying.
 
 ## Layout
 
@@ -104,7 +129,7 @@ src/
   brand.config.ts   name, descriptor, contact details
   proxy.ts          locale redirects
 drizzle/            SQL migrations
-scripts/            data import, checks, screenshots, admin creation
+scripts/            data import, checks, screenshots, admin creation, offline preview
 test/               unit and integration tests
 e2e/                browser tests
 docs/               everything below

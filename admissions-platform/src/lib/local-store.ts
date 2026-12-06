@@ -10,12 +10,13 @@ const listeners = new Set<() => void>();
 
 function read<T>(key: string, fallback: T): T {
   let raw: string | null = null;
+  const hit = cache.get(key);
   try {
     raw = window.localStorage.getItem(key);
   } catch {
-    return fallback;
+    // Storage is blocked (private mode, an embedded frame). Keep working from memory for this visit.
+    return hit ? (hit.value as T) : fallback;
   }
-  const hit = cache.get(key);
   if (hit && hit.raw === raw) return hit.value as T;
   let value: T = fallback;
   if (raw !== null) {

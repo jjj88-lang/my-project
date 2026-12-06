@@ -18,7 +18,9 @@
     "i18n:check": "tsx scripts/i18n-check.ts",
     "import-colleges": "node scripts/import-colleges.mjs",
     "a11y": "node scripts/a11y.mjs",
-    "build-map": "node scripts/build-map.mjs"
+    "build-map": "node scripts/build-map.mjs",
+    "preview:file": "node scripts/preview/build-preview.mjs",
+    "preview:test": "node scripts/preview/test-preview.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
@@ -41,6 +43,7 @@
     "axe-core": "^4.14.1",
     "d3-geo": "^3.1.2",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",

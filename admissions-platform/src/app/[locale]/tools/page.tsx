@@ -3,6 +3,9 @@ import { FinalCta } from "@/components/home/sections";
 import { Arrow, PageHero, Section } from "@/components/ui/primitives";
 import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
+import { heroPhoto } from "@/components/site/HeroPhoto";
+
+const PAGE_PHOTO = "case-western";
 
 const CARDS = [
   ["explorer", "/colleges"],
@@ -23,7 +26,7 @@ export default async function ToolsPage({ params }: LocaleParams) {
   const t = dict.tools.page;
   return (
     <>
-      <PageHero eyebrow={t.eyebrow} title={t.title} body={t.body} />
+      <PageHero media={heroPhoto(PAGE_PHOTO, dict)} eyebrow={t.eyebrow} title={t.title} body={t.body} />
       <Section>
         <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {CARDS.map(([key, path], i) => (

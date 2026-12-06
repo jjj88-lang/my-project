@@ -93,6 +93,7 @@ These are real. Each is also listed in `docs/KNOWN_ISSUES.md`.
 | A minor's account works before the guardian accepts | The guardian is emailed, not asked first | Decide with counsel whether accounts must wait for the guardian |
 | Booking manage links never expire | Anyone holding an old confirmation email can view that booking's page | Expire the link some days after the session |
 | No way to create a mentor without administrator rights outside the demo, and no screen for it | Every real mentor account would be an administrator | Add a mentor-management screen before hiring anyone |
+| Founders' personal phone numbers and university email addresses are in the HTML of every page (their instruction) | Address harvesting, spam, and messages that pretend to come from a founder | Before launch, replace them with a business number and a mailbox on the company's own domain, and set SPF, DKIM and DMARC on that domain |
 | No automated dependency or secret scanning | A vulnerable package could go unnoticed | Turn on Dependabot and secret scanning in the GitHub repository |
 | No penetration test, no professional review | Unknown unknowns | Commission one before taking payment |
 

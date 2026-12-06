@@ -3,6 +3,9 @@ import { Blocks } from "@/components/site/Blocks";
 import { ButtonLink, PageHero } from "@/components/ui/primitives";
 import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
+import { heroPhoto } from "@/components/site/HeroPhoto";
+
+const PAGE_PHOTO = "michigan";
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale, dict } = await loadLocale(params);
@@ -15,7 +18,7 @@ export default async function ParentsPage({ params }: LocaleParams) {
   const t = dict.pages.parents;
   return (
     <>
-      <PageHero eyebrow={t.eyebrow} title={t.title} body={t.body}>
+      <PageHero media={heroPhoto(PAGE_PHOTO, dict)} eyebrow={t.eyebrow} title={t.title} body={t.body}>
         <ButtonLink href={href(locale, "/book")} arrow>
           {dict.site.nav.book}
         </ButtonLink>
