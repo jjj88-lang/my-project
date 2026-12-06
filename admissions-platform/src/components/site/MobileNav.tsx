@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { useSignedIn } from "@/lib/use-signed-in";
 
 export interface NavItem {
   href: string;
@@ -14,12 +15,14 @@ export interface NavItem {
 export function MobileNav({
   items,
   secondary,
+  account,
   cta,
   labels,
   footer,
 }: {
   items: NavItem[];
   secondary: NavItem[];
+  account: { signIn: NavItem; dashboard: NavItem };
   cta: NavItem;
   labels: { menu: string; close: string };
   footer?: ReactNode;
@@ -30,6 +33,8 @@ export function MobileNav({
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === pathname;
   const setOpen = (next: boolean) => setOpenAt(next ? pathname : null);
+  const signedIn = useSignedIn();
+  const more = [...secondary, signedIn ? account.dashboard : account.signIn];
 
   useEffect(() => {
     const d = ref.current;
@@ -79,7 +84,7 @@ export function MobileNav({
             ))}
           </nav>
           <nav className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 text-base text-mist">
-            {secondary.map((it) => (
+            {more.map((it) => (
               <Link key={it.href} href={it.href} className="py-1.5 hover:text-white">
                 {it.label}
               </Link>

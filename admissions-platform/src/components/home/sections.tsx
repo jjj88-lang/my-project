@@ -167,7 +167,7 @@ export function DifferentSection({ dict }: P) {
                   {r.topic}
                 </th>
                 <td className="block px-6 py-2 align-top leading-relaxed text-muted md:table-cell md:py-5">
-                  <span className="eyebrow mb-1 block text-muted/80 md:hidden">{t.colA}</span>
+                  <span className="eyebrow mb-1 block text-muted md:hidden">{t.colA}</span>
                   {r.a}
                 </td>
                 <td className="on-dark block bg-night px-6 py-4 align-top leading-relaxed text-paper md:table-cell md:py-5">

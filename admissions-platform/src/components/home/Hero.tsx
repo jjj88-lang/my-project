@@ -57,7 +57,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
       <div className="container-x relative pb-10 pt-20 sm:pt-28 lg:pt-36">
         <Eyebrow className="max-w-md text-mist">{t.eyebrow}</Eyebrow>
-        <h1 className="display mt-7 max-w-[15ch] text-[3.1rem] sm:text-7xl lg:text-[6.5rem]">
+        <h1 className="display hero-title mt-7 max-w-[15ch] text-[3.1rem] sm:text-7xl lg:text-[6.5rem]">
           {t.titleA} <em className="text-ember">{t.titleB}</em>
         </h1>
         <p className="mt-8 max-w-xl text-lg leading-relaxed text-mist sm:text-xl">{t.body}</p>

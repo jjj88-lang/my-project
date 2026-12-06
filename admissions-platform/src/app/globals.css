@@ -14,7 +14,7 @@
   --color-mist: #aab1c2;
   --color-ember: #e4572e;
   --color-ember-600: #c8451f;
-  --color-ember-700: #b23a16;
+  --color-ember-700: #a93613;
   --color-leaf: #2c6a4d;
   --color-gold: #a8741a;
 
@@ -121,6 +121,14 @@ html:lang(ko) {
   .prose-x a { color: var(--color-ember-700); text-decoration: underline; text-underline-offset: 0.2em; }
   html:lang(zh-Hans) .prose-x h2, html:lang(ko) .prose-x h2 { font-weight: 650; font-size: 1.6rem; }
 }
+
+/* Chinese and Korean headings. Unlayered on purpose, so these win over the size utilities:
+   the glyphs are wider and heavier than the Latin display face, and a Chinese headline
+   should break at punctuation rather than in the middle of a word. */
+html:lang(zh-Hans) .display { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(zh-Hans) h1.display, html:lang(ko) h1.display { font-size: clamp(2.1rem, 5vw, 3.75rem); }
+html:lang(zh-Hans) .hero-title, html:lang(ko) .hero-title { max-width: 13em; font-size: clamp(2.2rem, 5.2vw, 4rem); }
+html:lang(zh-Hans) .hero-title em, html:lang(ko) .hero-title em { display: block; }
 
 /* Scroll reveal. Content is visible by default; motion is opt-in for users who allow it
    and only once JavaScript has marked the document as ready. */

@@ -16,7 +16,8 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "create-admin": "tsx --conditions=react-server scripts/create-admin.ts",
     "i18n:check": "tsx scripts/i18n-check.ts",
-    "import-colleges": "node scripts/import-colleges.mjs"
+    "import-colleges": "node scripts/import-colleges.mjs",
+    "a11y": "node scripts/a11y.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
@@ -36,6 +37,7 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",

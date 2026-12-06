@@ -8,6 +8,7 @@ import { newToken, sha256 } from "./crypto";
 import { userAgent } from "./request";
 
 export const SESSION_COOKIE = "sid";
+const SIGNED_IN_HINT = "signed_in"; // keep in step with src/lib/use-signed-in.ts
 const SESSION_DAYS = 30;
 
 export type User = typeof schema.users.$inferSelect;
@@ -25,6 +26,8 @@ export async function createSession(userId: string): Promise<void> {
     path: "/",
     expires: expiresAt,
   });
+  // A readable hint so the static site header can show "Dashboard" instead of "Sign in". Not a credential.
+  (await cookies()).set(SIGNED_IN_HINT, "1", { httpOnly: false, sameSite: "lax", secure: process.env.NODE_ENV === "production" && !process.env.INSECURE_COOKIES, path: "/", expires: expiresAt });
 }
 
 export async function destroySession(): Promise<void> {
@@ -35,6 +38,7 @@ export async function destroySession(): Promise<void> {
     await db.delete(schema.sessions).where(eq(schema.sessions.tokenHash, sha256(token)));
   }
   jar.delete(SESSION_COOKIE);
+  jar.delete(SIGNED_IN_HINT);
 }
 
 /** Sign a user out everywhere, e.g. after a password change. */

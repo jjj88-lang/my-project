@@ -66,3 +66,15 @@ test("password reset emails a single-use link", async ({ page }) => {
   await page.getByRole("button", { name: "Send reset link" }).click();
   await expect(page.getByText("a reset link is on its way")).toBeVisible();
 });
+
+test("the site header offers the dashboard once signed in, and sign-in again after signing out", async ({ page }) => {
+  await page.goto("/en/pricing");
+  await expect(page.getByRole("banner").getByRole("link", { name: "Sign in" })).toBeVisible();
+  await signIn(page, "parent@proxima.test");
+  await page.goto("/en/pricing");
+  await expect(page.getByRole("banner").getByRole("link", { name: "Dashboard" })).toBeVisible();
+  await page.getByRole("banner").getByRole("link", { name: "Dashboard" }).click();
+  await expect(page).toHaveURL(/\/en\/dashboard/);
+  await signOut(page);
+  await expect(page.getByRole("banner").getByRole("link", { name: "Sign in" })).toBeVisible();
+});
