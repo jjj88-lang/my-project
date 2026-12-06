@@ -1,19 +1,21 @@
 import { timingSafeEqual } from "node:crypto";
-import { and, eq, isNull, lt } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { localeMeta, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { dueReminders } from "@/server/booking";
 import { getDb, schema } from "@/server/db/client";
 import { sendEmail } from "@/server/email";
 import { env } from "@/server/env";
+import { runRetention } from "@/server/retention";
 import { formatInZone } from "@/server/time";
 
 export const dynamic = "force-dynamic";
 const fill = (template: string, values: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
 
 /**
- * Sends day-before reminders. Call hourly from a scheduler with
- * `Authorization: Bearer $CRON_SECRET`. Each booking is reminded once.
+ * Sends day-before reminders, then deletes data past its retention period.
+ * Call hourly from a scheduler with `Authorization: Bearer $CRON_SECRET`.
+ * Each booking is reminded once.
  */
 export async function GET(req: Request) {
   const given = Buffer.from(req.headers.get("authorization") ?? "");
@@ -38,11 +40,6 @@ export async function GET(req: Request) {
     });
     sent += 1;
   }
-  // Housekeeping: nothing here is needed once it has expired.
-  const daysAgo = (n: number) => new Date(Date.now() - n * 86400_000);
-  await db.delete(schema.sessions).where(lt(schema.sessions.expiresAt, new Date()));
-  await db.delete(schema.authTokens).where(lt(schema.authTokens.expiresAt, daysAgo(30)));
-  await db.delete(schema.rateLimits).where(lt(schema.rateLimits.windowStart, daysAgo(2)));
-  await db.delete(schema.emailOutbox).where(lt(schema.emailOutbox.createdAt, daysAgo(90)));
+  await runRetention();
   return Response.json({ due: due.length, sent });
 }

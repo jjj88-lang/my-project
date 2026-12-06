@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { relationTo, visibleStudentIds } from "@/server/authz";
@@ -173,6 +174,105 @@ describe("client address, stored email copies and error logs", () => {
     expect(printed).toContain("users_email_uq");
     expect(printed).toContain("23505");
     expect(printed).toContain("plain failure");
+  });
+});
+
+describe("erasing an account", () => {
+  it("removes a student and everything they wrote, and leaves other families alone", async () => {
+    const { eraseUser } = await import("@/server/erase");
+    const { createBooking, getOpenSlots } = await import("@/server/booking");
+    const { guest, makeMentorWithAvailability } = await import("./helpers");
+    const db = await getDb();
+    const mentor = await makeMentorWithAvailability();
+    const kid = await makeUser("student", { birthDate: "2010-01-01" });
+    const parent = await makeUser("parent");
+    const bystander = await makeUser("student");
+    await db.insert(schema.familyLinks).values({ parentId: parent.id, studentId: kid.id });
+    await db.insert(schema.mentorAssignments).values({ mentorId: mentor.id, studentId: kid.id });
+    await db.insert(schema.tasks).values([{ studentId: kid.id, title: "Mine", createdById: kid.id }, { studentId: bystander.id, title: "Not mine", createdById: bystander.id }]);
+    const [essay] = await db.insert(schema.essays).values({ studentId: kid.id, title: "Personal statement" }).returning();
+    const [version] = await db.insert(schema.essayVersions).values({ essayId: essay.id, version: 1, content: "Private draft text", wordCount: 3, createdById: kid.id }).returning();
+    await db.insert(schema.essayFeedback).values({ versionId: version.id, authorId: mentor.id, body: "Good start" });
+    await db.insert(schema.sessionNotes).values({ studentId: kid.id, mentorId: mentor.id, heldOn: "2026-11-01", summary: "Met" });
+    await db.insert(schema.messages).values([{ studentId: kid.id, authorId: kid.id, body: "Hi" }, { studentId: kid.id, authorId: parent.id, body: "From a parent" }, { studentId: kid.id, authorId: mentor.id, body: "From a mentor" }]);
+    const slots = (await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots;
+    const { booking } = await createBooking({ ...guest(mentor.id, new Date(slots[40]), kid.email), userId: kid.id, notes: "I worry about my essay", country: "United States" });
+
+    expect(await eraseUser(kid.id)).toBe("deleted");
+
+    expect(await db.select().from(schema.users).where(eq(schema.users.id, kid.id))).toHaveLength(0);
+    for (const table of [schema.tasks, schema.essays, schema.sessionNotes, schema.messages] as const) expect(await db.select().from(table).where(eq(table.studentId, kid.id))).toHaveLength(0);
+    expect(await db.select().from(schema.essayVersions).where(eq(schema.essayVersions.id, version.id))).toHaveLength(0);
+    expect(await db.select().from(schema.familyLinks).where(eq(schema.familyLinks.studentId, kid.id))).toHaveLength(0);
+    const [b] = await db.select().from(schema.bookings).where(eq(schema.bookings.id, booking.id));
+    expect(b).toMatchObject({ status: "cancelled", name: "Deleted", notes: null, country: null, userId: null });
+    expect(b.email).not.toBe(kid.email);
+    // Nobody else is touched.
+    expect(await db.select().from(schema.users).where(eq(schema.users.id, parent.id))).toHaveLength(1);
+    expect(await db.select().from(schema.tasks).where(eq(schema.tasks.studentId, bystander.id))).toHaveLength(1);
+    expect(await eraseUser(kid.id)).toBe("not_found");
+  });
+
+  it("keeps a buyer's payment record without their name or address", async () => {
+    const { eraseUser } = await import("@/server/erase");
+    const db = await getDb();
+    const parent = await makeUser("parent", { name: "Pat Example" });
+    const kid = await makeUser("student");
+    await db.insert(schema.familyLinks).values({ parentId: parent.id, studentId: kid.id });
+    const [order] = await db.insert(schema.orders).values({ userId: parent.id, studentId: kid.id, packageSlug: "single-session", amountCents: 9500, provider: "demo", status: "paid", termsVersion: "test", termsAcceptedAt: new Date() }).returning();
+    await db.insert(schema.messages).values({ studentId: kid.id, authorId: parent.id, body: "A parent's message" });
+    await db.insert(schema.sessions).values({ userId: parent.id, tokenHash: sha256(newToken()), expiresAt: new Date(Date.now() + 86400_000) });
+
+    expect(await eraseUser(parent.id)).toBe("anonymized");
+
+    const [row] = await db.select().from(schema.users).where(eq(schema.users.id, parent.id));
+    expect(row).toMatchObject({ name: "Deleted account", status: "disabled", passwordHash: null });
+    expect(row.email).toMatch(/@deleted\.invalid$/);
+    expect(await db.select().from(schema.orders).where(eq(schema.orders.id, order.id))).toHaveLength(1);
+    expect(await db.select().from(schema.sessions).where(eq(schema.sessions.userId, parent.id))).toHaveLength(0);
+    expect(await db.select().from(schema.messages).where(eq(schema.messages.authorId, parent.id))).toHaveLength(0);
+    expect(await db.select().from(schema.familyLinks).where(eq(schema.familyLinks.parentId, parent.id))).toHaveLength(0);
+    // The student keeps their own account.
+    expect(await db.select().from(schema.users).where(eq(schema.users.id, kid.id))).toHaveLength(1);
+  });
+
+  it("refuses mentor and administrator accounts", async () => {
+    const { eraseUser } = await import("@/server/erase");
+    const mentor = await makeUser("mentor");
+    expect(await eraseUser(mentor.id)).toBe("staff");
+  });
+});
+
+describe("retention", () => {
+  it("removes expired sign-ins, old email copies and old guest booking details, and keeps what is current", async () => {
+    const { runRetention, REMOVED_EMAIL } = await import("@/server/retention");
+    const db = await getDb();
+    const mentor = await makeUser("mentor");
+    const member = await makeUser("parent");
+    const ago = (days: number) => new Date(Date.now() - days * 86400_000);
+    const [expired] = await db.insert(schema.sessions).values({ userId: member.id, tokenHash: sha256(newToken()), expiresAt: ago(1) }).returning();
+    const [live] = await db.insert(schema.sessions).values({ userId: member.id, tokenHash: sha256(newToken()), expiresAt: new Date(Date.now() + 86400_000) }).returning();
+    const [oldMail] = await db.insert(schema.emailOutbox).values({ toEmail: "old@example.test", subject: "Old", body: "x", kind: "test", status: "logged", createdAt: ago(100) }).returning();
+    const [newMail] = await db.insert(schema.emailOutbox).values({ toEmail: "new@example.test", subject: "New", body: "x", kind: "test", status: "logged" }).returning();
+    const booking = (startsAt: Date, extra: Partial<typeof schema.bookings.$inferInsert> = {}) => ({ mentorId: mentor.id, startsAt, endsAt: new Date(startsAt.getTime() + 1800_000), status: "completed" as const, name: "Guest Person", email: "guest-old@example.test", bookerRole: "parent" as const, timezone: "UTC", notes: "About my child", manageTokenHash: sha256(newToken()), ...extra });
+    const [oldGuest] = await db.insert(schema.bookings).values(booking(ago(400))).returning();
+    const [recentGuest] = await db.insert(schema.bookings).values(booking(ago(30))).returning();
+    const [oldClient] = await db.insert(schema.bookings).values(booking(ago(401), { userId: member.id })).returning();
+    const [oldLog] = await db.insert(schema.auditLogs).values({ action: "test.old", createdAt: ago(400) }).returning();
+
+    await runRetention();
+    await runRetention();
+
+    const has = async (table: typeof schema.sessions | typeof schema.emailOutbox | typeof schema.auditLogs, id: string) => (await db.select({ id: table.id }).from(table).where(eq(table.id, id))).length === 1;
+    expect(await has(schema.sessions, expired.id)).toBe(false);
+    expect(await has(schema.sessions, live.id)).toBe(true);
+    expect(await has(schema.emailOutbox, oldMail.id)).toBe(false);
+    expect(await has(schema.emailOutbox, newMail.id)).toBe(true);
+    expect(await has(schema.auditLogs, oldLog.id)).toBe(false);
+    const row = async (id: string) => (await db.select().from(schema.bookings).where(eq(schema.bookings.id, id)))[0];
+    expect(await row(oldGuest.id)).toMatchObject({ name: "Removed", email: REMOVED_EMAIL, notes: null });
+    expect(await row(recentGuest.id)).toMatchObject({ name: "Guest Person", notes: "About my child" });
+    expect(await row(oldClient.id)).toMatchObject({ name: "Guest Person", notes: "About my child" });
   });
 });
 

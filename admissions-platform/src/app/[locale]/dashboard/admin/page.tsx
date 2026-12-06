@@ -6,7 +6,8 @@ import { fmt } from "@/components/ui/primitives";
 import { formatPrice } from "@/data/pricing";
 import { href, localeMeta } from "@/i18n/config";
 import { loadLocale } from "@/lib/page";
-import { assignMentor, markHandled, setUserStatus } from "@/server/actions/dashboard";
+import { ActionForm, Checkbox, Field, Submit } from "@/components/forms/ActionForm";
+import { assignMentor, eraseAccount, markHandled, setUserStatus } from "@/server/actions/dashboard";
 import { requireUser } from "@/server/auth";
 import { audit } from "@/server/audit";
 import { getDb, schema } from "@/server/db/client";
@@ -210,6 +211,15 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
           ) : (
             <Empty>{dict.app.dash.empty}</Empty>
           )}
+          <details className="mt-5 border-t border-line pt-4">
+            <summary className="cursor-pointer text-sm font-medium">{t.erase}</summary>
+            <p className="mt-2 text-xs leading-relaxed text-muted">{t.eraseBody}</p>
+            <ActionForm action={eraseAccount} errors={dict.app.errors} success={<p>{t.eraseDone}</p>} className="mt-4 space-y-4">
+              <Field label={t.eraseEmail} name="email" type="email" required maxLength={254} autoComplete="off" />
+              <Checkbox name="confirm">{t.eraseConfirm}</Checkbox>
+              <Submit pendingLabel={dict.app.form.sending}>{t.eraseSubmit}</Submit>
+            </ActionForm>
+          </details>
         </Panel>
 
         <Panel id="outbox" title={t.outbox} meta={`${t.newsletter}: ${subscribers}`}>

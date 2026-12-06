@@ -63,7 +63,7 @@ Copy `.env.example` to `.env.local` for local work. In hosting, set them in the 
 | `ALLOW_LIVE_PAYMENTS` | Real charges | A live key is used only when this is `true` **and** `pricingStatus.approved` is `true` in `src/data/pricing.ts`. Otherwise checkout stays closed |
 | `TRUSTED_PROXY_HOPS` | Correct rate limiting | How many proxies you control sit in front of the app (default `1`). The app reads the caller's address that many entries from the right of `X-Forwarded-For`. Vercel, Render, Railway and Fly.io: leave at `1`. Behind an extra CDN such as Cloudflare: `2`. Set it too low and everyone shares one rate limit; too high and a caller can forge their address |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Sending email | Without them, email is recorded, not sent |
-| `CRON_SECRET` | Day-before reminders and clean-up | Random string; the scheduler sends it as a bearer token. The same job deletes expired sessions and tokens, old rate-limit counters, and stored email copies older than 90 days |
+| `CRON_SECRET` | Day-before reminders and clean-up | Random string; the scheduler sends it as a bearer token. The same job enforces the retention periods in `docs/PRIVACY_REQUIREMENTS.md`: expired sessions and tokens, old rate-limit counters, email copies after 90 days, guest booking details, contact messages and audit entries after 12 months. **If the job is not scheduled, nothing is ever deleted** |
 | `SCORECARD_API_KEY` | Refreshing college data | Only for the import script |
 
 Never set `SEED_DEMO`, `DISABLE_RATE_LIMITS` or `INSECURE_COOKIES` on a real deployment. They exist for previews and automated tests, and the app ignores them on a production build or whenever `DATABASE_URL` is set.
@@ -96,7 +96,7 @@ Any host that runs a Node.js server works. The combination below has free or low
 
 6. **Stripe (test mode):** create the account, copy the test secret key, and add a webhook endpoint at `https://YOUR-DOMAIN/api/stripe/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` and `charge.refunded`. Copy its signing secret to `STRIPE_WEBHOOK_SECRET`. Buy a package with test card `4242 4242 4242 4242` and confirm the enrollment appears. Stripe requires the account owner to be an adult with a US tax identity; see the launch checklist for who can hold it.
 
-7. **Reminders:** schedule an hourly request:
+7. **Reminders and retention:** schedule an hourly request:
 
    ```bash
    curl -H "Authorization: Bearer $CRON_SECRET" https://YOUR-DOMAIN/api/cron/reminders

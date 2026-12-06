@@ -40,3 +40,7 @@ Change any of these in Settings; the numbers in `config.js` are only the startin
 - `node tools/make-seed-docs.js . out/` turns `seed.js` into one JSON document per record for seeding the artifact database.
 
 Both browser checks need Playwright and Chromium: set `PLAYWRIGHT_MODULE` to the Playwright package path and `CHROME_PATH` to the Chromium binary.
+
+## Also in this repository
+
+`admissions-platform/` is a separate project: a trilingual college-admissions mentoring site and platform. It has its own README, documentation and tests, and shares nothing with the tracker above.

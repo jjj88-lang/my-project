@@ -128,3 +128,30 @@ test("a parent invites a student, who sees who is asking and must agree before t
   await expect(page.getByText("Invited Student").first()).toBeVisible();
   await expect(page.getByText("No student is linked to your account yet.")).toHaveCount(0);
 });
+
+test("an administrator can carry out a deletion request, after which the account no longer exists", async ({ page }) => {
+  const email = unique("leaving");
+  await fillSignup(page, { role: "parent", email });
+  await expect(page).toHaveURL(/\/en\/dashboard/);
+  await signOut(page);
+
+  await signIn(page, "justin@proxima.test");
+  await page.goto("/en/dashboard/admin");
+  await page.getByText("Erase an account").click();
+  // Staff accounts are refused, and the confirmation box is required.
+  await page.getByLabel("Account email address").fill("taiyo@proxima.test");
+  await page.getByRole("checkbox", { name: /confirmed this person's identity/ }).check();
+  await page.getByRole("button", { name: "Erase permanently" }).click();
+  await expect(alertBox(page)).toContainText("can't be erased here");
+  await page.getByLabel("Account email address").fill(email);
+  await page.getByRole("button", { name: "Erase permanently" }).click();
+  await expect(page.getByText("Erased. Payment records")).toBeVisible();
+  await page.goto("/en/dashboard");
+  await signOut(page);
+
+  await page.goto("/en/login");
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Password").fill("a-long-enough-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(alertBox(page)).toContainText("don't match an account");
+});

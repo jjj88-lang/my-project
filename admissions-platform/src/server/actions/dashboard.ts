@@ -8,7 +8,8 @@ import { getCurrentUser, revokeAllSessions, createSession, type User } from "@/s
 import { can, relationTo, type Permission } from "@/server/authz";
 import { hashPassword, verifyPassword } from "@/server/crypto";
 import { getDb, schema, type Db } from "@/server/db/client";
-import { fail, ok, parseForm, zEmail, zLocale, zOptional, zText, type FormState } from "@/server/form";
+import { eraseUser } from "@/server/erase";
+import { fail, ok, parseForm, zChecked, zEmail, zLocale, zOptional, zText, type FormState } from "@/server/form";
 import { createFamilyInvite } from "@/server/invites";
 import { rateLimit } from "@/server/rate-limit";
 import { isValidTimeZone } from "@/server/time";
@@ -323,4 +324,21 @@ export async function markHandled(formData: FormData): Promise<void> {
   else await db.update(schema.privacyRequests).set({ status: "done" }).where(eq(schema.privacyRequests.id, d.id));
   await audit({ actorId: user.id, action: `${d.kind}.handled`, entityId: d.id });
   refresh();
+}
+
+/** Carries out a confirmed deletion request. The administrator types the account's email address and confirms. */
+export async function eraseAccount(_prev: FormState, formData: FormData): Promise<FormState> {
+  const user = await admin();
+  const parsed = parseForm(z.object({ email: zEmail, confirm: zChecked }), formData);
+  if ("error" in parsed) return parsed.error;
+  const db = await getDb();
+  const [target] = await db.select({ id: schema.users.id, role: schema.users.role }).from(schema.users).where(eq(schema.users.email, parsed.data.email)).limit(1);
+  if (!target) return fail("not_found", { email: "not_found" });
+  const result = await eraseUser(target.id);
+  if (result === "staff") return fail("erase_staff", { email: "erase_staff" });
+  if (result === "not_found") return fail("not_found", { email: "not_found" });
+  // The audit entry records that it happened and to which id, never the name or address that was removed.
+  await audit({ actorId: user.id, action: "user.erased", entity: "user", entityId: target.id, meta: { role: target.role, result } });
+  refresh();
+  return ok();
 }

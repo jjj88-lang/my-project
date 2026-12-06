@@ -1,0 +1,68 @@
+# Known issues and limits
+
+Last updated: 2026-12-06
+
+Everything here is true of the code as committed. Items that block a public launch are repeated in `docs/LAUNCH_CHECKLIST.md`.
+
+## Not real yet
+
+| Item | State |
+| --- | --- |
+| The business | No legal entity, bank account, domain, company email, hosting or Stripe account exists. Nothing has been purchased or registered |
+| The name "Proxima" | A working name. Only a preliminary screen was done; see `docs/BRAND_GUIDELINES.md` |
+| Prices | Proposed, not approved (`pricingStatus.approved = false`). Every price on the site is labelled as proposed |
+| Legal pages | Drafts written by the development team. Not reviewed by a lawyer. The footer and each page say so |
+| Chinese and Korean | Machine drafts, not reviewed by fluent readers. The footer says so. Legal documents are English only |
+| Availability | None. The booking page shows no times until a mentor enters real hours. Demo availability exists only in the demo seed |
+| Email | Recorded in the admin outbox, not sent, until an email provider is configured |
+| Payments | Demo checkout or Stripe test mode on preview builds; closed on production builds until live keys and approved prices exist. The Stripe path has been tested with constructed events, **never against Stripe itself**, because no keys exist |
+| Reviews, testimonials, results | None exist and none are shown. The home page has no testimonial section on purpose |
+
+## Content that needs a founder's eyes
+
+- **Founder profiles** were written from résumés and the founders' notes. Each founder must read their own page and confirm every fact, including details such as hours volunteered, people trained, titles and scores.
+- **Brian's admissions results** beyond Cornell were not supplied, so his profile lists only Cornell. His photo was not supplied, so his profile shows a monogram.
+- **Service commitments** on the site were proposed by the development team and are promises once published: replies within two business days, a concern answered within one business day, session summaries, monthly reports, rescheduling terms, a planned reduced-fee option. Keep only what the founders will actually do.
+- **Guides** under `/resources` are general advice written from the founders' perspective. Each needs a founder to read and own it.
+- **Competitor prices** on the pricing page were collected from search summaries on 2026-12-06 and must be opened and re-checked.
+- **Application deadlines and current testing requirements** are not shown because they could not be verified college by college. The site shows the policy each college reported in the federal survey, with its year.
+
+## Product gaps
+
+| Gap | Effect | Workaround |
+| --- | --- | --- |
+| No email verification at sign-up | An account can be created with an address the person does not own | Add before launch |
+| No two-factor sign-in | Administrator accounts rest on one password | Long unique passwords; add TOTP before launch |
+| Every mentor is an administrator; no screen to add mentors | Fine for three founders, wrong for employees | `npm run create-admin`; build mentor management before hiring |
+| No self-service account deletion | Users ask through the privacy form; an administrator erases the account | Admin → Privacy requests → Erase an account |
+| A parent cannot unlink a student, or the reverse | Needs an administrator and the database | Build an "unlink" control |
+| A minor's account works before the guardian accepts | See `docs/PRIVACY_REQUIREMENTS.md` | Decide with counsel |
+| The booking form still asks a student to tick "I'm 13 or older" | Self-attestation only. Under-13s are blocked properly at sign-up; on the booking form a student in grade 8 or below is redirected to a parent | Keep or remove after counsel's view |
+| Partial refunds are not applied automatically | A partial refund in Stripe is logged; sessions are not adjusted | Adjust by hand; full refunds are automatic |
+| Refunds are started in Stripe's dashboard, not in the app | No refund button | Use Stripe |
+| No video, calendar sync or reminders by text | Mentors paste a meeting link; families get an email and a calendar file | Sufficient for launch |
+| No in-app or email notice when a message or feedback arrives | People must check the dashboard | Add email notifications |
+| No file uploads | Essays are pasted as text; transcripts cannot be shared | Deliberate for now (fewer risks) |
+| No rich text in essays | Plain text with word count and version history | Deliberate |
+| No recurring billing | Monthly mentorship is bought one month at a time | Deliberate until policies are approved |
+| No analytics | Nothing is measured | Plan in the marketing strategy; needs a privacy-friendly tool and a policy update |
+| No content management screen | Text changes need a code change | Edit `src/content/*` |
+| No newsletter sending | Double opt-in sign-up works; nothing sends a newsletter | Export from the database when needed |
+| College explorer covers 44 colleges | A curated list, not a ranking | Add ids in `scripts/college-list.mjs` and re-import |
+
+## Technical limits
+
+- **Tested in Chromium only.** Firefox and Safari were not available in the build environment. Test both, and real phones, before launch.
+- **No screen-reader pass.** Automated checks and keyboard checks pass; nobody has used the site with VoiceOver, NVDA or TalkBack.
+- **Tested on the embedded database only.** PGlite is Postgres compiled to run in-process, so SQL behaviour matches, but the app has not been run against a hosted Postgres or under concurrent load from several servers.
+- **No load testing.** Booking uses a transaction lock and a unique index, which are correct under concurrency, but throughput is unmeasured.
+- **No continuous integration.** Tests run by hand. Add a GitHub Actions workflow that runs the "Before every release" commands in `docs/DEPLOYMENT.md`.
+- **Reachability from mainland China is untested.** See `docs/LOCALIZATION.md`.
+- **Content-Security-Policy allows inline scripts**, sessions last 30 days, sign-up reveals registered emails, booking manage links do not expire. See `docs/SECURITY.md`.
+- **Retention depends on the scheduled job.** If `/api/cron/reminders` is not called, reminders are not sent and nothing is deleted.
+- **Server Actions use Next.js 16.** The framework is new; read `AGENTS.md` and the bundled docs before changing framework code.
+- **The readiness, timeline, score and checklist tools store progress in the browser only.** Clearing the browser clears it. They are not connected to accounts.
+
+## Fixed during review (kept for the record)
+
+An independent security review found eleven problems; all were fixed and have tests: free sessions through the demo checkout on a live site, a guardian-consent bypass with a made-up invitation value, invitations usable by the wrong person, a race that allowed more sessions than paid for, a double-reschedule race, refunded sessions remaining bookable, webhook fulfilment without checking the amount, a forgeable client address, personal data in error logs, sign-in links in stored emails, and test switches that worked in production. Details are in the commit history and `docs/TESTING_REPORT.md`.

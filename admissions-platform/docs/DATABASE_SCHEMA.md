@@ -61,11 +61,13 @@ Change the schema by editing `schema.ts`, then run `npm run db:generate` (writes
 
 ## Deleting data
 
-Deleting a `users` row cascades to that user's sessions, tokens, family links, mentor assignments, tasks, essays (and versions and feedback), scores, activities, notes, reports, messages and consents. Bookings and orders keep their row with the user reference set to null, because the business needs the financial and scheduling record; the booking still contains the name and email typed into the form, so a full erasure must also clear those fields. There is no self-service "delete my account" button yet: requests arrive through the privacy-request form and are handled by an administrator (see `docs/KNOWN_ISSUES.md`).
+**Do not delete a `users` row by hand.** Several foreign keys deliberately have no cascade (an order's buyer, a message's author, a mentor on notes, reports, feedback and bookings), so a plain `DELETE` fails for most accounts, and where it succeeds it leaves the name and email typed into old bookings. Use `eraseUser()` in `src/server/erase.ts`, reached from Dashboard → Admin → Privacy requests → Erase an account. It removes the person's data in the right order, blanks their bookings, and keeps payment records under an anonymous placeholder. `docs/PRIVACY_REQUIREMENTS.md` lists exactly what goes and what stays. Mentor and administrator accounts are refused; removing one is a manual task for a developer.
+
+There is no self-service "delete my account" button: requests arrive through the privacy-request form and an administrator carries them out.
 
 ## Retention
 
-No automatic retention jobs exist yet. `docs/PRIVACY_REQUIREMENTS.md` proposes a schedule for the founders and counsel to approve.
+`runRetention()` in `src/server/retention.ts` runs from the scheduled job and deletes expired sessions, old tokens, rate-limit counters, stored email copies (90 days), details on guest bookings, contact messages and audit entries (12 months). The full table is in `docs/PRIVACY_REQUIREMENTS.md`.
 
 ## Demo data
 
