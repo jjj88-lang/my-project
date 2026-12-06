@@ -101,3 +101,35 @@ describe("booking (embedded Postgres)", () => {
     expect(ics.split("\r\n").at(-1)).toBe("END:VCALENDAR");
   });
 });
+
+describe("session allowance (embedded Postgres)", () => {
+  it("counts sessions already on the calendar, so a family cannot schedule more than it bought", async () => {
+    const { findEnrollmentWithRoom } = await import("@/server/booking");
+    const { makeUser } = await import("./helpers");
+    const db = await getDb();
+    const mentor = await makeMentorWithAvailability();
+    const parent = await makeUser("parent");
+    const student = await makeUser("student");
+    const [order] = await db.insert(schema.orders).values({ userId: parent.id, studentId: student.id, packageSlug: "single-session", amountCents: 9500, provider: "demo", status: "paid", termsVersion: "test", termsAcceptedAt: new Date() }).returning();
+    const [enrollment] = await db.insert(schema.enrollments).values({ orderId: order.id, studentId: student.id, packageSlug: "single-session", sessionsTotal: 2, sessionsUsed: 0 }).returning();
+
+    expect((await findEnrollmentWithRoom(db, [student.id]))?.id).toBe(enrollment.id);
+    expect(await findEnrollmentWithRoom(db, [])).toBeNull();
+    // Someone else's student never matches.
+    expect(await findEnrollmentWithRoom(db, [(await makeUser("student")).id])).toBeNull();
+
+    const open = (await getOpenSlots("session", { mentorIds: [mentor.id] }))[0].slots;
+    const first = await createBooking({ ...guest(mentor.id, new Date(open[0])), kind: "session", enrollmentId: enrollment.id, studentId: student.id });
+    expect((await findEnrollmentWithRoom(db, [student.id]))?.id).toBe(enrollment.id); // one of two scheduled
+    await createBooking({ ...guest(mentor.id, new Date(open[6])), kind: "session", enrollmentId: enrollment.id, studentId: student.id });
+    expect(await findEnrollmentWithRoom(db, [student.id])).toBeNull(); // both scheduled: no room
+
+    // Cancelling one frees a place again.
+    await cancelBooking(first.booking.id);
+    expect((await findEnrollmentWithRoom(db, [student.id]))?.id).toBe(enrollment.id);
+
+    // A used session and a scheduled one together fill a two-session program.
+    await db.update(schema.enrollments).set({ sessionsUsed: 1 }).where(eq(schema.enrollments.id, enrollment.id));
+    expect(await findEnrollmentWithRoom(db, [student.id])).toBeNull();
+  });
+});

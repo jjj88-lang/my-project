@@ -53,10 +53,10 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
           </p>
         ) : null}
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_26rem]">
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_26rem]">
           <section aria-labelledby="pay" className="order-2 rounded-3xl border border-line bg-paper p-7 sm:p-9 lg:order-1">
             <h2 id="pay" className="text-xl font-semibold">
-              {t.forStudent}
+              {user ? (blocked ? t.title : t.forStudent) : t.signInTitle}
             </h2>
             {!user ? (
               <div className="mt-5">
@@ -84,7 +84,7 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
                     </p>
                   </>
                 ) : (
-                  <Field label={t.forStudent} name="student" as="select" defaultValue={students[0]?.id ?? "later"}>
+                  <Field label={dict.app.dash.parent.students} name="student" as="select" defaultValue={students[0]?.id ?? "later"}>
                     {students.map((s) => (
                       <option key={s.id} value={s.id}>
                         {s.name}

@@ -42,7 +42,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-5">
       <Panel id="users" title={t.users} meta={fmt(t.counts, { n: users.length })}>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full min-w-[44rem] text-left text-sm">
             <tbody className="divide-y divide-line">
               {users.map((u) => {

@@ -206,7 +206,7 @@ export function ExplorerSection({ locale, dict }: P) {
           </div>
         </div>
         <div className="reveal min-w-0">
-          <div className="overflow-x-auto rounded-2xl border border-white/12 bg-night-2">
+          <div className="relative overflow-x-auto rounded-2xl border border-white/12 bg-night-2">
             <table className="w-full min-w-[34rem] text-left text-[0.95rem]">
               <caption className="sr-only">{t.title}</caption>
               <thead>

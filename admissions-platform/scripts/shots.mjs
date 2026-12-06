@@ -3,6 +3,7 @@
  * Screenshot helper for visual review.
  *   node scripts/shots.mjs <outDir> <baseUrl> <width[,width…]> <path> [path…]
  * Reports console errors and horizontal overflow for every page it visits.
+ * LOGIN=email (and optionally LOGIN_PASSWORD) signs in first, for dashboard pages. FULL=0 captures the first screen only.
  * Uses the system Chromium when PLAYWRIGHT_CHROMIUM is set (CI/sandbox), otherwise Playwright's default.
  */
 import { chromium } from "playwright";
@@ -15,6 +16,13 @@ if (!outDir || !base || !widthsArg || paths.length === 0) {
   process.exit(1);
 }
 const widths = widthsArg.split(",").map(Number);
+
+async function signIn(page, baseUrl, email, password) {
+  await page.goto(`${baseUrl}/en/login`);
+  await page.fill("#email", email);
+  await page.fill("#password", password);
+  await Promise.all([page.waitForURL(/\/dashboard/), page.click('button[type="submit"]')]);
+}
 await mkdir(outDir, { recursive: true });
 const fullPage = process.env.FULL !== "0";
 const scale = Number(process.env.SCALE || 1);
@@ -23,6 +31,7 @@ let problems = 0;
 for (const w of widths) {
   const ctx = await browser.newContext({ viewport: { width: w, height: w < 700 ? 800 : 900 }, deviceScaleFactor: scale, reducedMotion: "reduce" });
   const page = await ctx.newPage();
+  if (process.env.LOGIN) await signIn(page, base, process.env.LOGIN, process.env.LOGIN_PASSWORD || "proxima-demo-2026");
   const errors = [];
   page.on("console", (m) => m.type() === "error" && !/status of 404/.test(m.text()) && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(String(e)));

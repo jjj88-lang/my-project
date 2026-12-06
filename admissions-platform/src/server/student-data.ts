@@ -30,7 +30,7 @@ export async function loadStudentWorkspace(viewer: Viewer, studentId: string) {
     .where(and(eq(schema.bookings.studentId, studentId), eq(schema.bookings.status, "confirmed"), gte(schema.bookings.startsAt, new Date())))
     .orderBy(asc(schema.bookings.startsAt));
 
-  const tasks = allow("tasks:view") ? await db.select().from(schema.tasks).where(eq(schema.tasks.studentId, studentId)).orderBy(asc(schema.tasks.status), asc(schema.tasks.dueDate), desc(schema.tasks.createdAt)) : null;
+  const tasks = allow("tasks:view") ? await db.select().from(schema.tasks).where(eq(schema.tasks.studentId, studentId)).orderBy(desc(schema.tasks.status), asc(schema.tasks.dueDate), desc(schema.tasks.createdAt)) : null;
   const essays = allow("essays:list")
     ? await db
         .select({
@@ -40,7 +40,8 @@ export async function loadStudentWorkspace(viewer: Viewer, studentId: string) {
           status: schema.essays.status,
           sharedWithParents: schema.essays.sharedWithParents,
           updatedAt: schema.essays.updatedAt,
-          versions: sql<number>`(select count(*)::int from ${schema.essayVersions} where ${schema.essayVersions.essayId} = ${schema.essays.id})`,
+          // Table names are written out: inside a subquery, unqualified column names would both resolve to the inner table.
+          versions: sql<number>`(select count(*)::int from "essay_versions" v where v."essay_id" = "essays"."id")`,
         })
         .from(schema.essays)
         .where(eq(schema.essays.studentId, studentId))

@@ -110,3 +110,25 @@ describe("who can see which student (embedded Postgres)", () => {
     expect(forMentor?.allow("essay:write")).toBe(false);
   });
 });
+
+describe("essay drafts (embedded Postgres)", () => {
+  it("counts each essay's own versions and lists open tasks before finished ones", async () => {
+    const db = await getDb();
+    const student = await makeUser("student");
+    const [a] = await db.insert(schema.essays).values({ studentId: student.id, title: "Essay A" }).returning();
+    const [b] = await db.insert(schema.essays).values({ studentId: student.id, title: "Essay B" }).returning();
+    await db.insert(schema.essayVersions).values([
+      { essayId: a.id, version: 1, content: "one", wordCount: 1, createdById: student.id },
+      { essayId: a.id, version: 2, content: "one two", wordCount: 2, createdById: student.id },
+      { essayId: b.id, version: 1, content: "x", wordCount: 1, createdById: student.id },
+    ]);
+    await db.insert(schema.tasks).values([
+      { studentId: student.id, title: "finished", status: "done" },
+      { studentId: student.id, title: "still to do", status: "open" },
+    ]);
+    const data = await loadStudentWorkspace(student, student.id);
+    const counts = Object.fromEntries((data?.essays ?? []).map((e) => [e.title, e.versions]));
+    expect(counts).toEqual({ "Essay A": 2, "Essay B": 1 });
+    expect(data?.tasks?.map((t) => t.title)).toEqual(["still to do", "finished"]);
+  });
+});

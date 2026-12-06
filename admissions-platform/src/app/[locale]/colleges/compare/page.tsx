@@ -90,7 +90,7 @@ export default async function ComparePage({ params, searchParams }: Params) {
         {picked.length < 2 ? (
           <p className="mt-10 rounded-2xl border border-dashed border-line p-10 text-center text-muted">{t.empty}</p>
         ) : (
-          <div className="mt-10 overflow-x-auto">
+          <div className="relative mt-10 overflow-x-auto">
             <table className="w-full min-w-[42rem] border-collapse text-left text-[0.95rem]">
               <thead>
                 <tr>

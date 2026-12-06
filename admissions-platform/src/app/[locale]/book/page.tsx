@@ -32,7 +32,7 @@ export default async function BookPage({ params, searchParams }: Params) {
         </div>
       ) : null}
       <Section className="!pt-14">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-20">
           {mentors.length ? (
             <BookingForm
               mentors={mentors}

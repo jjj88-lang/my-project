@@ -1,18 +1,22 @@
 import { expect, test } from "@playwright/test";
 import { signIn, signOut, unique } from "./helpers";
 
-const ESSAY = `My first draft ${Date.now()}`;
+// Unique per run, so the suite can be repeated against a server that is already running.
+const RUN = Date.now();
+const ESSAY = `My first draft ${RUN}`;
+const TASK = `Email the counselor about a transcript ${RUN}`;
+const REPORT = `Two sessions held (${RUN}).`;
 
 test("student, mentor and parent each see the right things", async ({ page }) => {
   // --- Student: tasks, scores and an essay draft ---
   await signIn(page, "student@proxima.test");
   await expect(page.getByRole("heading", { name: "Tasks" })).toBeVisible();
   await page.getByText("New task").click();
-  await page.getByLabel("Task", { exact: true }).fill("Email the counselor about a transcript");
+  await page.getByLabel("Task", { exact: true }).fill(TASK);
   await page.locator("#tasks").getByRole("button", { name: "Add" }).click();
-  await expect(page.getByText("Email the counselor about a transcript")).toBeVisible();
-  await page.getByRole("button", { name: "Mark as done: Email the counselor about a transcript" }).click();
-  await expect(page.getByRole("button", { name: "Mark as not done: Email the counselor about a transcript" })).toBeVisible();
+  await expect(page.getByText(TASK)).toBeVisible();
+  await page.getByRole("button", { name: `Mark as done: ${TASK}` }).click();
+  await expect(page.getByRole("button", { name: `Mark as not done: ${TASK}` })).toBeVisible();
 
   await page.getByText("New essay").click();
   await page.getByLabel("Title").fill(ESSAY);
@@ -57,9 +61,9 @@ test("student, mentor and parent each see the right things", async ({ page }) =>
   await page.getByRole("link", { name: /Demo Student/ }).click();
   await page.getByText("Write a progress report").click();
   await page.getByLabel("Period (e.g. November 2026)").fill("December 2026");
-  await page.getByLabel("Report", { exact: true }).fill("Two sessions held. Practice test reviewed. Essay brainstorming started.");
+  await page.getByLabel("Report", { exact: true }).fill(`${REPORT} Practice test reviewed. Essay brainstorming started.`);
   await page.locator("#reports").getByRole("button", { name: "Add" }).click();
-  await expect(page.getByText("Two sessions held.")).toBeVisible();
+  await expect(page.getByText(REPORT)).toBeVisible();
   await page.goto("/en/dashboard");
   await signOut(page);
 
@@ -78,7 +82,7 @@ test("student, mentor and parent each see the right things", async ({ page }) =>
   await expect(page.getByText("The summer I learned to repair bicycles")).toBeVisible();
   await page.goto("/en/dashboard");
   await page.getByRole("link", { name: /Demo Student/ }).click();
-  await expect(page.getByText("Two sessions held.")).toBeVisible();
+  await expect(page.getByText(REPORT)).toBeVisible();
 });
 
 test("one family cannot open another family's records", async ({ page, request }) => {

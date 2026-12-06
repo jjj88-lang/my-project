@@ -1,12 +1,12 @@
 "use server";
 import { redirect } from "next/navigation";
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { getDictionary } from "@/i18n/dictionaries";
 import { hasLocale, localeMeta, type Locale } from "@/i18n/config";
 import { audit } from "@/server/audit";
 import { getCurrentUser } from "@/server/auth";
-import { SlotTakenError, canChange, cancelBooking, createBooking, findBookingByToken, type BookingRow } from "@/server/booking";
+import { cancelBooking, canChange, createBooking, findBookingByToken, findEnrollmentWithRoom, SlotTakenError, type BookingRow } from "@/server/booking";
 import { getDb, schema } from "@/server/db/client";
 import { sendEmail } from "@/server/email";
 import { env } from "@/server/env";
@@ -105,14 +105,7 @@ export async function bookConsultation(_prev: FormState, formData: FormData): Pr
       if (!user) return fail("forbidden");
       const db = await getDb();
       const studentIds = user.role === "student" ? [user.id] : (await db.select({ id: schema.familyLinks.studentId }).from(schema.familyLinks).where(eq(schema.familyLinks.parentId, user.id))).map((r) => r.id);
-      if (!studentIds.length) return fail("forbidden");
-      // Sessions already on the calendar count against the allowance, so a family cannot schedule more than it bought.
-      const scheduled = sql<number>`(select count(*)::int from ${schema.bookings} where ${schema.bookings.enrollmentId} = ${schema.enrollments.id} and ${schema.bookings.status} = 'confirmed')`;
-      const [open] = await db
-        .select()
-        .from(schema.enrollments)
-        .where(and(eq(schema.enrollments.status, "active"), inArray(schema.enrollments.studentId, studentIds), sql`${schema.enrollments.sessionsUsed} + ${scheduled} < ${schema.enrollments.sessionsTotal}`))
-        .limit(1);
+      const open = await findEnrollmentWithRoom(db, studentIds);
       if (!open) return fail("forbidden");
       enrollmentId = open.id;
       studentId = open.studentId ?? undefined;

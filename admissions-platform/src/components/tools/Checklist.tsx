@@ -27,8 +27,8 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
 
   return (
     <div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label className="block min-w-0">
           <span className="eyebrow text-muted">{t.addCollege}</span>
           <select
             value=""

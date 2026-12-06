@@ -137,7 +137,7 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
             ))}
           </select>
         </label>
-        <div className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-2" role="group" aria-label={t.step2}>
+        <div className="relative -mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-2" role="group" aria-label={t.step2}>
           {days.map((d) => {
             const first = new Date((byDay.get(d) as string[])[0]);
             const on = d === activeDay;

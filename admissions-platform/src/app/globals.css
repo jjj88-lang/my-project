@@ -52,6 +52,10 @@ html:lang(ko) {
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
+  /* Browsers give fieldsets a minimum width of their content, which lets a scrolling strip inside one push the whole page sideways. */
+  fieldset { min-width: 0; }
+  /* Grid children may shrink below their content's natural width, so one wide child (a table, a scrolling strip) can never push the page sideways. */
+  .grid > * { min-width: 0; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: var(--color-ember); color: #fff; }

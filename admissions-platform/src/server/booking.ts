@@ -82,6 +82,24 @@ export async function getOpenSlots(kind: "intro" | "session", opts: { mentorIds?
   return mentors.map((m) => ({ mentorId: m.id, name: m.name, founderSlug: m.founderSlug, slots: (slots.get(m.id) ?? []).map((d) => d.toISOString()) })).filter((m) => m.slots.length > 0);
 }
 
+/**
+ * An active program, belonging to one of these students, that still has an
+ * unscheduled session. Sessions already on the calendar count against the
+ * allowance, so a family can never schedule more than it bought.
+ */
+export async function findEnrollmentWithRoom(db: Db, studentIds: string[]): Promise<typeof schema.enrollments.$inferSelect | null> {
+  if (!studentIds.length) return null;
+  // Table names are written out: inside the subquery, unqualified column names would both resolve to "bookings".
+  const scheduled = sql`(select count(*)::int from "bookings" b where b."enrollment_id" = "enrollments"."id" and b."status" = 'confirmed')`;
+  const rows = await db
+    .select()
+    .from(schema.enrollments)
+    .where(and(eq(schema.enrollments.status, "active"), inArray(schema.enrollments.studentId, studentIds), sql`"enrollments"."sessions_used" + ${scheduled} < "enrollments"."sessions_total"`))
+    .orderBy(schema.enrollments.createdAt)
+    .limit(1);
+  return rows[0] ?? null;
+}
+
 export type BookingRow = typeof schema.bookings.$inferSelect;
 export type NewBooking = Omit<typeof schema.bookings.$inferInsert, "id" | "manageTokenHash" | "endsAt" | "status" | "createdAt">;
 

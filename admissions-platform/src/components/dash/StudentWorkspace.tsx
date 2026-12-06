@@ -33,7 +33,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
             <dd className="mt-1">{data.mentors.length ? data.mentors.map((m) => m.name).join(", ") : t.student.noMentor}</dd>
           </div>
           <div>
-            <dt className="eyebrow text-muted">{dict.pricing.hero.eyebrow}</dt>
+            <dt className="eyebrow text-muted">{t.student.program}</dt>
             <dd className="mt-1 space-y-3">
               {active.length ? (
                 active.map((e) => (
@@ -219,7 +219,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
       {data.scores ? (
         <Panel id="scores" title={t.scores.title}>
           {data.scores.length ? (
-            <div className="overflow-x-auto">
+            <div className="relative overflow-x-auto">
               <table className="w-full min-w-[26rem] text-left text-sm">
                 <thead className="eyebrow text-muted">
                   <tr>
