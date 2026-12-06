@@ -37,6 +37,8 @@ Everything here is true of the code as committed. Items that block a public laun
 | No self-service account deletion | Users ask through the privacy form; an administrator erases the account | Admin → Privacy requests → Erase an account |
 | A parent cannot unlink a student, or the reverse | Needs an administrator and the database | Build an "unlink" control |
 | A minor's account works before the guardian accepts | See `docs/PRIVACY_REQUIREMENTS.md` | Decide with counsel |
+| The under-13 screen at sign-up is not a "neutral" one | The error message states the age limit, and nothing stops a child from trying again with a different date | Ask counsel; if required, reword the message and remember the refusal on the device |
+| No country-specific sign-up flow | The same consent steps apply to every visitor, although guardian-consent ages and privacy rules differ in the EU, the UK, China and Korea | Decide with counsel which countries to accept before marketing abroad |
 | The booking form still asks a student to tick "I'm 13 or older" | Self-attestation only. Under-13s are blocked properly at sign-up; on the booking form a student in grade 8 or below is redirected to a parent | Keep or remove after counsel's view |
 | Partial refunds are not applied automatically | A partial refund in Stripe is logged; sessions are not adjusted | Adjust by hand; full refunds are automatic |
 | Refunds are started in Stripe's dashboard, not in the app | No refund button | Use Stripe |
