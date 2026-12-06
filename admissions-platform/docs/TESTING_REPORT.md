@@ -11,7 +11,7 @@ Last run: 2026-12-06, on the committed code, in a Linux container with Chromium.
 | Unit and integration tests | **85 of 85 pass** (8 files) | `npm test` |
 | Translation structure | Pass | `npm run i18n:check` |
 | Production build | Pass | `npm run build` |
-| Browser tests | **22 of 22 pass** | `npm run e2e` |
+| Browser tests | **23 of 23 pass** | `npm run e2e` |
 | Automated accessibility audit | 0 failures on 33 page types, at 1280 and 390 pixels wide, plus every signed-in role | `npm run a11y` |
 | Keyboard, reduced-motion and no-JavaScript checks | 9 of 9 pass | `node scripts/keyboard-check.mjs` |
 | Dependency audit | 0 known vulnerabilities | `npm audit --omit=dev` |

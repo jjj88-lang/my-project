@@ -19,9 +19,14 @@ export const dynamic = "force-dynamic";
 export default async function DashboardPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale, dict } = await loadLocale(params);
   const user = await requireUser(locale);
-  if (user.role === "student") return <StudentHome user={user} locale={locale} dict={dict} />;
-  if (user.role === "parent") return <ParentHome user={user} locale={locale} dict={dict} />;
-  return <MentorHome user={user} locale={locale} dict={dict} />;
+  const Home = user.role === "student" ? StudentHome : user.role === "parent" ? ParentHome : MentorHome;
+  return (
+    <>
+      {/* The greeting in the layout is decoration; this is the page's heading for screen readers. */}
+      <h1 className="sr-only">{dict.app.dash.nav.home}</h1>
+      <Home user={user} locale={locale} dict={dict} />
+    </>
+  );
 }
 
 type HomeProps = { user: User; locale: Locale; dict: Dictionary };

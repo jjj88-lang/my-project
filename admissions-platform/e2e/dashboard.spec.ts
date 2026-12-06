@@ -131,3 +131,11 @@ test("a mentor manages availability and an admin sees the audit trail", async ({
   await expect(page.getByRole("heading", { name: "Audit log" })).toBeVisible();
   await expect(page.getByText("authz.denied").first()).toBeVisible();
 });
+
+test("every dashboard page has exactly one main heading", async ({ page }) => {
+  await signIn(page, "justin@proxima.test");
+  for (const path of ["/en/dashboard", "/en/dashboard/availability", "/en/dashboard/admin", "/en/dashboard/account"]) {
+    await page.goto(path);
+    await expect(page.locator("h1"), path).toHaveCount(1);
+  }
+});

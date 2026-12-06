@@ -26,8 +26,8 @@ function Orbit({ label }: { label: string }) {
       <circle cx="300" cy="300" r="130" fill="url(#ember-glow)" className="ember-pulse" style={{ transformOrigin: "300px 300px" }} />
       <circle cx="300" cy="300" r="11" fill="#ff8a63" />
       <circle cx="300" cy="300" r="5" fill="#fff3ec" />
-      {/* Three starting points */}
-      <g fontFamily="var(--font-mono)" fontSize="11" letterSpacing="1.4" fill="#aab1c2">
+      {/* Three starting points. Shown only on wide screens: on narrower ones the graphic sits behind the headline, and the labels would run under the text. */}
+      <g fontFamily="var(--font-mono)" fontSize="11" letterSpacing="1.4" fill="#aab1c2" className="hidden lg:block">
         <g>
           <circle cx="97" cy="238" r="4" fill="#e9ecf5" />
           <text x="110" y="242">{cities[0]?.toUpperCase()}</text>

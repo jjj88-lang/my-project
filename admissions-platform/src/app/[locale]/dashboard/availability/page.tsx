@@ -18,6 +18,7 @@ export default async function AvailabilityPage({ params }: { params: Promise<{ l
   const t = dict.app.dash.mentor;
   return (
     <div className="grid gap-5 lg:grid-cols-2">
+      <h1 className="sr-only">{dict.app.dash.nav.availability}</h1>
       <Panel id="availability" title={t.availabilityTitle} meta={user.timezone}>
         <p className="mb-4 text-sm leading-relaxed text-muted">{t.availabilityBody}</p>
         {rules.length ? (

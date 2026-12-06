@@ -16,6 +16,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   if (!zones.includes(user.timezone)) zones.unshift(user.timezone);
   return (
     <div className="grid gap-5 lg:grid-cols-2">
+      <h1 className="sr-only">{dict.app.dash.nav.account}</h1>
       <Panel id="profile" title={t.title} meta={user.email}>
         <ActionForm action={updateProfile} errors={dict.app.errors} success={<p>{t.saved}</p>} className="space-y-5">
           <Field label={t.name} name="name" defaultValue={user.name} required maxLength={120} autoComplete="name" />
