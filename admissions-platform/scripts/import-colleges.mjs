@@ -35,7 +35,6 @@ const OUT_FILE = path.join(ROOT, "src", "data", "colleges.generated.json");
 const API_KEY = process.env.SCORECARD_API_KEY || "DEMO_KEY";
 const OFFLINE = process.argv.includes("--offline");
 const REFRESH = process.argv.includes("--refresh");
-const TODAY = new Date().toISOString().slice(0, 10);
 
 const SCORECARD_BASE = "https://api.data.gov/ed/collegescorecard/v1/schools.json";
 const URBAN_BASE = "https://educationdata.urban.org/api/v1/college-university/ipeds/admissions-enrollment";
@@ -64,16 +63,6 @@ const METRICS = {
   medianEarnings10yr: "earnings.10_yrs_after_entry.median",
 };
 /** One representative metric per group is enough to pin the group's data year. */
-const YEAR_GROUPS = {
-  admissions: ["admissionRate", "satRw25", "satRw75", "satMath25", "satMath75", "act25", "act75", "testRequirement"],
-  enrollment: ["undergradEnrollment", "gradEnrollment", "retentionRate", "studentFacultyRatio"],
-  cost: ["tuitionInState", "tuitionOutOfState", "costOfAttendance"],
-  netPrice: ["avgNetPrice"],
-  aid: ["pellRate"],
-  debt: ["medianDebt"],
-  completion: ["gradRate"],
-  programs: [],
-};
 const YEAR_PROBES = {
   admissions: "admissionRate",
   enrollment: "undergradEnrollment",

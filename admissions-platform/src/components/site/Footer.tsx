@@ -67,7 +67,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <p className="mt-2 text-sm leading-relaxed text-mist">{f.newsletterBody}</p>
               <NewsletterForm
                 locale={locale}
-                labels={{ placeholder: f.newsletterPlaceholder, cta: f.newsletterCta, consent: f.newsletterConsent, ok: f.newsletterOk, error: dict.site.common.errorGeneric, sending: dict.site.common.sending }}
+                labels={{ placeholder: f.newsletterPlaceholder, cta: f.newsletterCta, consent: f.newsletterConsent, ok: f.newsletterOk, error: dict.site.common.errorGeneric, sending: dict.site.common.sending, rate: dict.site.common.errorRate, invalid: dict.app.errors.email }}
               />
             </div>
           </div>

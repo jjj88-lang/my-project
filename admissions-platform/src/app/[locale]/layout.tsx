@@ -7,6 +7,7 @@ import { brand } from "@/brand.config";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { RevealObserver } from "@/components/site/RevealObserver";
+import { SystemStrings } from "@/components/site/SystemStrings";
 import { hasLocale, hreflangAlternates, localeMeta, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -69,7 +70,7 @@ export default async function RootLayout({ children, params }: { children: React
         ) : null}
         <Header locale={locale} dict={dict} />
         <main id="main" className="flex-1">
-          {children}
+          <SystemStrings value={{ notFound: dict.app.notFound, failure: dict.app.failure }}>{children}</SystemStrings>
         </main>
         <Footer locale={locale} dict={dict} />
         <RevealObserver />

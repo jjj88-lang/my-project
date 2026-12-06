@@ -1,0 +1,103 @@
+import { eq } from "drizzle-orm";
+import { describe, expect, it } from "vitest";
+import { SlotTakenError, bookingIcs, canChange, cancelBooking, createBooking, dueReminders, findBookingByToken, getOpenSlots } from "@/server/booking";
+import { getDb, schema } from "@/server/db/client";
+import { guest, makeMentorWithAvailability } from "./helpers";
+
+describe("booking (embedded Postgres)", () => {
+  it("only offers times from availability the mentor entered", async () => {
+    const mentor = await makeMentorWithAvailability();
+    const mine = (await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0];
+    expect(mine.slots.length).toBeGreaterThan(50);
+    for (const s of mine.slots) {
+      const h = new Date(s).getUTCHours() * 60 + new Date(s).getUTCMinutes();
+      expect(h).toBeGreaterThanOrEqual(8 * 60);
+      expect(h + 30).toBeLessThanOrEqual(22 * 60);
+    }
+  });
+
+  it("refuses a time that was never offered", async () => {
+    const mentor = await makeMentorWithAvailability();
+    const threeAm = new Date(Date.now() + 3 * 86400_000);
+    threeAm.setUTCHours(3, 0, 0, 0);
+    await expect(createBooking(guest(mentor.id, threeAm))).rejects.toBeInstanceOf(SlotTakenError);
+    const tooSoon = new Date(Date.now() + 3600_000);
+    await expect(createBooking(guest(mentor.id, tooSoon))).rejects.toBeInstanceOf(SlotTakenError);
+  });
+
+  it("gives a slot to exactly one of two people who ask at the same moment", async () => {
+    const mentor = await makeMentorWithAvailability();
+    const slot = new Date((await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots[5]);
+    const results = await Promise.allSettled([createBooking(guest(mentor.id, slot)), createBooking(guest(mentor.id, slot)), createBooking(guest(mentor.id, slot))]);
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    for (const r of results) if (r.status === "rejected") expect(r.reason).toBeInstanceOf(SlotTakenError);
+    const db = await getDb();
+    const rows = await db.select().from(schema.bookings).where(eq(schema.bookings.mentorId, mentor.id));
+    expect(rows.filter((b) => b.status === "confirmed")).toHaveLength(1);
+  });
+
+  it("blocks overlapping times, not only identical ones", async () => {
+    const mentor = await makeMentorWithAvailability();
+    const open = (await getOpenSlots("session", { mentorIds: [mentor.id] }))[0].slots;
+    const first = new Date(open[4]);
+    await createBooking({ ...guest(mentor.id, first), kind: "session" }); // 60 minutes
+    const half = new Date(first.getTime() + 30 * 60_000);
+    await expect(createBooking(guest(mentor.id, half))).rejects.toBeInstanceOf(SlotTakenError);
+    const after = (await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots;
+    expect(after).not.toContain(first.toISOString());
+    expect(after).not.toContain(half.toISOString());
+    expect(after).toContain(new Date(first.getTime() + 60 * 60_000).toISOString());
+  });
+
+  it("frees the time again when a booking is cancelled", async () => {
+    const mentor = await makeMentorWithAvailability();
+    const slot = new Date((await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots[7]);
+    const { booking } = await createBooking(guest(mentor.id, slot));
+    await cancelBooking(booking.id);
+    expect((await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots).toContain(slot.toISOString());
+    const again = await createBooking(guest(mentor.id, slot));
+    expect(again.booking.status).toBe("confirmed");
+  });
+
+  it("stores only a hash of the manage link and finds the booking by the real token", async () => {
+    const mentor = await makeMentorWithAvailability();
+    const slot = new Date((await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots[9]);
+    const { booking, manageToken } = await createBooking(guest(mentor.id, slot));
+    expect(booking.manageTokenHash).not.toContain(manageToken);
+    expect((await findBookingByToken(manageToken))?.id).toBe(booking.id);
+    expect(await findBookingByToken(`${manageToken.slice(0, -2)}xx`)).toBeNull();
+    expect(await findBookingByToken("short")).toBeNull();
+  });
+
+  it("allows online changes only up to 24 hours before", async () => {
+    const mentor = await makeMentorWithAvailability();
+    const slot = new Date((await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots[11]);
+    const { booking } = await createBooking(guest(mentor.id, slot));
+    expect(canChange(booking, new Date(slot.getTime() - 25 * 3600_000))).toBe(true);
+    expect(canChange(booking, new Date(slot.getTime() - 23 * 3600_000))).toBe(false);
+    expect(canChange({ ...booking, status: "cancelled" }, new Date(slot.getTime() - 48 * 3600_000))).toBe(false);
+  });
+
+  it("finds bookings due a reminder exactly once", async () => {
+    const mentor = await makeMentorWithAvailability();
+    const slot = new Date((await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots[0]);
+    const { booking } = await createBooking(guest(mentor.id, slot));
+    const at = new Date(slot.getTime() - 20 * 3600_000);
+    expect((await dueReminders(24, at)).map((b) => b.id)).toContain(booking.id);
+    const db = await getDb();
+    await db.update(schema.bookings).set({ reminderSentAt: new Date() }).where(eq(schema.bookings.id, booking.id));
+    expect((await dueReminders(24, at)).map((b) => b.id)).not.toContain(booking.id);
+  });
+
+  it("produces a valid calendar file with escaped text", async () => {
+    const mentor = await makeMentorWithAvailability();
+    const slot = new Date((await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots[13]);
+    const { booking } = await createBooking(guest(mentor.id, slot));
+    const ics = bookingIcs(booking, "Call; with, mentor", "Line one\nLine two", "https://example.test/x");
+    expect(ics).toContain("BEGIN:VEVENT");
+    expect(ics).toContain("SUMMARY:Call\\; with\\, mentor");
+    expect(ics).toContain("DESCRIPTION:Line one\\nLine two");
+    expect(ics).toContain(`DTSTART:${slot.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`);
+    expect(ics.split("\r\n").at(-1)).toBe("END:VCALENDAR");
+  });
+});

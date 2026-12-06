@@ -1,7 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { subscribeNewsletter, type FormState } from "@/server/actions/public";
+import { keepValues } from "@/components/forms/ActionForm";
+import { subscribeNewsletter } from "@/server/actions/public";
+import type { FormState } from "@/server/form";
 import type { Locale } from "@/i18n/config";
 
 export function NewsletterForm({
@@ -9,7 +11,7 @@ export function NewsletterForm({
   labels,
 }: {
   locale: Locale;
-  labels: { placeholder: string; cta: string; consent: string; ok: string; error: string; sending: string };
+  labels: { placeholder: string; cta: string; consent: string; ok: string; error: string; sending: string; rate: string; invalid: string };
 }) {
   const [state, action, pending] = useActionState<FormState, FormData>(subscribeNewsletter, { status: "idle" });
   if (state.status === "ok") {
@@ -20,7 +22,7 @@ export function NewsletterForm({
     );
   }
   return (
-    <form action={action} className="mt-4" noValidate>
+    <form action={action} onSubmit={keepValues(action)} className="mt-4" noValidate>
       <input type="hidden" name="locale" value={locale} />
       {/* Honeypot: real visitors never see or fill this field. */}
       <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
@@ -48,7 +50,7 @@ export function NewsletterForm({
       </p>
       {state.status === "error" ? (
         <p role="alert" className="mt-2 text-sm text-[#ffb199]">
-          {state.message || labels.error}
+          {state.code === "rate" ? labels.rate : state.fields?.email ? labels.invalid : labels.error}
         </p>
       ) : null}
     </form>

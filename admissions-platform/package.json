@@ -6,7 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "start:demo": "SEED_DEMO=1 next start",
+    "start:e2e": "SEED_DEMO=1 DISABLE_RATE_LIMITS=1 PGLITE_DIR=memory INSECURE_COOKIES=1 SITE_URL=http://localhost:3100 next start -p 3100",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "create-admin": "tsx --conditions=react-server scripts/create-admin.ts",
+    "i18n:check": "tsx scripts/i18n-check.ts",
+    "import-colleges": "node scripts/import-colleges.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
@@ -15,6 +25,7 @@
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "stripe": "^23.2.0",
     "zod": "^4.6.7"
   },

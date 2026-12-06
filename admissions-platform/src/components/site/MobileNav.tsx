@@ -25,8 +25,11 @@ export function MobileNav({
   footer?: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Remember which page the menu was opened on: arriving at a different page closes it without an effect.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === pathname;
+  const setOpen = (next: boolean) => setOpenAt(next ? pathname : null);
 
   useEffect(() => {
     const d = ref.current;
@@ -34,9 +37,6 @@ export function MobileNav({
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
   }, [open]);
-
-  // Close when navigation completes.
-  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <div className="lg:hidden">

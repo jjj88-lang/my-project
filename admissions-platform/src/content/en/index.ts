@@ -8,6 +8,7 @@ import { collegesContent } from "./colleges";
 import { tools } from "./tools";
 import { resources } from "./resources";
 import { legal } from "./legal";
+import { app } from "./app";
 
 export const en = {
   site,
@@ -20,6 +21,7 @@ export const en = {
   tools,
   resources,
   legal,
+  app,
 };
 
 export type Dictionary = typeof en;
