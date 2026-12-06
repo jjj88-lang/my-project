@@ -33,7 +33,7 @@ Everything here is true of the code as committed. Items that block a public laun
 | --- | --- | --- |
 | No email verification at sign-up | An account can be created with an address the person does not own | Add before launch |
 | No two-factor sign-in | Administrator accounts rest on one password | Long unique passwords; add TOTP before launch |
-| Every mentor is an administrator; no screen to add mentors | Fine for three founders, wrong for employees | `npm run create-admin`; build mentor management before hiring |
+| No screen to add mentors, and the only command that creates one (`npm run create-admin`) also makes them an administrator | Fine for three founders, wrong for employees. (The demo has two mentors without administrator rights, so the permission itself works) | Build mentor management before hiring |
 | No self-service account deletion | Users ask through the privacy form; an administrator erases the account | Admin → Privacy requests → Erase an account |
 | A parent cannot unlink a student, or the reverse | Needs an administrator and the database | Build an "unlink" control |
 | A minor's account works before the guardian accepts | See `docs/PRIVACY_REQUIREMENTS.md` | Decide with counsel |

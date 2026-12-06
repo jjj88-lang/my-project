@@ -92,7 +92,7 @@ These are real. Each is also listed in `docs/KNOWN_ISSUES.md`.
 | Sessions last 30 days with no idle timeout | A forgotten shared computer stays signed in | Add an idle timeout for mentor and admin accounts |
 | A minor's account works before the guardian accepts | The guardian is emailed, not asked first | Decide with counsel whether accounts must wait for the guardian |
 | Booking manage links never expire | Anyone holding an old confirmation email can view that booking's page | Expire the link some days after the session |
-| No way to create a mentor without administrator rights, and no screen for it | Every mentor is an administrator | Add a mentor-management screen before hiring anyone |
+| No way to create a mentor without administrator rights outside the demo, and no screen for it | Every real mentor account would be an administrator | Add a mentor-management screen before hiring anyone |
 | No automated dependency or secret scanning | A vulnerable package could go unnoticed | Turn on Dependabot and secret scanning in the GitHub repository |
 | No penetration test, no professional review | Unknown unknowns | Commission one before taking payment |
 

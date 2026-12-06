@@ -68,7 +68,7 @@ Help families get through U.S. college admissions with mentors who did it last y
 | Student workspace: tasks, essays with numbered versions and mentor feedback, test scores, activities, session notes, progress reports, messages | Built | Plain text; no uploads |
 | Parent dashboard: linked students, progress, reports, messages, billing; essays only if shared | Built | |
 | Mentor dashboard: assigned students, bookings, notes, reports, availability, meeting link | Built | |
-| Admin: users, mentor assignment, bookings, orders, contact and privacy requests, email outbox, audit log, account erasure | Built | Every mentor is an administrator today |
+| Admin: users, mentor assignment, bookings, orders, contact and privacy requests, email outbox, audit log, account erasure | Built | Outside the demo, the only way to create a mentor also makes them an administrator |
 | Account settings, language, time zone, data export | Built | |
 | Notifications | Not built | |
 

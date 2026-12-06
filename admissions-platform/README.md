@@ -44,7 +44,7 @@ npm run start:demo
 | Demo account | Role |
 | --- | --- |
 | `justin@proxima.test` | Mentor and administrator |
-| `taiyo@proxima.test`, `brian@proxima.test` | Mentors and administrators |
+| `taiyo@proxima.test`, `brian@proxima.test` | Mentors |
 | `parent@proxima.test` | Parent, linked to the demo student |
 | `student@proxima.test` | Student |
 
