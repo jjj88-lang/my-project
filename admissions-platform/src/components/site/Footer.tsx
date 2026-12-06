@@ -47,6 +47,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         ["/legal/terms", f.terms],
         ["/legal/refunds", f.refunds],
         ["/legal/disclaimer", f.disclaimer],
+        ["/legal/cookies", f.cookies],
         ["/legal/accessibility", f.accessibility],
         ["/legal/privacy-requests", f.dataRequests],
         ["/data-methodology", f.dataMethodology],

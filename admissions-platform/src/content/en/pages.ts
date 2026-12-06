@@ -346,6 +346,63 @@ const international: PageContent = {
   ],
 };
 
+const dataMethodology: PageContent = {
+  metaTitle: "Data methodology",
+  metaDescription: "Where the figures in the College Explorer come from, which years they describe, how they are defined and what they cannot tell you.",
+  eyebrow: "Data methodology",
+  title: "Where our numbers come from.",
+  body: "Families make expensive decisions with admissions data, so we hold ours to a simple standard: every figure has an official source, a year and a retrieval date. If we can't source it, we don't show it.",
+  blocks: [
+    {
+      kind: "points",
+      eyebrow: "Principles",
+      title: "Four rules we follow.",
+      style: "numbered",
+      items: [
+        { title: "Official sources only", body: "College data comes from the U.S. Department of Education's College Scorecard and the federal IPEDS surveys that colleges are required to complete. We don't use rankings, forums or estimates." },
+        { title: "The year is always shown", body: "Admissions figures describe a specific entering class and cost figures a specific academic year. Both are printed beside the numbers." },
+        { title: "Missing means missing", body: "When a college did not report a value, we show \"Not published\". We never fill gaps with guesses or older numbers presented as current." },
+        { title: "No predictions", body: "We describe how selective a college is overall. We do not estimate any individual's chance of admission, because no honest method exists." },
+      ],
+    },
+    {
+      kind: "points",
+      eyebrow: "Definitions",
+      title: "What each figure means.",
+      style: "columns",
+      tone: "paper-2",
+      items: [
+        { title: "Admit rate", body: "First-year applicants admitted divided by first-year applicants, for the fall entering class shown. Rates differ by round, program and applicant group; this is the overall figure." },
+        { title: "Test score ranges", body: "The 25th and 75th percentile scores of enrolled first-year students who submitted scores. At test-optional colleges, submitters tend to have higher scores, so ranges can overstate what is typical." },
+        { title: "SAT total range", body: "Where we show a combined SAT range, it is the sum of the two section percentiles. It approximates, but is not identical to, the true composite range." },
+        { title: "Cost of attendance", body: "The college's published annual budget for a full-time student living on campus: tuition, fees, housing, food, books and personal expenses, before any aid." },
+        { title: "Average net price", body: "Cost of attendance minus average grants and scholarships, for first-time full-time students receiving federal aid. For public universities it covers in-state students only." },
+        { title: "Net price by income", body: "The same calculation for five family-income bands. It reflects U.S. students who received federal aid, not international students." },
+        { title: "Graduation rate", body: "Share of first-time, full-time students completing a bachelor's degree within six years at the same college." },
+        { title: "Median earnings", body: "Median earnings ten years after entering, for former students who received federal aid and are working. It varies greatly by field of study." },
+        { title: "Testing policy", body: "The policy each college reported in the most recent federal survey. Policies have changed often, so we label this clearly and link to the official site rather than present it as current." },
+      ],
+    },
+    {
+      kind: "points",
+      eyebrow: "Limits",
+      title: "What this data cannot tell you.",
+      style: "check",
+      items: [
+        { title: "Your own chances", body: "Admission depends on the whole application in the context of a particular year's pool." },
+        { title: "Your own price", body: "Use each college's net price calculator, linked from its page, for an estimate based on your family's finances." },
+        { title: "This year's numbers", body: "Federal data is published one to two years after the fact. Colleges' own sites and Common Data Sets may be more recent." },
+        { title: "Deadlines and requirements", body: "We have not yet verified application deadlines or current testing requirements college by college, so we don't display them. Check each college's admissions site." },
+      ],
+    },
+    {
+      kind: "note",
+      title: "Found an error?",
+      body: "Tell us through the contact page. We will check it against the source and correct it, and we keep a record of every correction.",
+    },
+  ],
+};
+
 const faq = {
   metaTitle: "Frequently asked questions",
   metaDescription: "Answers about Proxima's mentors, services, pricing, essay ethics, privacy and how sessions work.",
@@ -394,4 +451,4 @@ const faq = {
   ],
 };
 
-export const pages = { about, methodology, how, parents, students, international, faq };
+export const pages = { about, methodology, how, parents, students, international, dataMethodology, faq };

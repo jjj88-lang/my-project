@@ -4,6 +4,10 @@ import { foundersContent } from "./founders";
 import { pricing } from "./pricing";
 import { pages } from "./pages";
 import { services } from "./services";
+import { collegesContent } from "./colleges";
+import { tools } from "./tools";
+import { resources } from "./resources";
+import { legal } from "./legal";
 
 export const en = {
   site,
@@ -12,6 +16,10 @@ export const en = {
   pricing,
   pages,
   services,
+  colleges: collegesContent,
+  tools,
+  resources,
+  legal,
 };
 
 export type Dictionary = typeof en;
