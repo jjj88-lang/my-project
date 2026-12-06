@@ -67,7 +67,7 @@ async function StudentCards({ ids, locale, dict, empty }: { ids: string[]; local
                 <span className="block font-medium">{s.name}</span>
                 <span className="num mt-0.5 block text-xs text-muted">{mine.length ? fmt(t.tasks.progress, { done: mine.filter((x) => x.status === "done").length, total: mine.length }) : t.tasks.title}</span>
               </span>
-              <span className="text-sm font-medium text-ember-700">{t.open} →</span>
+              <span className="text-sm font-medium text-pine-700">{t.open} →</span>
             </Link>
           </li>
         );
@@ -108,7 +108,7 @@ async function ParentHome({ user, locale, dict }: HomeProps) {
                   </span>
                   <span className="flex items-center gap-3">
                     <span className="num">{formatPrice(o.amountCents, dl)}</span>
-                    <Pill tone={o.status === "paid" ? "leaf" : o.status === "pending" ? "ember" : "plain"}>{t.parent.orderStatus[o.status]}</Pill>
+                    <Pill tone={o.status === "paid" ? "leaf" : o.status === "pending" ? "accent" : "plain"}>{t.parent.orderStatus[o.status]}</Pill>
                   </span>
                 </li>
               ))}
@@ -116,7 +116,7 @@ async function ParentHome({ user, locale, dict }: HomeProps) {
           ) : (
             <Empty>
               {t.parent.noOrders}{" "}
-              <Link href={href(locale, "/pricing")} className="font-medium text-ember-700 underline underline-offset-2">
+              <Link href={href(locale, "/pricing")} className="font-medium text-pine-700 underline underline-offset-2">
                 {t.student.browse}
               </Link>
             </Empty>

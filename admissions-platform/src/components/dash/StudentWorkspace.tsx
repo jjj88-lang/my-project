@@ -40,7 +40,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
                   <div key={e.id}>
                     <p className="font-medium">{items[e.packageSlug]?.name ?? e.packageSlug}</p>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line" role="img" aria-label={fmt(t.student.sessionsUsed, { used: e.sessionsUsed, total: e.sessionsTotal })}>
-                      <div className="h-full rounded-full bg-ember-600" style={{ width: `${e.sessionsTotal ? Math.round((e.sessionsUsed / e.sessionsTotal) * 100) : 0}%` }} />
+                      <div className="h-full rounded-full bg-pine-600" style={{ width: `${e.sessionsTotal ? Math.round((e.sessionsUsed / e.sessionsTotal) * 100) : 0}%` }} />
                     </div>
                     <p className="num mt-1.5 text-xs text-muted">{fmt(t.student.sessionsUsed, { used: e.sessionsUsed, total: e.sessionsTotal })}</p>
                   </div>
@@ -49,7 +49,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
                 <p>
                   {t.student.noEnrollment}{" "}
                   {data.rel.self || data.rel.parent ? (
-                    <Link href={href(locale, "/pricing")} className="font-medium text-ember-700 underline underline-offset-2">
+                    <Link href={href(locale, "/pricing")} className="font-medium text-pine-700 underline underline-offset-2">
                       {t.student.browse}
                     </Link>
                   ) : null}
@@ -182,7 +182,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
                       )}
                     </p>
                     <p className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-muted">
-                      <Pill tone={e.status === "final" ? "leaf" : e.status === "in_review" ? "ember" : "plain"}>{t.essays.status[e.status as keyof typeof t.essays.status] ?? e.status}</Pill>
+                      <Pill tone={e.status === "final" ? "leaf" : e.status === "in_review" ? "accent" : "plain"}>{t.essays.status[e.status as keyof typeof t.essays.status] ?? e.status}</Pill>
                       <span className="num">{e.versions ? fmt(t.essays.versions, { n: e.versions }) : t.essays.noVersions}</span>
                       {data.rel.parent && !readable ? <span>{t.essays.parentPrivate}</span> : e.sharedWithParents ? <span>{t.essays.shared}</span> : null}
                     </p>
@@ -362,7 +362,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
           {data.notes.length ? (
             <ul className="space-y-5">
               {data.notes.map((n) => (
-                <li key={n.id} className="border-l-2 border-ember-600 pl-4">
+                <li key={n.id} className="border-l-2 border-pine-600 pl-4">
                   <p className="num text-xs text-muted">
                     {day(n.heldOn, dl)} · {n.mentorName}
                   </p>
@@ -447,7 +447,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
               {data.messages.map((m) => {
                 const mine = m.authorId === viewer.id;
                 return (
-                  <li key={m.id} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.95rem] ${mine ? "ml-auto bg-ink text-paper" : "border border-line bg-card"}`}>
+                  <li key={m.id} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.95rem] ${mine ? "ml-auto bg-pine-600 text-white" : "border border-line bg-card"}`}>
                     <p className={`num text-xs ${mine ? "text-paper/70" : "text-muted"}`}>
                       {m.authorName} · {t.roles[m.authorRole as keyof typeof t.roles] ?? m.authorRole} · {moment(m.createdAt, viewer.timezone, dl)}
                     </p>

@@ -29,10 +29,10 @@ export default async function ToolsPage({ params }: LocaleParams) {
           {CARDS.map(([key, path], i) => (
             <li key={key} className="reveal bg-card">
               <Link href={href(locale, path)} className="group flex h-full flex-col p-8 transition-colors hover:bg-paper-2">
-                <span className="num text-sm text-ember-700">{String(i + 1).padStart(2, "0")}</span>
+                <span className="num text-sm text-pine-700">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="display mt-4 text-3xl">{t.cards[key].title}</h2>
                 <p className="mt-3 flex-1 leading-relaxed text-muted">{t.cards[key].body}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ember-700">
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-pine-700">
                   {t.open}
                   <Arrow className="transition-transform group-hover:translate-x-1" />
                 </span>

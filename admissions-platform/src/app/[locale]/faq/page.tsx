@@ -16,7 +16,7 @@ export default async function FaqPage({ params }: LocaleParams) {
     <>
       <FaqJsonLd items={t.groups.flatMap((g) => g.items)} />
       <PageHero eyebrow={t.eyebrow} title={t.title} body={t.body}>
-        <ButtonLink href={href(locale, "/contact")} variant="ghost-dark" arrow>
+        <ButtonLink href={href(locale, "/contact")} variant="ghost" arrow>
           {dict.site.nav.contact}
         </ButtonLink>
       </PageHero>

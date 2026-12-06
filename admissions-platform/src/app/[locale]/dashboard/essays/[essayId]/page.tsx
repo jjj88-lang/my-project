@@ -52,7 +52,7 @@ export default async function EssayPage({ params }: { params: Promise<{ locale: 
       <h1 className="display mt-2 text-4xl sm:text-5xl">{essay.title}</h1>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
         {essay.college ? <span>{essay.college}</span> : null}
-        <Pill tone={essay.status === "final" ? "leaf" : essay.status === "in_review" ? "ember" : "plain"}>{t.status[essay.status as keyof typeof t.status] ?? essay.status}</Pill>
+        <Pill tone={essay.status === "final" ? "leaf" : essay.status === "in_review" ? "accent" : "plain"}>{t.status[essay.status as keyof typeof t.status] ?? essay.status}</Pill>
         <span>{essay.sharedWithParents ? t.shared : t.private}</span>
       </p>
       {essay.prompt ? (
@@ -110,7 +110,7 @@ export default async function EssayPage({ params }: { params: Promise<{ locale: 
             return (
               <Panel key={v.id} id={`v${v.version}`} title={fmt(t.version, { n: v.version })} meta={`${fmt(t.words, { n: v.wordCount })} · ${moment(v.createdAt, user.timezone, dl)}`}>
                 <details open={i === 0 && !canWrite}>
-                  <summary className="cursor-pointer text-sm font-medium text-ember-700">{t.draft}</summary>
+                  <summary className="cursor-pointer text-sm font-medium text-pine-700">{t.draft}</summary>
                   <div className="mt-3 max-w-prose whitespace-pre-line font-serif text-[1.05rem] leading-relaxed">{v.content}</div>
                 </details>
                 <h3 className="eyebrow mt-5 text-muted">{t.feedback}</h3>

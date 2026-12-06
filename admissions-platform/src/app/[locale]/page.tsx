@@ -1,18 +1,20 @@
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/home/Hero";
 import {
+  AdmitsStrip,
+  CostSection,
   DifferentSection,
-  ExplorerSection,
   FaqSection,
   FinalCta,
+  FirstSessionSection,
   FoundersSection,
   JourneySection,
+  MapSection,
   ParentsSection,
   PricingSection,
-  ProblemSection,
   ProofSection,
   ServicesSection,
-  SolutionSection,
+  WhySection,
 } from "@/components/home/sections";
 import { brand } from "@/brand.config";
 import { hasLocale } from "@/i18n/config";
@@ -27,7 +29,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const org = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    name: brand.name,
+    name: brand.legalName,
     description: dict.site.meta.description,
     url: `${brand.siteUrl}/${locale}`,
     foundingDate: String(brand.founded),
@@ -37,13 +39,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, "\\u003c") }} />
       <Hero {...p} />
+      <AdmitsStrip {...p} />
+      <WhySection {...p} />
+      <FirstSessionSection {...p} />
       <FoundersSection {...p} />
-      <ProblemSection {...p} />
-      <SolutionSection {...p} />
       <ServicesSection {...p} />
       <JourneySection {...p} />
+      <MapSection {...p} />
+      <CostSection {...p} />
       <DifferentSection {...p} />
-      <ExplorerSection {...p} />
       <PricingSection {...p} />
       <ParentsSection {...p} />
       <ProofSection {...p} />

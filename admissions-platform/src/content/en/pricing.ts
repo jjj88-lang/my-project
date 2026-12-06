@@ -2,7 +2,7 @@ export const pricing = {
   hero: {
     eyebrow: "Pricing",
     title: "Every price, in plain sight.",
-    body: "Start with a free call. Buy a single session, a focused package or a full program. No quote forms and no sales pressure.",
+    body: "Your first session is complimentary. After that, buy a single session, a focused package or a full program. No quote forms and no sales pressure.",
   },
   proposedBanner: "Proposed pricing. These figures are shown for preview and will be confirmed by the founders before launch.",
   currencyNote: "All prices are in U.S. dollars. Sessions are held online by video.",
@@ -10,7 +10,7 @@ export const pricing = {
     start: { title: "Start here", body: "Meet a founder and get a clear next step." },
     sessions: { title: "Single sessions", body: "One focused hour on whatever you need most." },
     test: { title: "SAT & ACT preparation", body: "Structured coaching with a diagnostic, a plan and weekly accountability." },
-    essay: { title: "Essays & applications", body: "Coaching that keeps the writing yours." },
+    essay: { title: "Essays & applications", body: "Help from the first idea to the final polish." },
     mentorship: { title: "Ongoing mentorship", body: "A mentor alongside you for a month, a season or a year." },
   },
   labels: {
@@ -24,17 +24,17 @@ export const pricing = {
     includes: "What's included",
     bestFor: "Best for",
     buy: "Get started",
-    book: "Book your free call",
+    book: "Book your free first session",
     popular: "Our suggestion",
     details: "Details",
-    checkoutSoon: "Online checkout opens at launch. For now, book a free call and we'll set you up.",
+    checkoutSoon: "Online checkout opens at launch. For now, book your free first session and we'll set you up.",
   },
   items: {
     "intro-consultation": {
-      name: "Intro consultation",
-      tagline: "A 30-minute video call with a founder.",
-      bestFor: "Every family. Start here.",
-      includes: ["A look at where your student stands today", "Honest advice on what to prioritize next", "A recommendation on which service fits, if any", "No obligation and no follow-up pressure"],
+      name: "Complimentary first session",
+      tagline: "30 minutes by video with a founder: a planning call or a trial lesson.",
+      bestFor: "Every new family. Start here.",
+      includes: ["A planning call, or a trial lesson in SAT, ACT or essays: your choice", "A look at where your student stands today", "Honest advice on what to prioritize next", "No card, no obligation and no follow-up pressure"],
     },
     "single-session": {
       name: "Single session",
@@ -64,7 +64,7 @@ export const pricing = {
       name: "Personal statement",
       tagline: "From blank page to a finished essay in your own voice.",
       bestFor: "Rising seniors writing the Common App or Coalition essay.",
-      includes: ["Five 60-minute sessions: brainstorm, outline, three draft reviews", "Written feedback on up to three drafts between sessions", "Final proofreading pass", "We never write or rewrite your essay"],
+      includes: ["Five 60-minute sessions: brainstorm, outline, three draft reviews", "Written feedback on up to three drafts between sessions", "Final proofreading pass"],
     },
     supplements: {
       name: "Supplemental essays",

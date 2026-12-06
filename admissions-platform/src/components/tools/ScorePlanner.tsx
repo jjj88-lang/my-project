@@ -10,7 +10,7 @@ const EMPTY: string[] = [];
 export function ScorePlanner({ t, rows, year }: { t: T; rows: SlimCollege[]; year: string }) {
   const [test, setTest] = useState<"sat" | "act">("sat");
   const [raw, setRaw] = useState("");
-  const [picked, setPicked] = useLocalStore<string[]>("proxima.scoreColleges", EMPTY);
+  const [picked, setPicked] = useLocalStore<string[]>("trailmark.scoreColleges", EMPTY);
   const limits = test === "sat" ? { min: 400, max: 1600, step: 10 } : { min: 1, max: 36, step: 1 };
   const score = raw === "" ? null : Number(raw);
   const valid = score !== null && Number.isFinite(score) && score >= limits.min && score <= limits.max;
@@ -80,7 +80,7 @@ export function ScorePlanner({ t, rows, year }: { t: T; rows: SlimCollege[]; yea
                       </span>
                     </div>
                     <div className="relative mt-2 h-2 rounded-full bg-ink/10" aria-hidden="true">
-                      <span className="absolute inset-y-0 rounded-full bg-ember-600/80" style={{ left: `${pos(range.lo)}%`, width: `${Math.max(1.5, pos(range.hi) - pos(range.lo))}%` }} />
+                      <span className="absolute inset-y-0 rounded-full bg-pine-600/80" style={{ left: `${pos(range.lo)}%`, width: `${Math.max(1.5, pos(range.hi) - pos(range.lo))}%` }} />
                       {valid ? <span className="absolute -top-1.5 h-5 w-1 -translate-x-1/2 rounded bg-ink ring-2 ring-card" style={{ left: `${pos(score)}%` }} /> : null}
                     </div>
                   </div>

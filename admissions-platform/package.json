@@ -17,7 +17,8 @@
     "create-admin": "tsx --conditions=react-server scripts/create-admin.ts",
     "i18n:check": "tsx scripts/i18n-check.ts",
     "import-colleges": "node scripts/import-colleges.mjs",
-    "a11y": "node scripts/a11y.mjs"
+    "a11y": "node scripts/a11y.mjs",
+    "build-map": "node scripts/build-map.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
@@ -38,12 +39,16 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "axe-core": "^4.14.1",
+    "d3-geo": "^3.1.2",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "tailwindcss": "4.3.3",
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
+    "us-atlas": "^3.0.1",
     "vitest": "^5.1.2"
   }
 }

@@ -51,7 +51,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           <h3 className="mt-7 font-medium">{t.deleteTitle}</h3>
           <p className="mt-1 text-sm text-muted">
             {t.deleteBody}{" "}
-            <Link href={href(locale, "/legal/privacy-requests")} className="font-medium text-ember-700 underline underline-offset-2">
+            <Link href={href(locale, "/legal/privacy-requests")} className="font-medium text-pine-700 underline underline-offset-2">
               {dict.app.privacyRequests.metaTitle}
             </Link>
           </p>

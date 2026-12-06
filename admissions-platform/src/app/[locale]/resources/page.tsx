@@ -19,12 +19,12 @@ export default async function ResourcesPage({ params }: LocaleParams) {
       <Section>
         <Link href={href(locale, `/resources/${lead.slug}`)} className="reveal group grid gap-6 rounded-2xl border border-line bg-card p-8 transition-colors hover:bg-paper-2 sm:p-12 lg:grid-cols-[7fr_5fr] lg:items-end">
           <div>
-            <Tag tone="ember">{t.page.categories[lead.category]}</Tag>
+            <Tag tone="accent">{t.page.categories[lead.category]}</Tag>
             <h2 className="display mt-5 text-4xl sm:text-6xl">{lead.title}</h2>
           </div>
           <div>
             <p className="text-lg leading-relaxed text-muted">{lead.description}</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 font-medium text-ember-700">
+            <span className="mt-5 inline-flex items-center gap-1.5 font-medium text-pine-700">
               {dict.site.common.readMore}
               <Arrow className="transition-transform group-hover:translate-x-1" />
             </span>
@@ -40,7 +40,7 @@ export default async function ResourcesPage({ params }: LocaleParams) {
                 </div>
                 <h2 className="display mt-5 text-3xl">{a.title}</h2>
                 <p className="mt-3 flex-1 leading-relaxed text-muted">{a.description}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ember-700">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-pine-700">
                   {dict.site.common.readMore}
                   <Arrow className="transition-transform group-hover:translate-x-1" />
                 </span>

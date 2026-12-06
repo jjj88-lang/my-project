@@ -16,7 +16,7 @@ export function Timeline({ t, grades, print }: { t: T["timeline"]; grades: T["gr
         <div role="group" aria-label={t.from} className="flex flex-wrap items-center gap-2">
           <span className="eyebrow mr-2 text-muted">{t.from}</span>
           {GRADES.map((g) => (
-            <button key={g} type="button" aria-pressed={from === g} onClick={() => setFrom(g)} className={`min-h-10 rounded-full border px-5 text-sm font-medium ${from === g ? "border-ink bg-ink text-paper" : "border-line bg-card hover:border-ink/50"}`}>
+            <button key={g} type="button" aria-pressed={from === g} onClick={() => setFrom(g)} className={`min-h-10 rounded-full border px-5 text-sm font-medium ${from === g ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`}>
               {grades[g]}
             </button>
           ))}
@@ -32,11 +32,11 @@ export function Timeline({ t, grades, print }: { t: T["timeline"]; grades: T["gr
             <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
               {SEASONS.map((s) => (
                 <li key={s} className="bg-card p-6">
-                  <h3 className="eyebrow text-ember-700">{t.seasons[s]}</h3>
+                  <h3 className="eyebrow text-pine-700">{t.seasons[s]}</h3>
                   <ul className="mt-3 space-y-3 text-[0.95rem] leading-relaxed">
                     {t.plan[g][s].map((line) => (
                       <li key={line} className="flex gap-2.5">
-                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-ember" />
+                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-sun" />
                         {line}
                       </li>
                     ))}

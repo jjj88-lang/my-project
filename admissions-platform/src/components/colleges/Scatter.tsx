@@ -41,13 +41,13 @@ export function Scatter({ rows, t, basePath }: { rows: SlimCollege[]; t: Explore
           {yTicks.map((v) => (
             <g key={`y${v}`}>
               <line x1={M.left} x2={W - M.right} y1={y(v)} y2={y(v)} stroke="#14161b" strokeOpacity={v === 0 ? 0.35 : 0.08} />
-              <text x={M.left - 10} y={y(v) + 4} textAnchor="end" className="fill-muted font-mono text-[11px]">
+              <text x={M.left - 10} y={y(v) + 4} textAnchor="end" className="fill-muted text-[11px]">
                 ${v / 1000}k
               </text>
             </g>
           ))}
           {xTicks.map((v) => (
-            <text key={`x${v}`} x={x(v)} y={H - M.bottom + 20} textAnchor="middle" className="fill-muted font-mono text-[11px]">
+            <text key={`x${v}`} x={x(v)} y={H - M.bottom + 20} textAnchor="middle" className="fill-muted text-[11px]">
               {Math.round(v * 100)}%
             </text>
           ))}

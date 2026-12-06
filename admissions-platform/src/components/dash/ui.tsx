@@ -2,7 +2,7 @@ import { cloneElement, useId, type ReactElement, type ReactNode } from "react";
 
 export const inputClass = "mt-1 block h-11 w-full rounded-lg border border-line bg-card px-3 text-[0.95rem] outline-none focus-visible:border-ink";
 export const areaClass = "mt-1 block min-h-28 w-full rounded-lg border border-line bg-card px-3 py-2.5 text-[0.95rem] leading-relaxed outline-none focus-visible:border-ink";
-export const smallButton = "inline-flex min-h-10 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-paper transition-colors hover:bg-night-3";
+export const smallButton = "inline-flex min-h-10 items-center justify-center rounded-full bg-pine-600 px-4 text-sm font-medium text-white transition-colors hover:bg-pine-700";
 export const quietButton = "inline-flex min-h-9 items-center justify-center rounded-full border border-line px-3 text-xs font-medium text-muted transition-colors hover:border-ink hover:text-ink";
 
 export function Panel({ id, title, meta, children }: { id: string; title: string; meta?: ReactNode; children: ReactNode }) {
@@ -23,7 +23,7 @@ export function Panel({ id, title, meta, children }: { id: string; title: string
 export function Disclosure({ label, children }: { label: string; children: ReactNode }) {
   return (
     <details className="group mt-5 rounded-xl border border-dashed border-line open:border-solid open:bg-card">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 text-sm font-medium text-ember-700 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 text-sm font-medium text-pine-700 [&::-webkit-details-marker]:hidden">
         <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-45">
           +
         </span>
@@ -51,8 +51,8 @@ export function Empty({ children }: { children: ReactNode }) {
   return <p className="text-sm text-muted">{children}</p>;
 }
 
-export function Pill({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "ember" | "leaf" }) {
-  const tones = { plain: "border-line text-muted", ember: "border-ember/40 bg-ember/10 text-ember-700", leaf: "border-leaf/30 bg-leaf/10 text-leaf" } as const;
+export function Pill({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "accent" | "leaf" }) {
+  const tones = { plain: "border-line text-muted", accent: "border-sun-600/50 bg-sun-100 text-ink", leaf: "border-leaf/30 bg-leaf/10 text-leaf" } as const;
   return <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${tones[tone]}`}>{children}</span>;
 }
 

@@ -26,7 +26,7 @@ const page = await ctx.newPage();
 if (process.env.LOGIN) {
   await page.goto(`${base}/en/login`);
   await page.fill("#email", process.env.LOGIN);
-  await page.fill("#password", process.env.LOGIN_PASSWORD || "proxima-demo-2026");
+  await page.fill("#password", process.env.LOGIN_PASSWORD || "trailmark-demo-2026");
   await Promise.all([page.waitForURL(/\/dashboard/), page.click('button[type="submit"]')]);
 }
 let total = 0;

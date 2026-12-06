@@ -88,7 +88,7 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
     const m = list.length ? list[new Date(s as string).getUTCDate() % list.length] : null;
     onPick?.(s && m ? { slot: s, mentorId: m.mentorId, mentorName: m.name, timezone: tz } : null);
   };
-  const chip = (on: boolean) => `min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${on ? "border-ink bg-ink text-paper" : "border-line bg-card hover:border-ink/50"}`;
+  const chip = (on: boolean) => `min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${on ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`;
 
   if (mentors.length === 0) return null;
   return (
@@ -98,7 +98,7 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
       <input type="hidden" name="timezone" value={tz} />
       {allowMentorChoice && mentors.length > 1 ? (
         <fieldset>
-          <legend className="eyebrow text-ember-700">{t.step1}</legend>
+          <legend className="eyebrow text-pine-700">{t.step1}</legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {[{ mentorId: "any", name: t.anyMentor }, ...mentors].map((m) => (
               <button
@@ -119,7 +119,7 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
       ) : null}
 
       <fieldset className="mt-8">
-        <legend className="eyebrow text-ember-700">{t.step2}</legend>
+        <legend className="eyebrow text-pine-700">{t.step2}</legend>
         <label className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
           {t.timezone}
           <select
@@ -150,7 +150,7 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
                   setDay(d);
                   pick(null);
                 }}
-                className={`flex min-w-[4.5rem] shrink-0 flex-col items-center rounded-2xl border px-3 py-2.5 transition-colors ${on ? "border-ink bg-ink text-paper" : "border-line bg-card hover:border-ink/50"}`}
+                className={`flex min-w-[4.5rem] shrink-0 flex-col items-center rounded-2xl border px-3 py-2.5 transition-colors ${on ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`}
               >
                 <span className="text-xs opacity-75">{dayFmt.format(first)}</span>
                 <span className="mt-0.5 text-sm font-medium">{dateFmt.format(first)}</span>

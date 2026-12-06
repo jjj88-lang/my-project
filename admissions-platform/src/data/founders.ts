@@ -2,7 +2,10 @@
  * Non-translatable founder facts. Everything here comes from the founders'
  * own résumés or was reported by the founders directly; nothing is inferred.
  * Public display rules (confirmed by the founders, Dec 2026): test scores and
- * named honors are shown; GPA, class rank and contact details are not.
+ * named honors are shown; GPA and class rank are not.
+ *
+ * Contact details: on 6 December 2026 the founders asked for these phone numbers and
+ * email addresses to be published on the site. Nothing else from a résumé goes here.
  */
 export type FounderSlug = "justin-jeon" | "taiyo-perlman" | "brian-lee";
 
@@ -18,6 +21,8 @@ export interface FounderRecord {
   /** Colleges the founder reports being admitted to. Founder-reported; not client outcomes. */
   admitted: string[];
   origin: { city: string; lat: number; lon: number };
+  /** Published at the founders' request. `tel` is the same number in international form for links. */
+  contact: { phone: string; tel: string; email: string };
 }
 
 export const founders: FounderRecord[] = [
@@ -31,6 +36,7 @@ export const founders: FounderRecord[] = [
     score: { label: "ACT", value: "35" },
     admitted: ["Cornell", "UCLA", "UC Berkeley", "Case Western Reserve", "UW–Madison"],
     origin: { city: "Topeka, Kansas", lat: 39.05, lon: -95.68 },
+    contact: { phone: "785-409-0871", tel: "+17854090871", email: "jjj88@cornell.edu" },
   },
   {
     slug: "taiyo-perlman",
@@ -42,6 +48,7 @@ export const founders: FounderRecord[] = [
     score: { label: "ACT", value: "36" },
     admitted: ["Cornell", "Georgia Tech", "Michigan", "UNC–Chapel Hill"],
     origin: { city: "New York City", lat: 40.71, lon: -74.01 },
+    contact: { phone: "203-561-1039", tel: "+12035611039", email: "tdp46@cornell.edu" },
   },
   {
     slug: "brian-lee",
@@ -53,6 +60,7 @@ export const founders: FounderRecord[] = [
     // Only Cornell has been confirmed so far; add the rest once Brian supplies them.
     admitted: ["Cornell"],
     origin: { city: "Jakarta, Indonesia", lat: -6.21, lon: 106.85 },
+    contact: { phone: "607-379-5875", tel: "+16073795875", email: "bjl235@cornell.edu" },
   },
 ];
 

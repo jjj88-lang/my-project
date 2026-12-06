@@ -15,11 +15,11 @@ export function RescheduleForm({ mentors, app, locale, dateLocale, token }: { me
       <input type="hidden" name="locale" value={locale} />
       <SlotPicker mentors={mentors} t={app.book} dateLocale={dateLocale} allowMentorChoice={false} />
       {state.status === "error" ? (
-        <p role="alert" className="mt-5 rounded-xl border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ember-700">
+        <p role="alert" className="mt-5 rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700">
           {(app.errors as Record<string, string>)[state.code ?? "generic"] ?? app.errors.generic}
         </p>
       ) : null}
-      <button type="submit" disabled={pending} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-medium text-paper hover:bg-night-3 disabled:opacity-60">
+      <button type="submit" disabled={pending} className="mt-6 inline-flex min-h-12 items-center rounded-full bg-pine-600 px-6 font-medium text-white hover:bg-pine-700 disabled:opacity-60">
         {pending ? app.book.submitting : app.book.rescheduleSubmit}
       </button>
     </form>

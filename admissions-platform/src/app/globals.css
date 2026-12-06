@@ -1,53 +1,66 @@
 @import "tailwindcss";
 
 @theme {
-  --color-night: #0a0e18;
-  --color-night-2: #111727;
-  --color-night-3: #1b2338;
-  --color-ink: #14161b;
-  --color-paper: #f7f4ee;
-  --color-paper-2: #efeae0;
-  --color-card: #fdfcf9;
-  --color-line: #dcd5c6;
-  --color-line-dark: #273049;
-  --color-muted: #5b606b;
-  --color-mist: #aab1c2;
-  --color-ember: #e4572e;
-  --color-ember-600: #c8451f;
-  --color-ember-700: #a93613;
-  --color-leaf: #2c6a4d;
-  --color-gold: #a8741a;
+  /* Surfaces: white first. */
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f6f1;
+  --color-sage: #e9f0e6;
+  --color-card: #ffffff;
+  --color-line: #e0e5da;
 
-  --font-display: var(--font-instrument), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Text. */
+  --color-ink: #111a15;
+  --color-muted: #55605a;
+
+  /* Brand: evergreen, with a trail-blaze amber accent. */
+  --color-pine-50: #eef5f0;
+  --color-pine-100: #d9e9df;
+  --color-pine-600: #1b4d3e;
+  --color-pine-700: #143c30;
+  --color-sun: #f7b731;
+  --color-sun-600: #e9a516;
+  --color-sun-100: #fdf0cc;
+
+  /* Deep evergreen, for the few dark accents (a featured card, a callout). */
+  --color-forest: #0f2f25;
+  --color-forest-2: #153a2e;
+  --color-forest-3: #1b4d3e;
+  --color-line-dark: #2a5646;
+  --color-mist: #cfdcd4;
+
+  --color-leaf: #23754d;
+  --color-gold: #946200;
+
+  --font-display: var(--font-bricolage), var(--font-dm), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-dm), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --container: 1180px;
+  --container: 1200px;
+  --shadow-soft: 0 1px 2px rgba(17, 26, 21, 0.04), 0 14px 36px -16px rgba(17, 26, 21, 0.16);
+  --shadow-lift: 0 2px 4px rgba(17, 26, 21, 0.05), 0 28px 60px -24px rgba(17, 26, 21, 0.28);
 }
 
 /* CJK: Latin glyphs still come from the brand fonts; Chinese and Korean fall through to
    high-quality system fonts, so nothing is fetched from Google or any third party. */
 html:lang(zh-Hans) {
-  --font-sans: var(--font-geist), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
-  --font-display: var(--font-instrument), "Songti SC", "Noto Serif SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+  --font-sans: var(--font-dm), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-display: var(--font-bricolage), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
 }
 html:lang(ko) {
-  --font-sans: var(--font-geist), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
-  --font-display: var(--font-instrument), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-sans: var(--font-dm), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --font-display: var(--font-bricolage), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -58,14 +71,14 @@ html:lang(ko) {
   .grid > * { min-width: 0; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-ember); color: #fff; }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
 
   :focus-visible {
-    outline: 2px solid var(--color-ember-600);
+    outline: 2px solid var(--color-pine-600);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
-  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: #ffb199; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-sun); }
 
   /* Korean and Chinese break more naturally with these rules. */
   html:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
@@ -81,25 +94,45 @@ html:lang(ko) {
   }
   @media (min-width: 640px) { .container-x { padding-inline: 2rem; } }
 
+  /* Headlines: a heavy grotesque, set tight. */
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    font-variation-settings: "opsz" 48;
   }
-  html:lang(zh-Hans) .display { font-weight: 600; letter-spacing: 0; line-height: 1.2; }
-  html:lang(ko) .display { font-weight: 700; letter-spacing: -0.03em; line-height: 1.22; }
-  html:lang(zh-Hans) .display em, html:lang(ko) .display em { font-style: normal; }
+  html:lang(zh-Hans) .display { font-weight: 700; letter-spacing: 0; line-height: 1.22; }
+  html:lang(ko) .display { font-weight: 800; letter-spacing: -0.03em; line-height: 1.24; }
 
+  /* Small label above tables, figures and form groups. */
   .eyebrow {
-    font-family: var(--font-mono);
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  html:lang(zh-Hans) .eyebrow, html:lang(ko) .eyebrow { letter-spacing: 0.08em; font-size: 0.78rem; }
+  html:lang(zh-Hans) .eyebrow, html:lang(ko) .eyebrow { letter-spacing: 0.04em; font-size: 0.8rem; }
 
-  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  /* Section kicker: a painted trail blaze, then a short label. */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .kicker::before {
+    content: "";
+    width: 0.5rem;
+    height: 1.05rem;
+    border-radius: 2px;
+    background: var(--color-sun);
+    flex: none;
+  }
+
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 
   .link-underline {
     text-decoration: underline;
@@ -112,23 +145,36 @@ html:lang(ko) {
 
   .prose-x { max-width: 68ch; }
   .prose-x > * + * { margin-top: 1.1em; }
-  .prose-x h2 { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.15; margin-top: 2.2em; }
+  .prose-x h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; font-size: 1.7rem; line-height: 1.15; margin-top: 2.2em; }
   .prose-x h3 { font-weight: 600; font-size: 1.1rem; margin-top: 1.8em; }
-  .prose-x p, .prose-x li { line-height: 1.7; color: #2b2f37; }
+  .prose-x p, .prose-x li { line-height: 1.7; color: #2a332e; }
   .prose-x ul { list-style: disc; padding-left: 1.2em; }
   .prose-x ol { list-style: decimal; padding-left: 1.2em; }
   .prose-x li + li { margin-top: 0.4em; }
-  .prose-x a { color: var(--color-ember-700); text-decoration: underline; text-underline-offset: 0.2em; }
-  html:lang(zh-Hans) .prose-x h2, html:lang(ko) .prose-x h2 { font-weight: 650; font-size: 1.6rem; }
+  .prose-x a { color: var(--color-pine-600); text-decoration: underline; text-underline-offset: 0.2em; }
+  html:lang(zh-Hans) .prose-x h2, html:lang(ko) .prose-x h2 { letter-spacing: 0; font-size: 1.55rem; }
+
+  /* Cards. */
+  .card-x {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 1.5rem;
+  }
+  .lift { transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.2s; }
+  .lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+
+  /* A dotted trail, used to join steps. */
+  .trail-v { background-image: linear-gradient(to bottom, var(--color-pine-600) 45%, transparent 0); background-size: 2px 10px; background-repeat: repeat-y; width: 2px; }
+  .trail-h { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-ink) 28%, transparent) 45%, transparent 0); background-size: 10px 2px; background-repeat: repeat-x; height: 2px; }
 }
 
 /* Chinese and Korean headings. Unlayered on purpose, so these win over the size utilities:
    the glyphs are wider and heavier than the Latin display face, and a Chinese headline
    should break at punctuation rather than in the middle of a word. */
 html:lang(zh-Hans) .display { word-break: keep-all; overflow-wrap: anywhere; }
-html:lang(zh-Hans) h1.display, html:lang(ko) h1.display { font-size: clamp(2.1rem, 5vw, 3.75rem); }
-html:lang(zh-Hans) .hero-title, html:lang(ko) .hero-title { max-width: 13em; font-size: clamp(2.2rem, 5.2vw, 4rem); }
-html:lang(zh-Hans) .hero-title em, html:lang(ko) .hero-title em { display: block; }
+html:lang(zh-Hans) h1.display, html:lang(ko) h1.display { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+html:lang(zh-Hans) .hero-title, html:lang(ko) .hero-title { font-size: clamp(2.1rem, 4.8vw, 3.6rem); }
+html:lang(zh-Hans) h2.display, html:lang(ko) h2.display { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
 
 /* Scroll reveal. Content is visible by default; motion is opt-in for users who allow it
    and only once JavaScript has marked the document as ready. */
@@ -141,15 +187,18 @@ html:lang(zh-Hans) .hero-title em, html:lang(ko) .hero-title em { display: block
   }
   html.js .reveal.is-in { opacity: 1; transform: none; }
 
-  @keyframes ember-pulse {
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50% { opacity: 0.9; transform: scale(1.08); }
-  }
-  .ember-pulse { animation: ember-pulse 5s ease-in-out infinite; }
+  @keyframes marquee-x { to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee-x 48s linear infinite; }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 
-  @keyframes orbit-spin { to { transform: rotate(360deg); } }
-  .orbit-slow { animation: orbit-spin 120s linear infinite; transform-origin: center; }
-  .orbit-slower { animation: orbit-spin 200s linear infinite reverse; transform-origin: center; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fade-up 0.5s var(--ease-out-expo) both; }
+
+  @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.09); } }
+  .kenburns { animation: kenburns 9s ease-out both; }
+
+  @keyframes ping-soft { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.6); opacity: 0; } }
+  .ping-soft { animation: ping-soft 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 }
 
 @media print {

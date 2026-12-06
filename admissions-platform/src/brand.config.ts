@@ -2,16 +2,17 @@
  * Single source of truth for the brand. Renaming the company, changing the
  * descriptor or swapping contact details happens here and nowhere else.
  *
- * "Proxima" is a WORKING NAME (see docs/BRAND_GUIDELINES.md). It has had a
- * preliminary .com screen only — no trademark clearance.
+ * "Trailmark Admissions" is the name the founders chose in December 2026. It has had a
+ * preliminary web and .com screen only (see docs/BRAND_GUIDELINES.md): no trademark
+ * clearance, no domain bought, no entity registered.
  */
 export const brand = {
-  name: "Proxima",
-  descriptor: "Admissions Mentorship",
+  name: "Trailmark",
+  descriptor: "Admissions",
   /** Used in legal text until a legal entity exists. */
-  legalName: "Proxima Admissions Mentorship",
-  nameStatus: "working-name" as const,
-  /** Public contact address. Leave undefined until a company inbox exists; the site then shows the contact form only. */
+  legalName: "Trailmark Admissions",
+  nameStatus: "founder-chosen-not-cleared" as const,
+  /** Company inbox, once one exists. Until then the site lists the founders' own contact details (src/data/founders.ts). */
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   /** "preview" shows the preview ribbon and blocks indexing; "production" removes both. */
@@ -27,9 +28,9 @@ export const brand = {
     wechatId: "",
   },
   theme: {
-    night: "#0a0e18",
-    paper: "#f7f4ee",
-    ember: "#e4572e",
+    paper: "#ffffff",
+    pine: "#1b4d3e",
+    sun: "#f7b731",
   },
 } as const;
 

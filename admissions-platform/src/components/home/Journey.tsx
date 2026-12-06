@@ -33,10 +33,10 @@ export function Journey({ stages, oursLabel, cta, ctaHref }: { stages: readonly 
   return (
     <div className="reveal mt-14">
       <div role="tablist" aria-orientation="horizontal" onKeyDown={onKey} className="relative grid grid-cols-4">
-        <div aria-hidden="true" className="absolute inset-x-0 top-[9px] h-px bg-ink/15" />
+        <div aria-hidden="true" className="trail-h absolute inset-x-0 top-[13px]" />
         <div
           aria-hidden="true"
-          className="absolute left-0 top-[9px] h-px bg-ember-600 transition-[width] duration-500 ease-[var(--ease-out-expo)]"
+          className="absolute left-0 top-[12px] h-1 rounded-full bg-pine-600 transition-[width] duration-500 ease-[var(--ease-out-expo)]"
           style={{ width: `${((active + 0.5) / stages.length) * 100}%` }}
         />
         {stages.map((s, i) => (
@@ -49,11 +49,11 @@ export function Journey({ stages, oursLabel, cta, ctaHref }: { stages: readonly 
             aria-controls={`${id}-panel`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className="group relative flex flex-col items-center gap-3 pb-2 text-center"
+            className="group relative flex flex-col items-center gap-3 rounded-lg pb-2 text-center"
           >
             <span
-              className={`relative z-10 size-[19px] rounded-full border-2 transition-colors duration-300 ${
-                i === active ? "border-ember-600 bg-ember-600" : i < active ? "border-ember-600 bg-paper-2" : "border-ink/30 bg-paper-2 group-hover:border-ink"
+              className={`relative z-10 h-7 w-4 rounded-[5px] border-2 transition-colors duration-300 ${
+                i === active ? "border-sun-600 bg-sun" : i < active ? "border-pine-600 bg-pine-600" : "border-ink/25 bg-white group-hover:border-ink"
               }`}
             />
             <span className={`text-sm sm:text-base ${i === active ? "font-semibold text-ink" : "text-muted group-hover:text-ink"}`}>{s.label}</span>
@@ -63,20 +63,20 @@ export function Journey({ stages, oursLabel, cta, ctaHref }: { stages: readonly 
 
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} tabIndex={0} className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
         <div key={stage.key}>
-          <h3 className="display text-4xl sm:text-5xl">{stage.focus}</h3>
-          <ul className="mt-8 space-y-4">
+          <h3 className="display text-3xl sm:text-4xl">{stage.focus}</h3>
+          <ul className="mt-7 space-y-2.5">
             {stage.items.map((it, i) => (
-              <li key={it} className="flex gap-4 border-t border-ink/10 pt-4 text-lg">
-                <span className="num mt-1 text-sm text-ember-700">{String(i + 1).padStart(2, "0")}</span>
+              <li key={it} className="flex gap-4 rounded-2xl bg-white px-5 py-4 text-[1.05rem]">
+                <span className="num mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-pine-50 text-sm font-semibold text-pine-700">{i + 1}</span>
                 <span>{it}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="self-start rounded-2xl bg-night p-7 text-paper on-dark sm:p-9">
-          <p className="eyebrow text-ember">{oursLabel}</p>
+        <div className="on-dark self-start rounded-[2rem] bg-forest p-7 text-white sm:p-9">
+          <p className="kicker text-sun">{oursLabel}</p>
           <p className="mt-4 text-lg leading-relaxed">{stage.ours}</p>
-          <Link href={ctaHref} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-paper px-5 text-[0.95rem] font-medium text-ink hover:bg-white">
+          <Link href={ctaHref} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[0.95rem] font-semibold text-ink hover:bg-paper-2">
             {cta}
           </Link>
         </div>

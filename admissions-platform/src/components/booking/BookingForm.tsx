@@ -11,7 +11,7 @@ import { SlotPicker, type Picked } from "./SlotPicker";
 type App = Dictionary["app"];
 const input = "mt-1.5 block h-12 w-full rounded-xl border border-line bg-card px-4 text-[0.95rem] outline-none focus-visible:border-ink";
 
-export function BookingForm({ mentors, app, locale, dateLocale, initialMentor, kind, defaults, privacyHref, privacyLabel }: { mentors: MentorSlots[]; app: App; locale: string; dateLocale: string; initialMentor?: string; kind: "intro" | "session"; defaults?: { name?: string; email?: string }; privacyHref: string; privacyLabel: string }) {
+export function BookingForm({ mentors, app, locale, dateLocale, initialMentor, initialTopic = "unsure", kind, defaults, privacyHref, privacyLabel }: { mentors: MentorSlots[]; app: App; locale: string; dateLocale: string; initialMentor?: string; initialTopic?: string; kind: "intro" | "session"; defaults?: { name?: string; email?: string }; privacyHref: string; privacyLabel: string }) {
   const t = app.book;
   const [state, action, pending] = useActionState<FormState, FormData>(bookConsultation, { status: "idle" });
   const [picked, setPicked] = useState<Picked | null>(null);
@@ -23,7 +23,7 @@ export function BookingForm({ mentors, app, locale, dateLocale, initialMentor, k
   const err = (name: string) => {
     const code = state.fields?.[name];
     return code ? (
-      <p id={`${name}-error`} className="mt-1.5 text-sm text-ember-700">
+      <p id={`${name}-error`} className="mt-1.5 text-sm text-pine-700">
         {(app.errors as Record<string, string>)[code] ?? app.errors.required}
       </p>
     ) : null;
@@ -49,7 +49,7 @@ export function BookingForm({ mentors, app, locale, dateLocale, initialMentor, k
         </dl>
         <p className="mt-5 text-sm text-muted">{t.videoNote}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={`/api/bookings/${state.data.token}/ics`} className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 font-medium text-paper hover:bg-night-3">
+          <a href={`/api/bookings/${state.data.token}/ics`} className="inline-flex min-h-11 items-center rounded-full bg-pine-600 px-5 font-medium text-white hover:bg-pine-700">
             {t.addToCalendar}
           </a>
           <Link href={`/${locale}/book/manage/${state.data.token}`} className="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-5 font-medium hover:border-ink">
@@ -68,7 +68,7 @@ export function BookingForm({ mentors, app, locale, dateLocale, initialMentor, k
       <SlotPicker mentors={mentors} t={t} dateLocale={dateLocale} initialMentor={initialMentor} onPick={setPicked} />
 
       <fieldset className="mt-10 border-t border-line pt-8">
-        <legend className="eyebrow float-left mb-5 w-full text-ember-700">{t.step3}</legend>
+        <legend className="eyebrow float-left mb-5 w-full text-pine-700">{t.step3}</legend>
         <div className="clear-both rounded-xl border border-line bg-paper-2 px-4 py-3 text-sm" aria-live="polite">
           <span className="text-muted">{t.selected}: </span>
           {picked ? (
@@ -122,10 +122,17 @@ export function BookingForm({ mentors, app, locale, dateLocale, initialMentor, k
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="topic" className="text-sm font-medium">{t.topic}</label>
-            <select id="topic" name="topic" defaultValue="unsure" className={input}>
-              {Object.entries(t.topics).map(([k, v]) => (
-                <option key={k} value={k}>{v}</option>
-              ))}
+            <select id="topic" name="topic" defaultValue={initialTopic} className={input}>
+              <optgroup label={t.topicGroups.call}>
+                {Object.entries(t.topics).filter(([k]) => !k.startsWith("lesson_")).map(([k, v]) => (
+                  <option key={k} value={k}>{v}</option>
+                ))}
+              </optgroup>
+              <optgroup label={t.topicGroups.lesson}>
+                {Object.entries(t.topics).filter(([k]) => k.startsWith("lesson_")).map(([k, v]) => (
+                  <option key={k} value={k}>{v}</option>
+                ))}
+              </optgroup>
             </select>
           </div>
           <div className="sm:col-span-2">
@@ -159,11 +166,11 @@ export function BookingForm({ mentors, app, locale, dateLocale, initialMentor, k
       </fieldset>
 
       {state.status === "error" ? (
-        <div ref={resultRef} tabIndex={-1} role="alert" className="mt-6 rounded-xl border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ember-700 outline-none">
+        <div ref={resultRef} tabIndex={-1} role="alert" className="mt-6 rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700 outline-none">
           {(app.errors as Record<string, string>)[state.code ?? "generic"] ?? app.errors.generic}
         </div>
       ) : null}
-      <button type="submit" disabled={pending} className="mt-7 inline-flex min-h-13 items-center justify-center rounded-full bg-ember-600 px-8 text-base font-medium text-white hover:bg-ember-700 disabled:opacity-60">
+      <button type="submit" disabled={pending} className="mt-7 inline-flex min-h-13 items-center justify-center rounded-full bg-pine-600 px-8 text-base font-medium text-white hover:bg-pine-700 disabled:opacity-60">
         {pending ? t.submitting : t.submit}
       </button>
       <p className="mt-4 text-xs text-muted">{t.changeWindow}</p>

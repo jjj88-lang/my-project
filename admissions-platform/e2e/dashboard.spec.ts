@@ -9,7 +9,7 @@ const REPORT = `Two sessions held (${RUN}).`;
 
 test("student, mentor and parent each see the right things", async ({ page }) => {
   // --- Student: tasks, scores and an essay draft ---
-  await signIn(page, "student@proxima.test");
+  await signIn(page, "student@trailmark.test");
   await expect(page.getByRole("heading", { name: "Tasks" })).toBeVisible();
   await page.getByText("New task").click();
   await page.getByLabel("Task", { exact: true }).fill(TASK);
@@ -32,7 +32,7 @@ test("student, mentor and parent each see the right things", async ({ page }) =>
   await signOut(page);
 
   // --- Parent: sees progress, but not the unshared draft ---
-  await signIn(page, "parent@proxima.test");
+  await signIn(page, "parent@trailmark.test");
   await page.getByRole("link", { name: /Demo Student/ }).click();
   await expect(page.getByRole("heading", { name: "Demo Student" })).toBeVisible();
   await expect(page.getByText(ESSAY)).toBeVisible();
@@ -48,13 +48,13 @@ test("student, mentor and parent each see the right things", async ({ page }) =>
   await signOut(page);
 
   // --- Mentor: reads the draft, comments, cannot edit it ---
-  await signIn(page, "justin@proxima.test");
+  await signIn(page, "justin@trailmark.test");
   await page.getByRole("link", { name: /Demo Student/ }).click();
   await page.getByRole("link", { name: new RegExp(ESSAY) }).click();
   await expect(page.getByText("The summer I learned to repair bicycles")).toBeVisible();
   await expect(page.getByRole("button", { name: "Save as new version" })).toHaveCount(0);
   await page.getByText("Add feedback").click();
-  await page.getByLabel(/Ask questions and point things out/).fill("What was the first question you asked differently?");
+  await page.getByLabel(/Say what is working/).fill("What was the first question you asked differently?");
   await page.getByRole("button", { name: "Post feedback" }).click();
   await expect(page.getByText("What was the first question you asked differently?")).toBeVisible();
   await page.goto("/en/dashboard");
@@ -68,7 +68,7 @@ test("student, mentor and parent each see the right things", async ({ page }) =>
   await signOut(page);
 
   // --- Student shares the essay; parent can now read it ---
-  await signIn(page, "student@proxima.test");
+  await signIn(page, "student@trailmark.test");
   await page.goto(essayUrl);
   await expect(page.getByText("What was the first question you asked differently?")).toBeVisible();
   await page.getByRole("button", { name: "Share with my parents" }).click();
@@ -76,7 +76,7 @@ test("student, mentor and parent each see the right things", async ({ page }) =>
   await page.goto("/en/dashboard");
   await signOut(page);
 
-  await signIn(page, "parent@proxima.test");
+  await signIn(page, "parent@trailmark.test");
   const allowed = await page.goto(essayUrl);
   expect(allowed?.status()).toBe(200);
   await expect(page.getByText("The summer I learned to repair bicycles")).toBeVisible();
@@ -87,7 +87,7 @@ test("student, mentor and parent each see the right things", async ({ page }) =>
 
 test("one family cannot open another family's records", async ({ page, request }) => {
   // Find the demo student's id as their own parent.
-  await signIn(page, "parent@proxima.test");
+  await signIn(page, "parent@trailmark.test");
   const link = await page.getByRole("link", { name: /Demo Student/ }).getAttribute("href");
   expect(link).toMatch(/\/dashboard\/students\//);
   await signOut(page);
@@ -110,7 +110,7 @@ test("one family cannot open another family's records", async ({ page, request }
 });
 
 test("a mentor manages availability and an admin sees the audit trail", async ({ page }) => {
-  await signIn(page, "taiyo@proxima.test");
+  await signIn(page, "taiyo@trailmark.test");
   await page.goto("/en/dashboard/availability");
   await expect(page.getByRole("heading", { name: "Weekly availability" })).toBeVisible();
   const before = await page.locator("#availability li").count();
@@ -126,14 +126,14 @@ test("a mentor manages availability and an admin sees the audit trail", async ({
   await page.goto("/en/dashboard");
   await signOut(page);
 
-  await signIn(page, "justin@proxima.test");
+  await signIn(page, "justin@trailmark.test");
   await page.goto("/en/dashboard/admin");
   await expect(page.getByRole("heading", { name: "Audit log" })).toBeVisible();
   await expect(page.getByText("authz.denied").first()).toBeVisible();
 });
 
 test("every dashboard page has exactly one main heading", async ({ page }) => {
-  await signIn(page, "justin@proxima.test");
+  await signIn(page, "justin@trailmark.test");
   for (const path of ["/en/dashboard", "/en/dashboard/availability", "/en/dashboard/admin", "/en/dashboard/account"]) {
     await page.goto(path);
     await expect(page.locator("h1"), path).toHaveCount(1);

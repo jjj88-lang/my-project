@@ -322,7 +322,7 @@ export const resources: Resources = {
     body: "가입할 필요가 없습니다. 규정이나 날짜가 해마다 바뀌는 내용은, 금세 낡은 정보가 될 수 있는 숫자를 되풀이하는 대신 공식 출처로 연결합니다.",
     categories: { planning: "플래닝", testing: "시험", essays: "에세이", activities: "활동", costs: "비용", international: "국제 학생", parents: "학부모" },
     minutes: "읽는 데 {n}분",
-    byline: "Proxima 팀",
+    byline: "Trailmark 팀",
     takeaways: "핵심 요점",
     sources: "확인할 공식 출처",
     sourcesNote: "요건, 형식, 날짜는 바뀝니다. 중요한 내용은 그대로 믿기 전에 공식 사이트에서 확인하세요.",

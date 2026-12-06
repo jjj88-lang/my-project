@@ -23,8 +23,8 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
   const [region, setRegion] = useState<(typeof REGIONS)[number]>("any");
   const [sort, setSort] = useState<Sort>("selective");
   const [view, setView] = useState<"list" | "chart">("list");
-  const [saved, setSaved] = useLocalStore<string[]>("proxima.savedColleges", EMPTY);
-  const [picked, setPicked] = useLocalStore<string[]>("proxima.compare", EMPTY);
+  const [saved, setSaved] = useLocalStore<string[]>("trailmark.savedColleges", EMPTY);
+  const [picked, setPicked] = useLocalStore<string[]>("trailmark.compare", EMPTY);
   const [notice, setNotice] = useState("");
   const [limit, setLimit] = useState(PAGE);
 
@@ -104,7 +104,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
               type="button"
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
-              className={`min-h-9 rounded-full border px-4 text-sm font-medium transition-colors ${filter === f ? "border-ink bg-ink text-paper" : "border-line bg-card hover:border-ink/50"}`}
+              className={`min-h-9 rounded-full border px-4 text-sm font-medium transition-colors ${filter === f ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`}
             >
               {t.filters[f]}
               {f === "saved" && saved.length ? <span className="num ml-1.5 text-xs opacity-70">{saved.length}</span> : null}
@@ -113,7 +113,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
         </div>
         <div role="group" aria-label={t.viewLabel} className="inline-flex rounded-full border border-line bg-card p-1">
           {(["list", "chart"] as const).map((v) => (
-            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`min-h-8 rounded-full px-4 text-sm font-medium ${view === v ? "bg-ink text-paper" : "text-ink/70 hover:text-ink"}`}>
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`min-h-8 rounded-full px-4 text-sm font-medium ${view === v ? "bg-pine-600 text-white" : "text-ink/70 hover:text-ink"}`}>
               {t.views[v]}
             </button>
           ))}
@@ -127,7 +127,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
       {shown.length === 0 ? (
         <div className="mt-4 rounded-2xl border border-dashed border-line p-10 text-center">
           <p className="text-muted">{filter === "saved" && saved.length === 0 ? t.savedEmpty : t.none}</p>
-          <button type="button" onClick={reset} className="link-underline mt-3 font-medium text-ember-700">
+          <button type="button" onClick={reset} className="link-underline mt-3 font-medium text-pine-700">
             {t.clear}
           </button>
         </div>
@@ -172,7 +172,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
                   </p>
                   {r.rate !== null ? (
                     <span aria-hidden="true" className="mt-1.5 block h-1 w-full max-w-40 rounded-full bg-ink/10">
-                      <span className="block h-1 rounded-full bg-ember-600" style={{ width: `${Math.max(3, (r.rate / maxRate) * 100)}%` }} />
+                      <span className="block h-1 rounded-full bg-pine-600" style={{ width: `${Math.max(3, (r.rate / maxRate) * 100)}%` }} />
                     </span>
                   ) : null}
                 </div>
@@ -185,7 +185,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
                     aria-pressed={isSaved}
                     aria-label={(isSaved ? t.unsave : t.save).replace("{name}", r.shortName)}
                     onClick={() => toggleSaved(r.slug)}
-                    className={`inline-flex size-10 items-center justify-center rounded-full border transition-colors ${isSaved ? "border-ember-600 bg-ember/10 text-ember-700" : "border-line hover:border-ink/50"}`}
+                    className={`inline-flex size-10 items-center justify-center rounded-full border transition-colors ${isSaved ? "border-pine-600 bg-pine-600/10 text-pine-700" : "border-line hover:border-ink/50"}`}
                   >
                     <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4.5" fill={isSaved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
                       <path d="M10 2.5l2.3 4.7 5.2.8-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.8z" />
@@ -195,7 +195,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
                     type="button"
                     aria-pressed={isPicked}
                     onClick={() => togglePicked(r.slug)}
-                    className={`min-h-10 rounded-full border px-4 text-sm font-medium transition-colors ${isPicked ? "border-ink bg-ink text-paper" : "border-line hover:border-ink/50"}`}
+                    className={`min-h-10 rounded-full border px-4 text-sm font-medium transition-colors ${isPicked ? "border-pine-600 bg-pine-600 text-white" : "border-line hover:border-ink/50"}`}
                   >
                     <span className="sr-only">{r.shortName}: </span>
                     {isPicked ? "✓ " : "+ "}
@@ -223,16 +223,16 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
 
       {picked.length > 0 ? (
         <div className="no-print pointer-events-none sticky bottom-4 z-30 mt-8 flex justify-center">
-          <div className="on-dark pointer-events-auto flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-night px-5 py-3 text-paper shadow-2xl sm:rounded-full">
+          <div className="on-dark pointer-events-auto flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-forest px-5 py-3 text-paper shadow-2xl sm:rounded-full">
             <span className="text-sm text-mist">
               {picked
                 .map((s) => rows.find((r) => r.slug === s)?.shortName)
                 .filter(Boolean)
                 .join(" · ")}
             </span>
-            {notice ? <span className="text-xs text-ember">{notice}</span> : null}
+            {notice ? <span className="text-xs text-sun">{notice}</span> : null}
             {picked.length >= 2 ? (
-              <Link href={`${basePath}/compare?c=${picked.join(",")}`} className="inline-flex min-h-9 items-center rounded-full bg-ember-600 px-4 text-sm font-medium text-white hover:bg-ember-700">
+              <Link href={`${basePath}/compare?c=${picked.join(",")}`} className="inline-flex min-h-9 items-center rounded-full bg-pine-600 px-4 text-sm font-medium text-white hover:bg-pine-700">
                 {t.compareTray.replace("{n}", String(picked.length))}
               </Link>
             ) : (

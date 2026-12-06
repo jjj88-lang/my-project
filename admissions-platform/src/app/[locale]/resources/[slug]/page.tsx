@@ -41,18 +41,19 @@ export default async function ArticlePage({ params }: Params) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
-      <div className="on-dark bg-night text-paper">
-        <div className="container-x pb-16 pt-12 sm:pb-20 sm:pt-16">
-          <Link href={href(locale, "/resources")} className="eyebrow text-mist hover:text-paper">
+      <div className="relative overflow-hidden border-b border-line bg-paper-2">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 size-[34rem] rounded-full bg-sage blur-3xl" />
+        <div className="container-x relative pb-14 pt-10 sm:pb-18 sm:pt-14">
+          <Link href={href(locale, "/resources")} className="text-sm font-semibold text-muted hover:text-ink">
             ← {t.page.all}
           </Link>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Tag tone="dark">{t.page.categories[a.category]}</Tag>
-            <span className="num text-xs text-mist">{fmt(t.page.minutes, { n: a.minutes })}</span>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Tag tone="pine">{t.page.categories[a.category]}</Tag>
+            <span className="num text-sm text-muted">{fmt(t.page.minutes, { n: a.minutes })}</span>
           </div>
-          <h1 className="display mt-5 max-w-4xl text-5xl sm:text-7xl">{a.title}</h1>
-          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-mist">{a.description}</p>
-          <p className="mt-8 text-sm text-mist/80">{t.page.byline}</p>
+          <h1 className="display mt-5 max-w-4xl text-[2.4rem] sm:text-6xl">{a.title}</h1>
+          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted">{a.description}</p>
+          <p className="mt-7 text-sm font-semibold text-ink/80">{t.page.byline}</p>
         </div>
       </div>
       <Section>
@@ -60,7 +61,7 @@ export default async function ArticlePage({ params }: Params) {
           <article className="prose-x max-w-[68ch]">
             {a.sections.map((s) => (
               <section key={s.heading} className="mb-12">
-                <h2 className="display text-3xl sm:text-4xl">{s.heading}</h2>
+                <h2 className="display text-2xl sm:text-3xl">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
                   <p key={p.slice(0, 32)} className="mt-5 text-lg leading-relaxed text-ink/85">
                     {p}
@@ -70,7 +71,7 @@ export default async function ArticlePage({ params }: Params) {
                   <ul className="mt-5 space-y-2.5 text-lg">
                     {s.list.map((li) => (
                       <li key={li} className="flex gap-3">
-                        <Check className="mt-1.5 text-ember-700" />
+                        <Check className="mt-1.5 text-pine-700" />
                         {li}
                       </li>
                     ))}
@@ -84,7 +85,7 @@ export default async function ArticlePage({ params }: Params) {
           </article>
           <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-line bg-card p-7">
-              <Eyebrow className="text-ember-700">{t.page.takeaways}</Eyebrow>
+              <Eyebrow className="text-pine-700">{t.page.takeaways}</Eyebrow>
               <ul className="mt-4 space-y-3">
                 {a.takeaways.map((k) => (
                   <li key={k} className="border-t border-line pt-3 leading-relaxed first:border-0 first:pt-0">
@@ -94,7 +95,7 @@ export default async function ArticlePage({ params }: Params) {
               </ul>
             </div>
             <div className="rounded-2xl border border-line bg-paper-2 p-7">
-              <Eyebrow className="text-ember-700">{t.page.sources}</Eyebrow>
+              <Eyebrow className="text-pine-700">{t.page.sources}</Eyebrow>
               <ul className="mt-4 space-y-2.5">
                 {a.sources.map((s) => (
                   <li key={s.url}>

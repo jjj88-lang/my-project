@@ -16,7 +16,7 @@ export function SignupForm({ app, locale, invite, inviteEmail, initialRole }: { 
         <legend className="text-sm font-medium">{t.iAm}</legend>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {(["parent", "student"] as const).map((r) => (
-            <button key={r} type="button" aria-pressed={role === r} onClick={() => setRole(r)} disabled={Boolean(invite)} className={`min-h-12 rounded-xl border px-4 text-sm font-medium ${role === r ? "border-ink bg-ink text-paper" : "border-line bg-card hover:border-ink/50"} disabled:opacity-70`}>
+            <button key={r} type="button" aria-pressed={role === r} onClick={() => setRole(r)} disabled={Boolean(invite)} className={`min-h-12 rounded-xl border px-4 text-sm font-medium ${role === r ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"} disabled:opacity-70`}>
               {t.roles[r]}
             </button>
           ))}

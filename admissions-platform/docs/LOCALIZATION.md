@@ -6,9 +6,9 @@ Last updated: 2026-12-06
 
 | Locale | Route | Status | Coverage |
 | --- | --- | --- | --- |
-| English | `/en` | Source | 2,604 strings |
-| Simplified Chinese | `/zh` (`lang="zh-Hans"`) | **Machine draft, not yet reviewed by a fluent speaker** | 2,470 of 2,604 (94.9%) |
-| Korean | `/ko` | **Machine draft, not yet reviewed by a fluent speaker** | 2,470 of 2,604 (94.9%) |
+| English | `/en` | Source | 2,663 strings |
+| Simplified Chinese | `/zh` (`lang="zh-Hans"`) | **Machine draft, not yet reviewed by a fluent speaker** | 2,529 of 2,663 (95.0%) |
+| Korean | `/ko` | **Machine draft, not yet reviewed by a fluent speaker** | 2,529 of 2,663 (95.0%) |
 
 The 134 untranslated strings are the bodies of the legal documents (`legal.docs`). They are left in English on purpose: the English text is itself an unreviewed draft, and translating a contract before counsel has approved it would create two unreviewed versions that can disagree. Chinese and Korean visitors see a note that the English version governs.
 
@@ -44,7 +44,7 @@ Fails if a translation has a key English lacks, drops or adds a `{placeholder}`,
 
 CJK text does not behave like Latin text, so `src/app/globals.css` adds rules per language:
 
-- Headings use the system CJK sans faces at a heavier weight; the Latin display serif is kept for Latin words and names.
+- Headings use the system CJK sans faces at a heavier weight; the Latin display face (Bricolage Grotesque) is kept for Latin words and names.
 - Chinese headlines break only at punctuation (`word-break: keep-all`), so a word is never split across lines. Korean text breaks at spaces.
 - Page headings are stepped down in size for Chinese and Korean, because the glyphs are wider and heavier than the Latin display face.
 - Italic emphasis is turned off (CJK has no true italic); emphasis is carried by colour.
@@ -63,6 +63,8 @@ These were judgement calls. A reviewer should confirm or change them consistentl
 - Hero line: 这条路，我们刚刚走过。现在，换我们来带路。
 - "Mentor" is 导师; "mentorship" is 辅导, to avoid the agency connotation of 中介 or 顾问.
 - College names keep the English name on first mention alongside the common Chinese name.
+- "Complimentary first session" is 免费首次课程 everywhere (header button, pricing, booking). The two kinds are 规划通话 (planning call) and 体验课 (trial lesson).
+- The essay pages say what we do (选题、结构、对每一稿的反馈); the earlier 绝不代写 wording was removed at the founders' request. A reviewer should check the new sentences do not read as an offer to write essays.
 
 **Korean**
 - Parent- and policy-facing copy uses 합니다체; student-facing tools and the dashboard use 해요체.
@@ -71,10 +73,12 @@ These were judgement calls. A reviewer should confirm or change them consistentl
 - Hero line: 저희가 방금 지나온 길입니다. 이제 여러분의 길잡이가 되어 드리겠습니다.
 - "Admissions consulting" is 입시 멘토링 rather than 컨설팅, to match the positioning (mentors, not consultants).
 - US-specific terms (Common App, Early Decision, FAFSA) stay in English with a short Korean gloss on first use.
+- "Complimentary first session" is 무료 첫 수업 everywhere. The two kinds are 계획 상담 (planning call) and 체험 수업 (trial lesson).
+- The essay pages say what we do (주제, 구조, 모든 초안에 대한 피드백); the earlier "대신 쓰지 않습니다" wording was removed at the founders' request. A reviewer should check the new sentences do not read as an offer to write essays.
 
 ## Things a reviewer should look at first
 
-1. The home page hero and the pricing page, in both languages.
+1. The home page (hero, first-session picker, map and cost explorer labels) and the pricing page, in both languages. The home page was rewritten on 6 December 2026 and its translations are new machine drafts.
 2. Every sentence about what we do not promise (no guarantee of admission). The meaning must not soften in translation.
 3. The parent page and the under-18 account rules.
 4. Founder profiles: honors and program names should stay in English.

@@ -1,19 +1,21 @@
-# Proxima (working name)
+# Trailmark Admissions
 
 A trilingual college-admissions mentoring site and platform, built for three first-year Cornell students who applied to college in the 2025–26 cycle.
 
 > We just went through it. Now we're here to guide you through it.
 
-**Status: a working preview. Not launched, not deployed, not legally reviewed.** The name, the prices, the legal pages and the Chinese and Korean translations are drafts awaiting the founders, a lawyer and fluent reviewers. No domain, hosting or payment account exists. Read [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md) before showing this to a real family.
+**Status: a working preview. Not launched, not deployed, not legally reviewed.** The founders chose the name, but it has not been cleared by a trademark attorney. The prices, the legal pages and the Chinese and Korean translations are drafts awaiting the founders, a lawyer and fluent reviewers. No domain, hosting or payment account exists. Read [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md) before showing this to a real family.
 
-Proxima is an independent business. It is not affiliated with, sponsored by or endorsed by Cornell University or any other college or university.
+Trailmark Admissions is an independent business. It is not affiliated with, sponsored by or endorsed by Cornell University or any other college or university.
 
 ## What is here
 
-- **Public site** in English, Simplified Chinese and Korean: home, about, founders, methodology, 16 services, pricing, how it works, pages for parents, students and international families, FAQ, contact, eight guides and six legal documents.
+- **Public site** in English, Simplified Chinese and Korean: home, about, founders, methodology, 16 services, pricing, how it works, pages for parents, students and international families, FAQ, contact, eight guides and six legal documents. Each founder's phone number and email address are on the site at their request.
+- **Interactive homepage**: a gallery of campus photographs, a picker for the complimentary first session (a planning call or a trial lesson), service tabs, a year-by-year path, a map of the 44 colleges and a cost-by-family-income explorer. The map and the cost explorer use the same federal data as the college explorer.
+- **Campus photographs** from Wikimedia Commons under free licences, each credited on the photo credits page (`/photo-credits`).
 - **College explorer**: 44 selective U.S. colleges with admit rates, score ranges, costs, net price by income, outcomes and side-by-side comparison. Every figure comes from the U.S. Department of Education, with its year and retrieval date. Missing values say "Not published".
 - **Free planning tools**: readiness checklist, four-year timeline, score planner, application checklist.
-- **Booking**: free consultations and paid sessions against mentors' real availability, with time zones, calendar files, rescheduling and reminders.
+- **Booking**: the complimentary first session and paid sessions against mentors' real availability, with time zones, calendar files, rescheduling and reminders.
 - **Accounts and dashboards** for students, parents, mentors and administrators: tasks, essays with version history and mentor feedback, scores, activities, session notes, progress reports, messages, billing, an audit log, data export and account erasure.
 - **Payments**: Stripe Checkout in test mode, or a labelled demo checkout when no key is set. Live payments are off until prices are approved.
 
@@ -43,12 +45,12 @@ npm run start:demo
 
 | Demo account | Role |
 | --- | --- |
-| `justin@proxima.test` | Mentor and administrator |
-| `taiyo@proxima.test`, `brian@proxima.test` | Mentors |
-| `parent@proxima.test` | Parent, linked to the demo student |
-| `student@proxima.test` | Student |
+| `justin@trailmark.test` | Mentor and administrator |
+| `taiyo@trailmark.test`, `brian@trailmark.test` | Mentors |
+| `parent@trailmark.test` | Parent, linked to the demo student |
+| `student@trailmark.test` | Student |
 
-Password for all of them: `proxima-demo-2026`. These accounts are invented, exist only when `SEED_DEMO=1` on an empty embedded database, and cannot be created on a production build.
+Password for all of them: `trailmark-demo-2026`. These accounts are invented, exist only when `SEED_DEMO=1` on an empty embedded database, and cannot be created on a production build.
 
 ## Check it
 

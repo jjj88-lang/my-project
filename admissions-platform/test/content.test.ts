@@ -23,7 +23,7 @@ describe("translations", () => {
     it(`${name}: founder names and the brand stay in Latin script`, () => {
       const text = JSON.stringify(dict);
       for (const f of founders) expect(text.includes(f.firstName)).toBe(true);
-      expect(text.includes("Proxima")).toBe(true);
+      expect(text.includes("Trailmark")).toBe(true);
     });
   }
 

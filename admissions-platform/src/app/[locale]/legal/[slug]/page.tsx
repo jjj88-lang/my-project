@@ -31,8 +31,8 @@ export default async function LegalPage({ params }: Params) {
   return (
     <>
       <PageHero eyebrow={dict.site.footer.legal} title={doc.title} />
-      <div role="note" className="border-b border-ember/30 bg-ember/10">
-        <p className="container-x py-3 text-sm text-ember-700">
+      <div role="note" className="border-b border-pine-600/30 bg-pine-600/10">
+        <p className="container-x py-3 text-sm text-pine-700">
           {t.page.draftBanner} <span className="num">{fmt(t.page.version, { v: LEGAL_VERSION })}</span>
           {locale !== "en" ? ` ${t.page.englishOnly}` : ""}
         </p>
@@ -41,7 +41,7 @@ export default async function LegalPage({ params }: Params) {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-20">
           <article className="max-w-[70ch]" lang={locale === "en" ? undefined : "en"}>
             <div className="rounded-2xl border border-line bg-card p-7">
-              <h2 className="eyebrow text-ember-700">{t.page.summary}</h2>
+              <h2 className="eyebrow text-pine-700">{t.page.summary}</h2>
               <p className="mt-3 text-lg leading-relaxed">{doc.summary}</p>
             </div>
             {doc.sections.map((s) => (
@@ -53,7 +53,7 @@ export default async function LegalPage({ params }: Params) {
                   </p>
                 ))}
                 {s.list ? (
-                  <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink/85 marker:text-ember">
+                  <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink/85 marker:text-pine-600">
                     {s.list.map((li) => (
                       <li key={li.slice(0, 32)}>{li}</li>
                     ))}

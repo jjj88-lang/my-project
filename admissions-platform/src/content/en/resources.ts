@@ -166,7 +166,7 @@ export const resources = {
     body: "No sign-up needed. Where rules or dates change from year to year, we link to the official source instead of repeating a number that may go stale.",
     categories: { planning: "Planning", testing: "Testing", essays: "Essays", activities: "Activities", costs: "Costs", international: "International", parents: "Parents" },
     minutes: "{n} min read",
-    byline: "By the Proxima team",
+    byline: "By the Trailmark team",
     takeaways: "Key points",
     sources: "Official sources to check",
     sourcesNote: "Requirements, formats and dates change. Confirm anything important on the official site before relying on it.",

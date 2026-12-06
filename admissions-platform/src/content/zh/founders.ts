@@ -5,7 +5,7 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
   page: {
     eyebrow: "创始人",
     title: "一年前，我们三个人就坐在你现在的位置上。",
-    body: "我们是康奈尔大学（Cornell University）的大一学生，都是医学预科（pre-med）方向，在 2025–26 申请季申请大学。创办 Proxima，是因为我们自己申请时得到的最有用的建议，都来自只比我们高一两届的人。",
+    body: "我们是康奈尔大学（Cornell University）的大一学生，都是医学预科（pre-med）方向，在 2025–26 申请季申请大学。创办 Trailmark，是因为我们自己申请时得到的最有用的建议，都来自只比我们高一两届的人。",
     whyTitle: "为什么三种背景很重要",
     whyBody: "没有哪两个学生的起点完全相同。我们三人分别从美国中西部的一所大型公立高中、纽约市一所通过考试选拔学生的高中，以及东南亚的一所 IB 国际学校申请大学。无论哪一种更接近你的情况，我们当中总有一个人亲身经历过类似的处境。",
     limitsTitle: "我们的经历能说明什么，不能说明什么",

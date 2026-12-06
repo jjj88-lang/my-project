@@ -15,7 +15,7 @@ interface Entry {
 const EMPTY: Entry[] = [];
 
 export function Checklist({ t, options }: { t: T; options: { slug: string; name: string; url: string | null }[] }) {
-  const [entries, setEntries] = useLocalStore<Entry[]>("proxima.checklist", EMPTY);
+  const [entries, setEntries] = useLocalStore<Entry[]>("trailmark.checklist", EMPTY);
   const [custom, setCustom] = useState("");
   const keys = Object.keys(t.items) as (keyof T["items"])[];
   const add = (name: string, url: string | null, id: string) => {
@@ -59,7 +59,7 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
           </label>
           <div className="mt-2 flex gap-2">
             <input id="custom-college" value={custom} onChange={(e) => setCustom(e.target.value)} maxLength={80} className={`${field} min-w-0 flex-1`} />
-            <button type="submit" className="min-h-11 rounded-full bg-ink px-5 text-sm font-medium text-paper hover:bg-night-3">
+            <button type="submit" className="min-h-11 rounded-full bg-pine-600 px-5 text-sm font-medium text-white hover:bg-pine-700">
               {t.add}
             </button>
           </div>
@@ -82,14 +82,14 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
                 </button>
               </div>
               <div className="mt-3 h-1.5 rounded-full bg-ink/10" aria-hidden="true">
-                <div className="h-1.5 rounded-full bg-ember-600 transition-[width] duration-300" style={{ width: `${(e.done.length / keys.length) * 100}%` }} />
+                <div className="h-1.5 rounded-full bg-pine-600 transition-[width] duration-300" style={{ width: `${(e.done.length / keys.length) * 100}%` }} />
               </div>
               <label className="mt-5 block text-sm">
                 <span className="text-muted">{t.deadline}</span>
                 <input type="date" value={e.deadline} onChange={(ev) => patch(e.id, { deadline: ev.target.value })} className="mt-1 block h-10 w-full rounded-lg border border-line bg-paper px-3" />
               </label>
               {e.url ? (
-                <a href={e.url} target="_blank" rel="noopener noreferrer" className="link-underline mt-2 inline-block text-sm font-medium text-ember-700">
+                <a href={e.url} target="_blank" rel="noopener noreferrer" className="link-underline mt-2 inline-block text-sm font-medium text-pine-700">
                   {t.officialSite} ↗
                 </a>
               ) : null}

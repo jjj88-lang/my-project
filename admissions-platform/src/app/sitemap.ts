@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/colleges",
     ...colleges.map((c) => `/colleges/${c.slug}`),
     "/data-methodology",
+    "/photo-credits",
     "/tools",
     "/tools/readiness",
     "/tools/timeline",

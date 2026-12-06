@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/server/auth";
 import { getOpenSlots } from "@/server/booking";
 
 export const dynamic = "force-dynamic";
-type Params = { params: Promise<{ locale: string }>; searchParams: Promise<{ mentor?: string; kind?: string }> };
+type Params = { params: Promise<{ locale: string }>; searchParams: Promise<{ mentor?: string; kind?: string; focus?: string }> };
 
 export async function generateMetadata({ params }: Params) {
   const { locale, dict } = await loadLocale(params);
@@ -27,8 +27,8 @@ export default async function BookPage({ params, searchParams }: Params) {
     <>
       <PageHero eyebrow={t.eyebrow} title={kind === "session" ? t.sessionTitle : t.title} body={kind === "session" ? t.sessionBody : t.body} />
       {brand.stage === "preview" ? (
-        <div role="note" className="border-b border-ember/30 bg-ember/10">
-          <p className="container-x py-3 text-sm text-ember-700">{t.demoNotice}</p>
+        <div role="note" className="border-b border-pine-600/30 bg-pine-600/10">
+          <p className="container-x py-3 text-sm text-pine-700">{t.demoNotice}</p>
         </div>
       ) : null}
       <Section className="!pt-14">
@@ -40,6 +40,7 @@ export default async function BookPage({ params, searchParams }: Params) {
               locale={locale}
               dateLocale={localeMeta[locale].dateLocale}
               initialMentor={initial}
+              initialTopic={sp.focus === "lesson" ? "lesson_test" : "unsure"}
               kind={kind}
               defaults={user ? { name: user.name, email: user.email } : undefined}
               privacyHref={href(locale, "/legal/privacy")}
@@ -61,7 +62,7 @@ export default async function BookPage({ params, searchParams }: Params) {
               <ul className="mt-5 space-y-2.5 text-[0.95rem]">
                 {intro.includes.map((line) => (
                   <li key={line} className="flex gap-3">
-                    <Check className="mt-1 text-ember-700" />
+                    <Check className="mt-1 text-pine-700" />
                     {line}
                   </li>
                 ))}

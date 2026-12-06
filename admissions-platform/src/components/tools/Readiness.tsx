@@ -10,7 +10,7 @@ const EMPTY: string[] = [];
 
 export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["readiness"]; grades: T["grades"]; gradeLabel: string; reset: string; privacy: string }) {
   const [grade, setGrade] = useState<Grade>("g11");
-  const [done, setDone] = useLocalStore<string[]>("proxima.readiness", EMPTY);
+  const [done, setDone] = useLocalStore<string[]>("trailmark.readiness", EMPTY);
   const items = t.items[grade];
   const cats = Object.keys(t.cats) as (keyof T["readiness"]["cats"])[];
   const toggle = (id: string) => setDone((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -23,7 +23,7 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
       <div>
         <div role="group" aria-label={gradeLabel} className="flex flex-wrap gap-2">
           {GRADES.map((g) => (
-            <button key={g} type="button" aria-pressed={grade === g} onClick={() => setGrade(g)} className={`min-h-10 rounded-full border px-5 text-sm font-medium ${grade === g ? "border-ink bg-ink text-paper" : "border-line bg-card hover:border-ink/50"}`}>
+            <button key={g} type="button" aria-pressed={grade === g} onClick={() => setGrade(g)} className={`min-h-10 rounded-full border px-5 text-sm font-medium ${grade === g ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`}>
               {grades[g]}
             </button>
           ))}
@@ -34,7 +34,7 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
           if (!list.length) return null;
           return (
             <fieldset key={cat} className="mt-8">
-              <legend className="eyebrow text-ember-700">{t.cats[cat]}</legend>
+              <legend className="eyebrow text-pine-700">{t.cats[cat]}</legend>
               <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-card">
                 {list.map((i) => (
                   <li key={i.id}>
@@ -53,7 +53,7 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
         })}
       </div>
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="on-dark rounded-2xl bg-night p-7 text-paper">
+        <div className="on-dark rounded-2xl bg-forest p-7 text-paper">
           <p className="eyebrow text-mist">{grades[grade]}</p>
           <p className="display mt-2 text-5xl" aria-live="polite">
             {t.progress.replace("{done}", String(count)).replace("{total}", String(total))}
@@ -72,7 +72,7 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
                     </span>
                   </div>
                   <div className="mt-1.5 h-1.5 rounded-full bg-white/10" aria-hidden="true">
-                    <div className="h-1.5 rounded-full bg-ember transition-[width] duration-300" style={{ width: `${(n / list.length) * 100}%` }} />
+                    <div className="h-1.5 rounded-full bg-sun transition-[width] duration-300" style={{ width: `${(n / list.length) * 100}%` }} />
                   </div>
                 </li>
               );
@@ -85,7 +85,7 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
             <ol className="mt-4 space-y-4">
               {next.map((i, n) => (
                 <li key={i.id} className="flex gap-3">
-                  <span className="num text-sm text-ember-700">{String(n + 1).padStart(2, "0")}</span>
+                  <span className="num text-sm text-pine-700">{String(n + 1).padStart(2, "0")}</span>
                   <span>
                     <span className="block">{i.text}</span>
                     <span className="mt-0.5 block text-sm text-muted">{i.why}</span>

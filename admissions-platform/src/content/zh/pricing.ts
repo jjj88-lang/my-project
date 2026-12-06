@@ -5,7 +5,7 @@ export const pricing: DeepPartial<Dictionary["pricing"]> = {
   hero: {
     eyebrow: "价格",
     title: "每一个价格，都摆在明处。",
-    body: "从一次免费通话开始。可以购买单次辅导、专项套餐，或者全程项目。没有询价表单，没有销售压力。",
+    body: "第一次课程免费。之后可以购买单次辅导、专项套餐，或者全程项目。没有询价表单，没有销售压力。",
   },
   proposedBanner: "拟定价格。以下数字仅供预览，将由创始人在正式上线前确认。",
   currencyNote: "所有价格均以美元计。辅导通过线上视频进行。",
@@ -13,7 +13,7 @@ export const pricing: DeepPartial<Dictionary["pricing"]> = {
     start: { title: "从这里开始", body: "认识一位创始人，明确下一步。" },
     sessions: { title: "单次辅导", body: "专注的一小时，用在您最需要的地方。" },
     test: { title: "SAT 与 ACT 备考", body: "有条理的辅导：一次诊断、一份计划，加上每周跟进。" },
-    essay: { title: "文书与申请", body: "我们只做辅导，文字始终是学生自己的。" },
+    essay: { title: "文书与申请", body: "从最初的想法到最后的润色，全程帮助。" },
     mentorship: { title: "长期辅导", body: "一位导师陪在身边，一个月、一个申请季，或者一整年。" },
   },
   labels: {
@@ -27,17 +27,17 @@ export const pricing: DeepPartial<Dictionary["pricing"]> = {
     includes: "包含内容",
     bestFor: "适合",
     buy: "立即开始",
-    book: "预约免费通话",
+    book: "预约免费首次课程",
     popular: "我们的建议",
     details: "详情",
-    checkoutSoon: "在线支付将在正式上线时开放。目前请先预约一次免费通话，我们会为您安排。",
+    checkoutSoon: "在线支付将在正式上线时开放。目前请先预约免费的首次课程，我们会为您安排。",
   },
   items: {
     "intro-consultation": {
-      name: "初次咨询",
-      tagline: "与创始人进行 30 分钟的视频通话。",
-      bestFor: "每一个家庭。从这里开始。",
-      includes: ["看看学生目前处在什么位置", "关于下一步优先做什么的坦诚建议", "推荐适合的服务（如果有的话）", "没有任何义务，事后也不会催促"],
+      name: "免费首次课程",
+      tagline: "与创始人进行 30 分钟的视频会面：可以是一次规划通话，也可以是一节体验课。",
+      bestFor: "每一个新家庭。从这里开始。",
+      includes: ["规划通话，或 SAT、ACT、文书的体验课，由您选择", "看看学生目前处在什么位置", "关于下一步优先做什么的坦诚建议", "无需银行卡，没有任何义务，事后也不会催促"],
     },
     "single-session": {
       name: "单次辅导",
@@ -67,7 +67,7 @@ export const pricing: DeepPartial<Dictionary["pricing"]> = {
       name: "个人陈述",
       tagline: "从一页空白，到一篇用自己的声音写成的完整文书。",
       bestFor: "即将升入 12 年级、正在写 Common App 或 Coalition 文书的学生。",
-      includes: ["5 次 60 分钟的辅导：头脑风暴、提纲、三次草稿讲评", "两次辅导之间，对最多三稿提供书面反馈", "最后一遍校对", "我们绝不代写或改写你的文书"],
+      includes: ["5 次 60 分钟的辅导：头脑风暴、提纲、三次草稿讲评", "两次辅导之间，对最多三稿提供书面反馈", "最后一遍校对"],
     },
     supplements: {
       name: "补充文书",

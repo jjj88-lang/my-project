@@ -21,7 +21,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
         <ButtonLink href={href(locale, "/book")} arrow>
           {dict.site.nav.book}
         </ButtonLink>
-        <ButtonLink href={href(locale, "/pricing")} variant="ghost-dark">
+        <ButtonLink href={href(locale, "/pricing")} variant="ghost">
           {dict.site.nav.pricing}
         </ButtonLink>
       </PageHero>
@@ -35,15 +35,15 @@ export default async function ServicesPage({ params }: LocaleParams) {
                   <h2 className="display text-4xl">{t.page.groups[group].title}</h2>
                   <p className="mt-3 text-muted">{t.page.groups[group].body}</p>
                 </div>
-                <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+                <ul className="grid gap-4 sm:grid-cols-2">
                   {slugs.map((slug) => {
                     const s = t.items[slug as keyof typeof t.items];
                     return (
-                      <li key={slug} className="reveal bg-card">
-                        <Link href={href(locale, `/services/${slug}`)} className="group flex h-full flex-col p-7 transition-colors hover:bg-paper-2">
-                          <h3 className="text-xl font-medium">{s.name}</h3>
+                      <li key={slug} className="reveal">
+                        <Link href={href(locale, `/services/${slug}`)} className="card-x lift group flex h-full flex-col p-7">
+                          <h3 className="text-xl font-semibold">{s.name}</h3>
                           <p className="mt-2 flex-1 leading-relaxed text-muted">{s.tagline}</p>
-                          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ember-700">
+                          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-pine-700">
                             {dict.site.common.learnMore}
                             <Arrow className="transition-transform group-hover:translate-x-1" />
                           </span>

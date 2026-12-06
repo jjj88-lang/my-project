@@ -12,5 +12,5 @@ export async function GET(_req: Request, { params }: { params: Promise<{ token: 
   const [mentor] = await db.select({ name: schema.users.name, meetingUrl: schema.users.meetingUrl }).from(schema.users).where(eq(schema.users.id, b.mentorId)).limit(1);
   const manage = `${env.siteUrl}/${b.locale}/book/manage/${token}`;
   const ics = bookingIcs(b, `${brand.name}: ${mentor?.name ?? ""}`, `${mentor?.meetingUrl ? `Video: ${mentor.meetingUrl}\n` : ""}Reschedule or cancel: ${manage}`, manage);
-  return new Response(ics, { headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": 'attachment; filename="proxima-call.ics"', "Cache-Control": "private, no-store" } });
+  return new Response(ics, { headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": 'attachment; filename="trailmark-call.ics"', "Cache-Control": "private, no-store" } });
 }

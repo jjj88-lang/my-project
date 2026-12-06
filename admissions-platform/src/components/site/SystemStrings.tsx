@@ -30,11 +30,11 @@ export function NotFoundView() {
   const locale = useLocale();
   return (
     <div className="container-x flex min-h-[60vh] flex-col justify-center py-24">
-      <p className="num text-sm text-ember-700">404</p>
+      <p className="num text-sm text-pine-700">404</p>
       <h1 className="display mt-3 max-w-3xl text-5xl sm:text-7xl">{t.title}</h1>
       <p className="mt-5 max-w-xl text-lg text-muted">{t.body}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href={`/${locale}`} className={`${pill} bg-ink text-paper hover:bg-night-3`}>
+        <Link href={`/${locale}`} className={`${pill} bg-pine-600 text-white hover:bg-pine-700`}>
           {t.home}
         </Link>
         <Link href={`/${locale}/colleges`} className={`${pill} border border-ink/25 hover:border-ink`}>
@@ -56,7 +56,7 @@ export function FailureView({ retry, digest }: { retry: () => void; digest?: str
       <h1 className="display max-w-3xl text-5xl sm:text-7xl">{t.title}</h1>
       <p className="mt-5 max-w-xl text-lg text-muted">{t.body}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <button type="button" onClick={retry} className={`${pill} bg-ink text-paper hover:bg-night-3`}>
+        <button type="button" onClick={retry} className={`${pill} bg-pine-600 text-white hover:bg-pine-700`}>
           {t.retry}
         </button>
         <Link href={`/${locale}/contact`} className={`${pill} border border-ink/25 hover:border-ink`}>

@@ -82,7 +82,7 @@ export default async function ComparePage({ params, searchParams }: Params) {
               </select>
             </label>
           ))}
-          <button type="submit" className="min-h-11 rounded-full bg-ink px-6 font-medium text-paper hover:bg-night-3">
+          <button type="submit" className="min-h-11 rounded-full bg-pine-600 px-6 font-medium text-white hover:bg-pine-700">
             {t.update}
           </button>
         </form>
@@ -109,7 +109,7 @@ export default async function ComparePage({ params, searchParams }: Params) {
               {sections.map((s) => (
                 <tbody key={s.title}>
                   <tr>
-                    <th scope="colgroup" colSpan={picked.length + 1} className="eyebrow border-b border-ink/25 pb-2 pt-8 text-ember-700">
+                    <th scope="colgroup" colSpan={picked.length + 1} className="eyebrow border-b border-ink/25 pb-2 pt-8 text-pine-700">
                       {s.title}
                     </th>
                   </tr>
@@ -133,7 +133,7 @@ export default async function ComparePage({ params, searchParams }: Params) {
         )}
         <p className="mt-8 text-sm leading-relaxed text-muted">
           {fmt(d.sourcesBody, { admYear: dataLabels.admissionsYear ?? "", costYear: dataLabels.costAcademicYear ?? "", retrieved: dataLabels.retrieved })}{" "}
-          <Link href={href(locale, "/data-methodology")} className="link-underline font-medium text-ember-700">
+          <Link href={href(locale, "/data-methodology")} className="link-underline font-medium text-pine-700">
             {d.methodology}
           </Link>
         </p>

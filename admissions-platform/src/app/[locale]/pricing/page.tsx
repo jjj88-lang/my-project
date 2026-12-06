@@ -27,8 +27,8 @@ export default async function PricingPage({ params }: LocaleParams) {
         </ButtonLink>
       </PageHero>
       {pricingStatus.approved ? null : (
-        <div role="note" className="border-b border-ember/30 bg-ember/10">
-          <p className="container-x py-3 text-sm text-ember-700">{t.proposedBanner}</p>
+        <div role="note" className="border-b border-pine-600/30 bg-pine-600/10">
+          <p className="container-x py-3 text-sm text-pine-700">{t.proposedBanner}</p>
         </div>
       )}
       <Section>
@@ -65,7 +65,7 @@ export default async function PricingPage({ params }: LocaleParams) {
           ))}
         </ul>
         <p className="mt-10">
-          <Link href={href(locale, "/legal/refunds")} className="link-underline font-medium text-ember-700">
+          <Link href={href(locale, "/legal/refunds")} className="link-underline font-medium text-pine-700">
             {t.policies.refundLink}
           </Link>
         </p>

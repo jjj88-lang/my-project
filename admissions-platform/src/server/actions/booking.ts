@@ -29,7 +29,7 @@ const bookSchema = z.object({
   studentGrade: z.enum(["8", "9", "10", "11", "12", "gap"], { error: "required" }),
   country: zText(80),
   language: z.enum(["en", "ko"]).catch("en"),
-  topic: z.enum(["overall", "testing", "essays", "activities", "list", "international", "unsure"]).catch("unsure"),
+  topic: z.enum(["overall", "testing", "essays", "activities", "list", "international", "unsure", "lesson_test", "lesson_essay"]).catch("unsure"),
   notes: zOptional(1500),
   timezone: zZone,
   locale: zLocale,

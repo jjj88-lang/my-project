@@ -11,10 +11,11 @@ import { localeMeta, locales, switchLocalePath, type Locale } from "@/i18n/confi
  * page under a route with a fixed list of addresses (colleges, services, guides) that prefetch is
  * redirected to itself until the browser gives up.
  */
-export function LocaleSwitcher({ current, label, tone = "dark" }: { current: Locale; label: string; tone?: "dark" | "light" }) {
+export function LocaleSwitcher({ current, label, tone = "light" }: { current: Locale; label: string; tone?: "dark" | "light" }) {
   const pathname = usePathname() || `/${current}`;
   const idle = tone === "dark" ? "text-mist hover:text-white" : "text-muted hover:text-ink";
   const active = tone === "dark" ? "text-white" : "text-ink";
+  // The current language is marked with weight and an underline, not colour alone.
   return (
     <nav aria-label={label} className="flex items-center gap-1 text-sm">
       {locales.map((l, i) => (
@@ -28,7 +29,7 @@ export function LocaleSwitcher({ current, label, tone = "dark" }: { current: Loc
             onClick={() => {
               document.cookie = `locale=${l}; path=/; max-age=31536000; samesite=lax`;
             }}
-            className={`rounded px-1 py-1 ${l === current ? `${active} font-medium` : idle}`}
+            className={`rounded px-1 py-1 ${l === current ? `${active} font-semibold underline decoration-sun decoration-2 underline-offset-4` : idle}`}
           >
             {localeMeta[l].short}
           </a>

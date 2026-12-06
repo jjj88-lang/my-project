@@ -5,7 +5,7 @@ export const pricing: DeepPartial<Dictionary["pricing"]> = {
   hero: {
     eyebrow: "가격",
     title: "모든 가격을 숨김없이.",
-    body: "무료 상담으로 시작하세요. 단일 세션, 목적별 패키지, 전체 프로그램 중에서 선택할 수 있습니다. 견적 문의 양식도, 영업 압박도 없습니다.",
+    body: "첫 수업은 무료입니다. 그다음에는 단일 세션, 목적별 패키지, 전체 프로그램 중에서 선택할 수 있습니다. 견적 문의 양식도, 영업 압박도 없습니다.",
   },
   proposedBanner: "잠정 가격입니다. 아래 금액은 미리보기용이며, 출시 전에 창업자들이 확정할 예정입니다.",
   currencyNote: "모든 가격은 미국 달러 기준입니다. 세션은 온라인 화상으로 진행합니다.",
@@ -13,7 +13,7 @@ export const pricing: DeepPartial<Dictionary["pricing"]> = {
     start: { title: "여기서 시작하세요", body: "창업자를 만나 다음에 무엇을 할지 분명히 정리해 보세요." },
     sessions: { title: "단일 세션", body: "가장 필요한 주제에 집중하는 한 시간." },
     test: { title: "SAT 및 ACT 준비", body: "진단, 계획, 주간 점검으로 이루어진 체계적인 코칭." },
-    essay: { title: "에세이 및 지원서", body: "글의 주인이 학생으로 남는 코칭." },
+    essay: { title: "에세이 및 지원서", body: "첫 아이디어부터 마지막 다듬기까지 함께합니다." },
     mentorship: { title: "지속 멘토링", body: "한 달, 한 시즌, 또는 일 년 동안 곁에서 함께하는 멘토." },
   },
   labels: {
@@ -27,17 +27,17 @@ export const pricing: DeepPartial<Dictionary["pricing"]> = {
     includes: "포함 내용",
     bestFor: "추천 대상",
     buy: "시작하기",
-    book: "무료 상담 예약하기",
+    book: "무료 첫 수업 예약",
     popular: "저희 추천",
     details: "자세히",
-    checkoutSoon: "온라인 결제는 정식 출시와 함께 열립니다. 지금은 무료 상담을 예약해 주시면 저희가 안내해 드리겠습니다.",
+    checkoutSoon: "온라인 결제는 정식 출시와 함께 열립니다. 지금은 무료 첫 수업을 예약해 주시면 저희가 안내해 드리겠습니다.",
   },
   items: {
     "intro-consultation": {
-      name: "첫 상담",
-      tagline: "창업자와의 30분 화상 통화.",
-      bestFor: "모든 가정. 여기서 시작하세요.",
-      includes: ["학생의 현재 위치 살펴보기", "다음에 무엇을 우선해야 할지에 대한 솔직한 조언", "맞는 서비스가 있다면 어떤 것인지 추천", "의무 사항도, 상담 후 권유 연락도 없음"],
+      name: "무료 첫 수업",
+      tagline: "창업자와 화상으로 30분: 계획 상담 또는 체험 수업.",
+      bestFor: "처음 오시는 모든 가정. 여기서 시작하세요.",
+      includes: ["계획 상담, 또는 SAT·ACT·에세이 체험 수업 중 선택", "학생의 현재 위치 살펴보기", "다음에 무엇을 우선해야 할지에 대한 솔직한 조언", "카드 정보도, 의무 사항도, 권유 연락도 없음"],
     },
     "single-session": {
       name: "단일 세션",
@@ -67,7 +67,7 @@ export const pricing: DeepPartial<Dictionary["pricing"]> = {
       name: "자기소개 에세이",
       tagline: "빈 페이지에서 시작해, 자신의 목소리로 완성한 에세이까지.",
       bestFor: "Common App 또는 Coalition 에세이를 쓰는 예비 12학년 학생.",
-      includes: ["60분 세션 5회: 브레인스토밍, 개요, 초안 리뷰 3회", "세션 사이에 초안 최대 3개에 대한 서면 피드백", "최종 교정 검토", "에세이를 대신 쓰거나 고쳐 쓰는 일은 절대 없습니다"],
+      includes: ["60분 세션 5회: 브레인스토밍, 개요, 초안 리뷰 3회", "세션 사이에 초안 최대 3개에 대한 서면 피드백", "최종 교정 검토"],
     },
     supplements: {
       name: "추가 에세이",

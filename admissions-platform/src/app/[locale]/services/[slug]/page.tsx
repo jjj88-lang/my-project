@@ -52,7 +52,7 @@ export default async function ServicePage({ params }: Params) {
         <ButtonLink href={href(locale, "/book")} arrow>
           {dict.site.nav.book}
         </ButtonLink>
-        <ButtonLink href="#packages" variant="ghost-dark">
+        <ButtonLink href="#packages" variant="ghost">
           {t.page.packages}
         </ButtonLink>
       </PageHero>
@@ -61,11 +61,11 @@ export default async function ServicePage({ params }: Params) {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
           <div className="reveal">
             <p className="text-2xl leading-relaxed">{s.summary}</p>
-            <h2 className="eyebrow mt-12 text-ember-700">{t.page.includes}</h2>
+            <h2 className="eyebrow mt-12 text-pine-700">{t.page.includes}</h2>
             <ul className="mt-5 space-y-3 text-lg">
               {s.includes.map((line) => (
                 <li key={line} className="flex gap-3">
-                  <Check className="mt-1.5 text-ember-700" />
+                  <Check className="mt-1.5 text-pine-700" />
                   {line}
                 </li>
               ))}
@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: Params) {
           </div>
           <aside className="reveal space-y-8">
             <div className="rounded-2xl border border-line bg-card p-7">
-              <h2 className="eyebrow text-ember-700">{t.page.forWho}</h2>
+              <h2 className="eyebrow text-pine-700">{t.page.forWho}</h2>
               <ul className="mt-4 space-y-3">
                 {s.forWho.map((line) => (
                   <li key={line} className="border-t border-line pt-3 first:border-0 first:pt-0">
@@ -83,7 +83,7 @@ export default async function ServicePage({ params }: Params) {
               </ul>
             </div>
             <div className="rounded-2xl border border-line bg-card p-7">
-              <h2 className="eyebrow text-ember-700">{t.page.mentors}</h2>
+              <h2 className="eyebrow text-pine-700">{t.page.mentors}</h2>
               <ul className="mt-4 space-y-3">
                 {mentors.map((m) => (
                   <li key={m.slug}>
@@ -106,7 +106,7 @@ export default async function ServicePage({ params }: Params) {
         <ol className="mt-12 grid gap-8 md:grid-cols-3">
           {s.process.map((step, i) => (
             <li key={step.title} className="reveal border-t border-ink/20 pt-6">
-              <Eyebrow className="text-ember-700">{String(i + 1).padStart(2, "0")}</Eyebrow>
+              <Eyebrow className="text-pine-700">{String(i + 1).padStart(2, "0")}</Eyebrow>
               <h3 className="mt-3 text-xl font-medium">{step.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
             </li>
@@ -114,18 +114,18 @@ export default async function ServicePage({ params }: Params) {
         </ol>
         <div className="mt-16 grid gap-10 lg:grid-cols-2">
           <div className="reveal">
-            <h2 className="eyebrow text-ember-700">{t.page.outcomes}</h2>
+            <h2 className="eyebrow text-pine-700">{t.page.outcomes}</h2>
             <ul className="mt-5 space-y-3 text-lg">
               {s.outcomes.map((line) => (
                 <li key={line} className="flex gap-3">
-                  <Check className="mt-1.5 text-ember-700" />
+                  <Check className="mt-1.5 text-pine-700" />
                   {line}
                 </li>
               ))}
             </ul>
           </div>
           <div className="reveal rounded-2xl border border-line bg-card p-7">
-            <h2 className="eyebrow text-ember-700">{t.page.boundary}</h2>
+            <h2 className="eyebrow text-pine-700">{t.page.boundary}</h2>
             <p className="mt-4 text-lg leading-relaxed">{s.boundary}</p>
             <p className="mt-4 text-sm text-muted">{dict.site.common.noGuarantee}</p>
           </div>

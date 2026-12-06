@@ -1,17 +1,16 @@
 import { brand } from "@/brand.config";
 
 /**
- * Wordmark + mark. The mark is two orbits and one near, ember-coloured star:
- * "Proxima" means nearest, and Proxima Centauri (a small red star) is the
- * closest star to our own.
+ * The mark is a double trail blaze: two painted rectangles, the upper one stepped
+ * to the side. On a marked trail that sign means "the path turns here", left by
+ * someone who walked it before you.
  */
-export function LogoMark({ className = "size-7" }: { className?: string }) {
+export function LogoMark({ className = "size-8" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
-      <circle cx="16" cy="16" r="13.5" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" />
-      <circle cx="16" cy="16" r="7.5" stroke="currentColor" strokeOpacity="0.7" strokeWidth="1" />
-      <circle cx="16" cy="16" r="1.6" fill="currentColor" />
-      <circle cx="21.3" cy="10.7" r="3.1" fill="#e4572e" />
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#1b4d3e" />
+      <rect x="9" y="16.5" width="6" height="10" rx="1.6" fill="#ffffff" />
+      <rect x="17" y="5.5" width="6" height="10" rx="1.6" fill="#f7b731" />
     </svg>
   );
 }
@@ -20,7 +19,10 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark />
-      <span className="font-[family-name:var(--font-instrument)] text-[1.65rem] leading-none tracking-tight">{brand.name}</span>
+      <span className="flex flex-col leading-none">
+        <span className="display text-[1.3rem] !leading-none">{brand.name}</span>{" "}
+        <span className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted">{brand.descriptor}</span>
+      </span>
     </span>
   );
 }

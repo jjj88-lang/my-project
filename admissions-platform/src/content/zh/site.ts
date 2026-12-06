@@ -3,10 +3,10 @@ import type { DeepPartial } from "@/i18n/dictionaries";
 
 export const site: DeepPartial<Dictionary["site"]> = {
   meta: {
-    title: "Proxima — 刚走过申请季的大学生，为你做升学辅导",
-    titleTemplate: "%s · Proxima",
+    title: "Trailmark Admissions — 刚走过申请季的大学生，为你做升学辅导",
+    titleTemplate: "%s · Trailmark Admissions",
     description:
-      "由三位康奈尔大学（Cornell University）在读学生提供的一对一美国大学申请辅导、SAT/ACT 备考和文书辅导。他们都在 2025–26 申请季亲身申请过。经验新近，价格透明。",
+      "由三位康奈尔大学（Cornell University）在读学生提供的一对一美国大学申请辅导、SAT/ACT 备考和文书指导。他们都在 2025–26 申请季亲身申请过。第一次课程免费。",
   },
   nav: {
     services: "服务",
@@ -25,8 +25,8 @@ export const site: DeepPartial<Dictionary["site"]> = {
     contact: "联系我们",
     signIn: "登录",
     dashboard: "我的面板",
-    book: "预约免费咨询",
-    bookShort: "预约通话",
+    book: "预约免费首次课程",
+    bookShort: "免费首次课程",
     menu: "菜单",
     close: "关闭",
     skip: "跳到正文",
@@ -71,8 +71,26 @@ export const site: DeepPartial<Dictionary["site"]> = {
     errorRate: "尝试次数过多，请过几分钟再试。",
     errorValidation: "请检查标出的字段。",
     independent:
-      "Proxima 独立运营，与康奈尔大学（Cornell University）及其他任何高校均无隶属关系，也未获得其赞助或认可。本站提及大学名称，仅用于说明导师的就读院校以及展示公开数据。",
+      "Trailmark Admissions 独立运营，与康奈尔大学（Cornell University）及其他任何高校均无隶属关系，也未获得其赞助或认可。本站提及大学名称，仅用于说明导师的就读院校以及展示公开数据。",
     noGuarantee: "没有任何人能保证被哪一所大学录取，我们也从不做这样的保证。",
+  },
+  contact: {
+    title: "直接联系创始人",
+    body: "给我们任何一位打电话、发短信或写邮件都可以。我们会在两个工作日内回复。",
+    call: "电话或短信",
+    email: "邮箱",
+    form: "发送留言",
+  },
+  photoCredits: {
+    eyebrow: "照片来源",
+    title: "这些校园照片是谁拍的。",
+    body: "本站的每一张校园照片都来自维基共享资源（Wikimedia Commons），并依照开放许可协议使用。每张照片的作者、许可协议和原图链接都列在这里。",
+    by: "摄影：{author}",
+    license: "许可协议",
+    resized: "改动：调整了尺寸。",
+    cropped: "改动：裁剪并调整了尺寸。",
+    source: "维基共享资源上的原图",
+    note: "展示某所大学的校园照片，并不表示该校与我们有任何关联。摄影者和照片中的大学均未认可 Trailmark Admissions。如果许可协议要求以相同方式共享改编作品，我们调整尺寸后的版本也按同一协议提供。",
   },
   preview: {
     ribbon: "预览版",
@@ -98,9 +116,10 @@ export const site: DeepPartial<Dictionary["site"]> = {
     disclaimer: "教育服务免责声明",
     dataRequests: "隐私请求",
     dataMethodology: "数据说明",
+    photoCredits: "照片来源",
     rights: "保留所有权利。",
     translationNotice: "本译文为草稿，尚未经中文流利的编辑审校。如有表述不清之处，以英文版为准。",
-    contactNote: "有问题？请填写联系表单，创始人会在两个工作日内回复。",
+    contactNote: "有问题？可以给创始人打电话、发短信或写邮件，也可以填写联系表单。我们会在两个工作日内回复。",
   },
   notFound: {
     title: "这个页面不在我们的地图上。",

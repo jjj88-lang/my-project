@@ -9,7 +9,7 @@ Everything here is true of the code as committed. Items that block a public laun
 | Item | State |
 | --- | --- |
 | The business | No legal entity, bank account, domain, company email, hosting or Stripe account exists. Nothing has been purchased or registered |
-| The name "Proxima" | A working name. Only a preliminary screen was done; see `docs/BRAND_GUIDELINES.md` |
+| The name "Trailmark Admissions" | Chosen by the founders, not legally cleared. A preliminary screen found a near-identical registered mark (TRAILMARKE) in the education class; see `docs/BRAND_GUIDELINES.md`. No domain has been bought |
 | Prices | Proposed, not approved (`pricingStatus.approved = false`). Every price on the site is labelled as proposed |
 | Legal pages | Drafts written by the development team. Not reviewed by a lawyer. The footer and each page say so |
 | Chinese and Korean | Machine drafts, not reviewed by fluent readers. The footer says so. Legal documents are English only |
@@ -25,6 +25,10 @@ Everything here is true of the code as committed. Items that block a public laun
 - **Service commitments** on the site were proposed by the development team and are promises once published: replies within two business days, a concern answered within one business day, session summaries, monthly reports, rescheduling terms, a planned reduced-fee option. Keep only what the founders will actually do.
 - **Guides** under `/resources` are general advice written from the founders' perspective. Each needs a founder to read and own it.
 - **Competitor prices** on the pricing page were collected from search summaries on 2026-12-06 and must be opened and re-checked.
+- **Published phone numbers and email addresses.** Each founder's phone number and cornell.edu address are on every page at the founders' request. They are personal student contacts: expect spam, and check whether the university allows its email accounts to be used for a business. A business inbox and number would be better before launch; they change in one file (`src/data/founders.ts`).
+- **Essay wording.** At the founders' request the site now says "we help with essays" and no longer states that mentors never write a student's essay. The service described is unchanged (topic, structure, feedback, polish) and the draft terms still say the application is the student's. Colleges require applicants to certify their work is their own; have counsel read the essay pages and the terms together.
+- **The complimentary first session** is offered to every new family with no limit in the booking flow. Nothing stops the same family booking twice; watch for it once real availability exists.
+- **Campus photographs** are from Wikimedia Commons under free licences and are credited on `/photo-credits`. The licence and author for each were read from its Commons page; nobody has contacted the photographers. Showing a campus is not an endorsement by that university, and the disclaimer says so, but Cornell's and other universities' rules on commercial use of campus imagery have not been reviewed.
 - **Application deadlines and current testing requirements** are not shown because they could not be verified college by college. The site shows the policy each college reported in the federal survey, with its year.
 
 ## Product gaps

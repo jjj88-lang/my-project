@@ -23,7 +23,7 @@ export default async function CollegesPage({ params }: LocaleParams) {
         <Explorer rows={rows} basePath={href(locale, "/colleges")} t={{ ...t.explorer, notPublished: dict.site.common.notPublished, tags: t.detail.tags }} />
         <p className="mt-10 border-t border-line pt-6 text-sm leading-relaxed text-muted">
           {fmt(t.detail.sourcesBody, { admYear: dataLabels.admissionsYear ?? "", costYear: dataLabels.costAcademicYear ?? "", retrieved: dataLabels.retrieved })}{" "}
-          <Link href={href(locale, "/data-methodology")} className="link-underline font-medium text-ember-700">
+          <Link href={href(locale, "/data-methodology")} className="link-underline font-medium text-pine-700">
             {t.detail.methodology}
           </Link>
         </p>

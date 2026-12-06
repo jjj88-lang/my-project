@@ -8,7 +8,7 @@ test("checkout asks visitors to sign in first", async ({ page }) => {
 });
 
 test("a parent can buy a package in demo mode and the student receives the sessions", async ({ page }) => {
-  await signIn(page, "parent@proxima.test");
+  await signIn(page, "parent@trailmark.test");
   await page.goto("/en/checkout/test-prep-6");
   await expect(page.getByText("no real payment will be taken")).toBeVisible();
   await expect(page.getByText("$540")).toBeVisible();
@@ -33,7 +33,7 @@ test("a parent can buy a package in demo mode and the student receives the sessi
 });
 
 test("a cancelled demo payment charges nothing and creates no enrollment", async ({ page }) => {
-  await signIn(page, "parent@proxima.test");
+  await signIn(page, "parent@trailmark.test");
   await page.goto("/en/checkout/application-review");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Continue to demo payment" }).click();
@@ -44,7 +44,7 @@ test("a cancelled demo payment charges nothing and creates no enrollment", async
 });
 
 test("the price charged cannot be changed from the browser", async ({ page }) => {
-  await signIn(page, "parent@proxima.test");
+  await signIn(page, "parent@trailmark.test");
   await page.goto("/en/checkout/single-session");
   // Tamper with the form before submitting: add a price field and swap the package for one that is not for sale.
   await page.evaluate(() => {

@@ -1,9 +1,9 @@
 export const site = {
   meta: {
-    title: "Proxima — Admissions mentorship from students who just went through it",
-    titleTemplate: "%s · Proxima",
+    title: "Trailmark Admissions — mentorship from students who just went through it",
+    titleTemplate: "%s · Trailmark Admissions",
     description:
-      "Personal college admissions mentorship, SAT/ACT prep and essay coaching from three current Cornell students who applied in the 2025–26 cycle. Recent experience, transparent pricing.",
+      "Personal college admissions mentorship, SAT/ACT prep and essay help from three current Cornell students who applied in the 2025–26 cycle. Your first session is complimentary.",
   },
   nav: {
     services: "Services",
@@ -22,8 +22,8 @@ export const site = {
     contact: "Contact",
     signIn: "Sign in",
     dashboard: "Dashboard",
-    book: "Book a free consultation",
-    bookShort: "Book a call",
+    book: "Book your free first session",
+    bookShort: "Free first session",
     menu: "Menu",
     close: "Close",
     skip: "Skip to content",
@@ -68,8 +68,26 @@ export const site = {
     errorRate: "Too many attempts. Please wait a few minutes and try again.",
     errorValidation: "Please check the highlighted fields.",
     independent:
-      "Proxima is an independent business. It is not affiliated with, sponsored by or endorsed by Cornell University or any other college or university. University names are used only to describe where our mentors study and to present public data.",
+      "Trailmark Admissions is an independent business. It is not affiliated with, sponsored by or endorsed by Cornell University or any other college or university. University names are used only to describe where our mentors study and to present public data.",
     noGuarantee: "No one can guarantee admission to any college, and we never do.",
+  },
+  contact: {
+    title: "Talk to a founder",
+    body: "Call, text or email any of us. We reply within two business days.",
+    call: "Call or text",
+    email: "Email",
+    form: "Send a message",
+  },
+  photoCredits: {
+    eyebrow: "Photo credits",
+    title: "Who took the campus photographs.",
+    body: "Every campus photograph on this site comes from Wikimedia Commons and is used under an open licence. Each one is credited here, with its licence and a link to the original.",
+    by: "Photo by {author}",
+    license: "Licence",
+    resized: "Changes: resized.",
+    cropped: "Changes: cropped and resized.",
+    source: "Original on Wikimedia Commons",
+    note: "A photograph of a campus does not mean that college has any connection with us. The photographers and the colleges shown do not endorse Trailmark Admissions. Where a licence asks that adaptations be shared alike, our resized copies are offered under that same licence.",
   },
   preview: {
     ribbon: "Preview build",
@@ -95,10 +113,11 @@ export const site = {
     disclaimer: "Educational services disclaimer",
     dataRequests: "Privacy requests",
     dataMethodology: "Data methodology",
+    photoCredits: "Photo credits",
     rights: "All rights reserved.",
     translationNotice:
       "This translation is a draft that has not yet been reviewed by a fluent editor. If anything reads unclearly, the English version is authoritative.",
-    contactNote: "Questions? Use the contact form and a founder will reply within two business days.",
+    contactNote: "Questions? Call, text or email a founder, or use the contact form. We reply within two business days.",
   },
   notFound: {
     title: "This page isn't on the map.",

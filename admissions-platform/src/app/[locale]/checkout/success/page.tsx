@@ -25,7 +25,7 @@ export default async function CheckoutResultPage({ params, searchParams }: { par
   return (
     <AuthShell title={title} body={body}>
       <div className="flex flex-col gap-3">
-        <ButtonLink href={href(locale, "/dashboard")} variant="dark" className="w-full">
+        <ButtonLink href={href(locale, "/dashboard")} variant="primary" className="w-full">
           {t.toDashboard}
         </ButtonLink>
         {order.status === "cancelled" ? (

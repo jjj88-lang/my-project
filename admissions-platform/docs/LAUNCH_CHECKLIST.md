@@ -14,8 +14,11 @@ The site is a working preview. It is **not ready for the public.** Nothing below
 
 ## 2. Name and brand (blockers)
 
-- [ ] Founders choose the name. "Proxima" is a working name only.
-- [ ] Trademark attorney clears it (Class 41 education services; Classes 9 and 42 for software). The preliminary screen in `docs/BRAND_GUIDELINES.md` is not a clearance.
+- [x] Founders choose the name: Trailmark Admissions (6 December 2026).
+- [ ] Decide whether personal phone numbers and cornell.edu addresses stay on the site, or are replaced by a business number and inbox. Check the university's policy on using its email for a business.
+- [ ] Counsel reads the essay-help pages together with the terms of service.
+- [ ] Each founder looks at `/photo-credits` and the campus photographs, and confirms they are comfortable with them.
+- [ ] A trademark attorney clears the name (Class 41 education services; Classes 9 and 42 for software). Start with the registered TRAILMARKE mark in Class 41. The preliminary screen in `docs/BRAND_GUIDELINES.md` is not a clearance. Do not buy a domain or print anything before this.
 - [ ] Register the domain and matching social handles. Create company email addresses, including `privacy@` and `security@`.
 - [ ] If the name changes: edit `src/brand.config.ts`, replace the word in `src/content/*`, replace the mark in `src/components/site/Logo.tsx`.
 

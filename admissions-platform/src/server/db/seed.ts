@@ -5,7 +5,7 @@ import type { Db } from "./client";
 import * as schema from "./schema";
 
 /** Password for every demo account. Demo data is only ever created when SEED_DEMO=1. */
-export const DEMO_PASSWORD = "proxima-demo-2026";
+export const DEMO_PASSWORD = "trailmark-demo-2026";
 
 /**
  * Sample accounts and availability for local development, previews and tests.
@@ -13,14 +13,14 @@ export const DEMO_PASSWORD = "proxima-demo-2026";
  * Idempotent: does nothing if the demo mentors already exist.
  */
 export async function seedDemo(db: Db): Promise<void> {
-  const existing = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, "justin@proxima.test")).limit(1);
+  const existing = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, "justin@trailmark.test")).limit(1);
   if (existing.length) return;
   const passwordHash = await hashPassword(DEMO_PASSWORD);
   const mentorIds: string[] = [];
   for (const f of founders) {
     const [m] = await db
       .insert(schema.users)
-      .values({ email: `${f.firstName.toLowerCase()}@proxima.test`, name: f.name, passwordHash, role: "mentor", isAdmin: f.slug === "justin-jeon", founderSlug: f.slug, timezone: "America/New_York" })
+      .values({ email: `${f.firstName.toLowerCase()}@trailmark.test`, name: f.name, passwordHash, role: "mentor", isAdmin: f.slug === "justin-jeon", founderSlug: f.slug, timezone: "America/New_York" })
       .returning();
     mentorIds.push(m.id);
     // Sample availability: weekday evenings and weekend mornings, Eastern Time.
@@ -28,8 +28,8 @@ export async function seedDemo(db: Db): Promise<void> {
     rules.push({ mentorId: m.id, weekday: 6, startMinute: 9 * 60, endMinute: 12 * 60, timezone: "America/New_York" }, { mentorId: m.id, weekday: 0, startMinute: 9 * 60, endMinute: 12 * 60, timezone: "America/New_York" });
     await db.insert(schema.availabilityRules).values(rules);
   }
-  const [parent] = await db.insert(schema.users).values({ email: "parent@proxima.test", name: "Demo Parent", passwordHash, role: "parent" }).returning();
-  const [student] = await db.insert(schema.users).values({ email: "student@proxima.test", name: "Demo Student", passwordHash, role: "student", birthDate: "2009-05-14", grade: "11" }).returning();
+  const [parent] = await db.insert(schema.users).values({ email: "parent@trailmark.test", name: "Demo Parent", passwordHash, role: "parent" }).returning();
+  const [student] = await db.insert(schema.users).values({ email: "student@trailmark.test", name: "Demo Student", passwordHash, role: "student", birthDate: "2009-05-14", grade: "11" }).returning();
   await db.insert(schema.familyLinks).values({ parentId: parent.id, studentId: student.id });
   await db.insert(schema.mentorAssignments).values({ mentorId: mentorIds[0], studentId: student.id });
   await db.insert(schema.tasks).values([

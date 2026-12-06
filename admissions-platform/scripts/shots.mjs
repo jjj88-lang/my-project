@@ -31,7 +31,7 @@ let problems = 0;
 for (const w of widths) {
   const ctx = await browser.newContext({ viewport: { width: w, height: w < 700 ? 800 : 900 }, deviceScaleFactor: scale, reducedMotion: "reduce" });
   const page = await ctx.newPage();
-  if (process.env.LOGIN) await signIn(page, base, process.env.LOGIN, process.env.LOGIN_PASSWORD || "proxima-demo-2026");
+  if (process.env.LOGIN) await signIn(page, base, process.env.LOGIN, process.env.LOGIN_PASSWORD || "trailmark-demo-2026");
   const errors = [];
   page.on("console", (m) => m.type() === "error" && !/status of 404/.test(m.text()) && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(String(e)));

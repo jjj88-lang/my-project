@@ -10,7 +10,7 @@ export const resources: DeepPartial<Dictionary["resources"]> = {
     body: "无需注册。凡是规则或日期逐年变化的地方，我们会链接到官方来源，而不是重复一个可能过时的数字。",
     categories: { planning: "规划", testing: "标化考试", essays: "文书", activities: "课外活动", costs: "费用", international: "国际学生", parents: "家长" },
     minutes: "阅读约 {n} 分钟",
-    byline: "作者：Proxima 团队",
+    byline: "作者：Trailmark 团队",
     takeaways: "要点",
     sources: "建议查阅的官方来源",
     sourcesNote: "要求、形式和日期都会变化。重要的事项，请先在官方网站上确认，再作为依据。",

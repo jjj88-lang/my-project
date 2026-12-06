@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { alertBox, pickSlot, signIn, unique } from "./helpers";
 
-test("a family can book, reschedule and cancel a free consultation", async ({ page }) => {
+test("a family can book, reschedule and cancel a complimentary first session", async ({ page }) => {
   const email = unique("family");
   await page.goto("/en/book");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Pick a time");
@@ -71,7 +71,7 @@ test("booking validates required details and consent", async ({ page }) => {
 });
 
 test("the confirmation email is recorded in the admin outbox", async ({ page }) => {
-  await signIn(page, "justin@proxima.test");
+  await signIn(page, "justin@trailmark.test");
   await page.goto("/en/dashboard/admin");
   await expect(page.getByRole("heading", { name: "Email outbox" })).toBeVisible();
   await expect(page.getByText(/Your call is booked/).first()).toBeVisible();

@@ -11,8 +11,8 @@ const MIGRATIONS = path.join(process.cwd(), "drizzle");
 
 type Holder = { db?: Promise<Db> };
 // Survive hot reloads in development: one connection per process.
-const holder = globalThis as unknown as { __proximaDb?: Holder };
-holder.__proximaDb ??= {};
+const holder = globalThis as unknown as { __trailmarkDb?: Holder };
+holder.__trailmarkDb ??= {};
 
 async function connect(): Promise<Db> {
   if (env.databaseUrl) {
@@ -45,7 +45,7 @@ async function connect(): Promise<Db> {
 }
 
 export function getDb(): Promise<Db> {
-  const h = holder.__proximaDb as Holder;
+  const h = holder.__trailmarkDb as Holder;
   h.db ??= connect().catch((err) => {
     h.db = undefined;
     throw err;

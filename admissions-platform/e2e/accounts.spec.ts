@@ -45,7 +45,7 @@ test("a student under 18 must give a parent or guardian's email", async ({ page 
 
 test("a wrong password is rejected without saying which part was wrong", async ({ page }) => {
   await page.goto("/en/login");
-  await page.getByLabel("Email address").fill("student@proxima.test");
+  await page.getByLabel("Email address").fill("student@trailmark.test");
   await page.getByLabel("Password").fill("not-the-password");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(alertBox(page)).toContainText("don't match an account");
@@ -62,7 +62,7 @@ test("a parent can sign up, sign out and sign back in", async ({ page }) => {
 
 test("password reset emails a single-use link", async ({ page }) => {
   await page.goto("/en/forgot-password");
-  await page.getByLabel("Email address").fill("student@proxima.test");
+  await page.getByLabel("Email address").fill("student@trailmark.test");
   await page.getByRole("button", { name: "Send reset link" }).click();
   await expect(page.getByText("a reset link is on its way")).toBeVisible();
 });
@@ -70,7 +70,7 @@ test("password reset emails a single-use link", async ({ page }) => {
 test("the site header offers the dashboard once signed in, and sign-in again after signing out", async ({ page }) => {
   await page.goto("/en/pricing");
   await expect(page.getByRole("banner").getByRole("link", { name: "Sign in" })).toBeVisible();
-  await signIn(page, "parent@proxima.test");
+  await signIn(page, "parent@trailmark.test");
   await page.goto("/en/pricing");
   await expect(page.getByRole("banner").getByRole("link", { name: "Dashboard" })).toBeVisible();
   await page.getByRole("banner").getByRole("link", { name: "Dashboard" }).click();
@@ -90,7 +90,7 @@ test("a parent invites a student, who sees who is asking and must agree before t
   await signOut(page);
 
   // The preview keeps a copy of each email for administrators; read the invitation link from it.
-  await signIn(page, "justin@proxima.test");
+  await signIn(page, "justin@trailmark.test");
   await page.goto("/en/dashboard/admin");
   const mail = page.locator("#outbox li", { hasText: studentEmail }).first();
   await mail.locator("summary").click();
@@ -135,11 +135,11 @@ test("an administrator can carry out a deletion request, after which the account
   await expect(page).toHaveURL(/\/en\/dashboard/);
   await signOut(page);
 
-  await signIn(page, "justin@proxima.test");
+  await signIn(page, "justin@trailmark.test");
   await page.goto("/en/dashboard/admin");
   await page.getByText("Erase an account").click();
   // Staff accounts are refused, and the confirmation box is required.
-  await page.getByLabel("Account email address").fill("taiyo@proxima.test");
+  await page.getByLabel("Account email address").fill("taiyo@trailmark.test");
   await page.getByRole("checkbox", { name: /confirmed this person's identity/ }).check();
   await page.getByRole("button", { name: "Erase permanently" }).click();
   await expect(alertBox(page)).toContainText("can't be erased here");

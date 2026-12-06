@@ -44,9 +44,9 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
   return (
     <div className="bg-paper-2">
       <div className="container-x py-14 sm:py-20">
-        <p className="eyebrow text-ember-700">{t.metaTitle}</p>
+        <p className="eyebrow text-pine-700">{t.metaTitle}</p>
         <h1 className="display mt-3 text-5xl sm:text-6xl">{t.title}</h1>
-        {!pricingStatus.approved || mode !== "stripe-live" ? <p className="mt-5 max-w-2xl rounded-xl border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ember-700">{t.proposed}</p> : null}
+        {!pricingStatus.approved || mode !== "stripe-live" ? <p className="mt-5 max-w-2xl rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700">{t.proposed}</p> : null}
         {sp.cancelled ? (
           <p role="status" className="mt-4 max-w-2xl rounded-xl border border-line bg-card px-4 py-3 text-sm">
             <strong className="font-semibold">{t.cancelledTitle}</strong> {t.cancelledBody}
@@ -62,7 +62,7 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
               <div className="mt-5">
                 <p className="text-muted">{t.signInFirst}</p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <ButtonLink href={href(locale, "/login")} variant="dark">
+                  <ButtonLink href={href(locale, "/login")} variant="primary">
                     {dict.app.auth.loginSubmit}
                   </ButtonLink>
                   <ButtonLink href={href(locale, "/signup")} variant="ghost">
@@ -73,12 +73,12 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
             ) : mode === "closed" ? (
               <div className="mt-5">
                 <p className="text-muted">{p.labels.checkoutSoon}</p>
-                <ButtonLink href={href(locale, "/book")} variant="dark" className="mt-6" arrow>
+                <ButtonLink href={href(locale, "/book")} variant="primary" className="mt-6" arrow>
                   {dict.site.nav.book}
                 </ButtonLink>
               </div>
             ) : blocked ? (
-              <p role="alert" className="mt-5 rounded-xl border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ember-700">
+              <p role="alert" className="mt-5 rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700">
                 {blocked}
               </p>
             ) : (
@@ -130,7 +130,7 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
             <ul className="mt-5 space-y-2 text-sm">
               {item.includes.map((line) => (
                 <li key={line} className="flex gap-2.5">
-                  <Check className="mt-1 text-ember-700" />
+                  <Check className="mt-1 text-pine-700" />
                   <span>{line}</span>
                 </li>
               ))}

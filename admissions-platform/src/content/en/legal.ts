@@ -16,7 +16,7 @@ const privacy: LegalDoc = {
   title: "Privacy policy",
   summary: "We collect only what we need to mentor students, we don't use advertising trackers, and we never sell personal information. Parents control accounts for students under 18.",
   sections: [
-    { heading: "Who we are", paragraphs: [`Proxima Admissions Mentorship ("Proxima", "we") provides educational mentoring. ${ENTITY}. Proxima is independent and is not affiliated with any college or university.`] },
+    { heading: "Who we are", paragraphs: [`Trailmark Admissions ("Trailmark", "we") provides educational mentoring. ${ENTITY}. Trailmark is independent and is not affiliated with any college or university.`] },
     {
       heading: "What we collect",
       list: [
@@ -39,7 +39,7 @@ const privacy: LegalDoc = {
       ],
     },
     { heading: "Who we share it with", paragraphs: ["Only the service providers needed to run the platform, on terms that limit their use of the data: website hosting, database hosting, payment processing and email delivery. The current list is available on request. We may disclose information if required by law or to protect someone's safety."] },
-    { heading: "Where it is stored", paragraphs: ["Our systems are hosted in the United States. If you use Proxima from another country, your information is transferred to and processed in the United States."] },
+    { heading: "Where it is stored", paragraphs: ["Our systems are hosted in the United States. If you use Trailmark from another country, your information is transferred to and processed in the United States."] },
     { heading: "How long we keep it", list: ["Account and student work: while the account is active, and deleted from our live systems within 30 days of a confirmed deletion request. Copies in backups expire on the backup schedule.", "Booking requests from people who never become clients: 12 months.", "Payment records: as long as tax and accounting law requires.", "Security logs: 12 months."] },
     { heading: "Your choices and rights", paragraphs: ["You can ask to see, correct, export or delete your information at any time using the privacy requests page or by writing to us. A parent or guardian can make these requests for a child. Depending on where you live you may have additional rights under local law, including the right to complain to a regulator. We do not discriminate against anyone for exercising these rights."] },
     { heading: "Security", paragraphs: ["We use encrypted connections, hashed passwords, role-based access checks on every request and audit logs of sensitive actions. No system is perfectly secure; if a breach affects your information we will notify you as the law requires."] },
@@ -49,15 +49,15 @@ const privacy: LegalDoc = {
 
 const terms: LegalDoc = {
   title: "Terms of service",
-  summary: "We provide educational mentoring. We don't write students' work, we can't guarantee any result, and a parent or guardian must agree to these terms for anyone under 18.",
+  summary: "We provide educational mentoring. We can't guarantee any result, and a parent or guardian must agree to these terms for anyone under 18.",
   sections: [
-    { heading: "The service", paragraphs: [`Proxima provides educational mentoring, test preparation coaching and feedback on students' own work. ${ENTITY}.`, "Our mentors are current university students. They are not former admissions officers, licensed counselors, lawyers or financial advisers."] },
+    { heading: "The service", paragraphs: [`Trailmark provides educational mentoring, test preparation coaching and feedback on students' own work. ${ENTITY}.`, "Our mentors are current university students. They are not former admissions officers, licensed counselors, lawyers or financial advisers."] },
     { heading: "Who can use it", list: ["You must be at least 13 to have an account.", "If you are under 18, a parent or guardian must agree to these terms, is the customer and is responsible for payment.", "Parents may create and manage accounts for their children."] },
     { heading: "No guarantees", paragraphs: ["Admissions decisions are made solely by colleges. We do not and cannot guarantee admission to any institution, any test score, any scholarship or any other outcome. Anything on this site about selectivity or scores describes public data and is not a prediction about any person."] },
     {
       heading: "Academic integrity",
       list: [
-        "All application materials must be the student's own work. We give feedback and ask questions; we do not write, rewrite or supply text.",
+        "Students are responsible for the accuracy and authorship of everything they submit to a college. We provide guidance, feedback and suggestions.",
         "Students must not submit false or exaggerated information to any institution.",
         "We may end the service, without refund for sessions already delivered, if a student asks us to break these rules.",
       ],
@@ -77,7 +77,7 @@ const refunds: LegalDoc = {
   title: "Cancellation and refund policy",
   summary: "You can stop at any time. Sessions you haven't used are refundable, and you can see the calculation before you decide.",
   sections: [
-    { heading: "Free consultation", paragraphs: ["The introductory call is free. Cancel or reschedule it from the link in your confirmation email at any time."] },
+    { heading: "Complimentary first session", paragraphs: ["The first session is free of charge. Cancel or reschedule it from the link in your confirmation email at any time."] },
     { heading: "Rescheduling", list: ["Move any session free of charge up to 24 hours before it starts.", "Inside 24 hours, or if a session is missed, the session counts as used. We waive this for genuine emergencies; just tell us.", "If a mentor cancels, you choose between a new time and a refund for that session."] },
     { heading: "Single sessions", paragraphs: ["Refundable in full if cancelled at least 24 hours before the session."] },
     {
@@ -99,12 +99,12 @@ const disclaimer: LegalDoc = {
   title: "Educational services disclaimer",
   summary: "We offer educational mentoring from current university students. We are independent of every college, and we cannot promise results.",
   sections: [
-    { heading: "Independence", paragraphs: ["Proxima is an independent business. It is not affiliated with, sponsored by or endorsed by Cornell University or any other college or university. University names appear on this site only to state where our mentors study and to present public data. No university logos or seals are used."] },
+    { heading: "Independence", paragraphs: ["Trailmark is an independent business. It is not affiliated with, sponsored by or endorsed by Cornell University or any other college or university. University names appear on this site only to state where our mentors study and to present public data. No university logos or seals are used."] },
     { heading: "Who our mentors are", paragraphs: ["Our mentors are current undergraduates who recently went through the admissions process themselves. They are not former admissions officers and have no inside knowledge of, or influence over, any admissions decision. The scores, honors and admissions results shown on mentor profiles are the mentors' own and are not client outcomes."] },
     { heading: "No guarantee of results", paragraphs: ["Admission to any college depends on many factors that no adviser controls. We do not guarantee admission, test scores, scholarships or financial aid. Past results, ours or anyone's, do not predict future ones."] },
     { heading: "Not professional advice", list: ["We do not provide legal, immigration or visa advice.", "We do not provide financial, tax or investment advice, and we do not complete financial aid forms.", "We do not provide medical, psychological or mental-health services. If a student is in distress, please contact a qualified professional or local emergency services."] },
     { heading: "Data on this site", paragraphs: ["College statistics come from the U.S. Department of Education and are shown with their year. They can be out of date or contain reporting errors. Always confirm requirements, deadlines and costs with the college."] },
-    { heading: "The student's own work", paragraphs: ["We never write application essays or other submissions. Every student is responsible for the truth and authorship of what they submit."] },
+    { heading: "The student's application", paragraphs: ["Every student is responsible for the truth and authorship of what they submit."] },
   ],
 };
 

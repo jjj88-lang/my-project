@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useSignedIn } from "@/lib/use-signed-in";
+import { ContactLines, type ContactPerson } from "./ContactMenu";
 
 export interface NavItem {
   href: string;
@@ -18,6 +19,7 @@ export function MobileNav({
   account,
   cta,
   labels,
+  contact,
   footer,
 }: {
   items: NavItem[];
@@ -25,6 +27,7 @@ export function MobileNav({
   account: { signIn: NavItem; dashboard: NavItem };
   cta: NavItem;
   labels: { menu: string; close: string };
+  contact: { title: string; people: ContactPerson[]; call: string; email: string };
   footer?: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -50,7 +53,7 @@ export function MobileNav({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="inline-flex size-11 items-center justify-center rounded-full border border-white/20 text-white"
+        className="inline-flex size-11 items-center justify-center rounded-full border border-ink/15 bg-white text-ink"
       >
         <span className="sr-only">{labels.menu}</span>
         <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -61,14 +64,14 @@ export function MobileNav({
         ref={ref}
         onClose={() => setOpen(false)}
         aria-label={labels.menu}
-        className="on-dark m-0 h-dvh max-h-none w-screen max-w-none bg-night p-0 text-paper backdrop:bg-black/60"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-white p-0 text-ink backdrop:bg-black/40"
       >
         <div className="flex h-full flex-col overflow-y-auto px-5 pb-8 pt-4">
           <div className="flex items-center justify-end">
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-white/20"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-ink/15"
             >
               <span className="sr-only">{labels.close}</span>
               <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
@@ -78,20 +81,31 @@ export function MobileNav({
           </div>
           <nav className="mt-6 flex flex-col">
             {items.map((it) => (
-              <Link key={it.href} href={it.href} className="display border-b border-white/10 py-4 text-4xl">
+              <Link key={it.href} href={it.href} className="display border-b border-line py-3.5 text-[1.7rem]">
                 {it.label}
               </Link>
             ))}
           </nav>
-          <nav className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 text-base text-mist">
+          <nav className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-base text-muted">
             {more.map((it) => (
-              <Link key={it.href} href={it.href} className="py-1.5 hover:text-white">
+              <Link key={it.href} href={it.href} className="py-1.5 hover:text-ink">
                 {it.label}
               </Link>
             ))}
           </nav>
+          <section aria-label={contact.title} className="mt-7 rounded-3xl bg-paper-2 p-5">
+            <h2 className="text-sm font-semibold">{contact.title}</h2>
+            <ul className="mt-3 space-y-4">
+              {contact.people.map((p) => (
+                <li key={p.email}>
+                  <p className="text-sm font-semibold text-muted">{p.name}</p>
+                  <ContactLines person={p} callLabel={contact.call} emailLabel={contact.email} className="mt-1" />
+                </li>
+              ))}
+            </ul>
+          </section>
           <div className="mt-auto pt-8">
-            <Link href={cta.href} className="flex min-h-13 items-center justify-center rounded-full bg-ember-600 px-6 text-base font-medium text-white">
+            <Link href={cta.href} className="flex min-h-13 items-center justify-center rounded-full bg-sun px-6 text-base font-semibold text-ink">
               {cta.label}
             </Link>
             {footer ? <div className="mt-6 flex justify-center">{footer}</div> : null}

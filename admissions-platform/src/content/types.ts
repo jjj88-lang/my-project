@@ -10,7 +10,7 @@ export type Block =
   | { kind: "steps"; eyebrow?: string; title: string; body?: string; items: Item[]; tone?: Tone }
   | { kind: "note"; title: string; body: string; tone?: Tone }
   | { kind: "faq"; eyebrow?: string; title: string; items: { q: string; a: string }[]; tone?: Tone };
-export type Tone = "paper" | "paper-2" | "night";
+export type Tone = "paper" | "paper-2";
 
 export interface PageContent {
   metaTitle: string;

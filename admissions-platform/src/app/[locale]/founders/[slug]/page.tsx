@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCta } from "@/components/home/sections";
+import { ContactLines } from "@/components/site/ContactMenu";
 import { FounderPortrait } from "@/components/site/FounderPortrait";
 import { ButtonLink, Check, Eyebrow, Section, fmt } from "@/components/ui/primitives";
 import { brand } from "@/brand.config";
@@ -36,7 +37,7 @@ export default async function FounderPage({ params }: Params) {
     "@type": "Person",
     name: f.name,
     jobTitle: p.role,
-    worksFor: { "@type": "Organization", name: brand.name },
+    worksFor: { "@type": "Organization", name: brand.legalName },
     description: p.short,
     url: `${brand.siteUrl}${href(locale, `/founders/${f.slug}`)}`,
   };
@@ -49,20 +50,24 @@ export default async function FounderPage({ params }: Params) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(person)} />
-      <div className="on-dark bg-night text-paper">
-        <div className="container-x grid items-end gap-10 pb-16 pt-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:pb-24 md:pt-20">
-          <FounderPortrait founder={f} pendingLabel={t.photoPending} preload sizes="(min-width: 768px) 40vw, 90vw" className="max-w-sm ring-1 ring-white/10" />
+      <div className="relative overflow-hidden border-b border-line bg-paper-2">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 size-[34rem] rounded-full bg-sage blur-3xl" />
+        <div className="container-x relative grid items-center gap-10 pb-14 pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:pb-20 md:pt-16">
+          <FounderPortrait founder={f} pendingLabel={t.photoPending} preload sizes="(min-width: 768px) 40vw, 90vw" className="max-w-sm shadow-[var(--shadow-lift)]" />
           <div>
-            <Link href={href(locale, "/founders")} className="eyebrow text-mist hover:text-paper">
+            <Link href={href(locale, "/founders")} className="text-sm font-semibold text-muted hover:text-ink">
               ← {t.allFounders}
             </Link>
-            <Eyebrow className="mt-8 text-ember">{p.role}</Eyebrow>
-            <h1 className="display mt-4 text-6xl sm:text-8xl">{f.name}</h1>
-            <p className="mt-6 max-w-xl text-xl leading-relaxed text-mist">{p.headline}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={href(locale, `/book?mentor=${f.slug}`)} arrow>
+            <div className="mt-7">
+              <Eyebrow className="text-pine-700">{p.role}</Eyebrow>
+            </div>
+            <h1 className="display mt-4 text-5xl sm:text-7xl">{f.name}</h1>
+            <p className="mt-5 max-w-xl text-xl leading-relaxed text-muted">{p.headline}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <ButtonLink href={href(locale, `/book?mentor=${f.slug}`)} variant="accent" size="lg" arrow>
                 {fmt(t.bookWith, { name: f.firstName })}
               </ButtonLink>
+              <ContactLines person={{ name: f.name, ...f.contact }} callLabel={dict.site.contact.call} emailLabel={dict.site.contact.email} />
             </div>
           </div>
         </div>
@@ -79,7 +84,7 @@ export default async function FounderPage({ params }: Params) {
           </div>
           <aside className="reveal space-y-10">
             <div className="rounded-2xl border border-line bg-card p-7">
-              <h2 className="eyebrow text-ember-700">{t.quickFacts}</h2>
+              <h2 className="eyebrow text-pine-700">{t.quickFacts}</h2>
               <dl className="mt-5 divide-y divide-line">
                 {rows.map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[7rem_1fr] gap-4 py-3 text-[0.95rem]">
@@ -91,14 +96,14 @@ export default async function FounderPage({ params }: Params) {
               <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-[0.95rem]">
                 {p.facts.map((fact) => (
                   <li key={fact} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-ember" />
+                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-sun" />
                     {fact}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="eyebrow text-ember-700">{t.admittedTo}</h2>
+              <h2 className="eyebrow text-pine-700">{t.admittedTo}</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {f.admitted.map((c) => (
                   <li key={c} className="rounded-full border border-line bg-paper-2 px-3.5 py-1.5 text-sm">
@@ -109,11 +114,11 @@ export default async function FounderPage({ params }: Params) {
               <p className="mt-3 text-xs leading-relaxed text-muted">{t.admittedNote}</p>
             </div>
             <div>
-              <h2 className="eyebrow text-ember-700">{t.helpsWith}</h2>
+              <h2 className="eyebrow text-pine-700">{t.helpsWith}</h2>
               <ul className="mt-4 space-y-2.5">
                 {p.helps.map((h) => (
                   <li key={h} className="flex gap-3">
-                    <Check className="mt-1 text-ember-700" />
+                    <Check className="mt-1 text-pine-700" />
                     {h}
                   </li>
                 ))}

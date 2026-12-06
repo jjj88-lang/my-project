@@ -63,7 +63,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
                     </th>
                     <td className="py-3 pr-4">
                       <Pill>{u.isAdmin ? `${roles[u.role]} · ${roles.admin}` : roles[u.role]}</Pill>
-                      {u.status === "disabled" ? <span className="ml-2 text-xs text-ember-700">{t.disabled}</span> : null}
+                      {u.status === "disabled" ? <span className="ml-2 text-xs text-pine-700">{t.disabled}</span> : null}
                     </td>
                     <td className="py-3 pr-4">
                       {u.role === "student" ? (
@@ -144,7 +144,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
                   </span>
                   <span className="flex items-center gap-3">
                     <span className="num">{formatPrice(o.amountCents, dl)}</span>
-                    <Pill tone={o.status === "paid" ? "leaf" : o.status === "pending" ? "ember" : "plain"}>{dict.app.dash.parent.orderStatus[o.status]}</Pill>
+                    <Pill tone={o.status === "paid" ? "leaf" : o.status === "pending" ? "accent" : "plain"}>{dict.app.dash.parent.orderStatus[o.status]}</Pill>
                   </span>
                 </li>
               ))}
@@ -163,7 +163,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
                     <span className="font-medium">
                       {c.name} <span className="num font-normal text-muted">{c.email}</span>
                     </span>
-                    <Pill tone={c.status === "new" ? "ember" : "plain"}>{c.topic}</Pill>
+                    <Pill tone={c.status === "new" ? "accent" : "plain"}>{c.topic}</Pill>
                   </p>
                   <p className="mt-1 whitespace-pre-line text-muted">{c.message}</p>
                   <div className="mt-2 flex items-center justify-between gap-3">
@@ -193,7 +193,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
                     <span className="font-medium">
                       {p.name} <span className="num font-normal text-muted">{p.email}</span>
                     </span>
-                    <Pill tone={p.status === "done" ? "plain" : "ember"}>{dict.app.privacyRequests.kinds[p.kind]}</Pill>
+                    <Pill tone={p.status === "done" ? "plain" : "accent"}>{dict.app.privacyRequests.kinds[p.kind]}</Pill>
                   </p>
                   {p.details ? <p className="mt-1 whitespace-pre-line text-muted">{p.details}</p> : null}
                   <div className="mt-2 flex items-center justify-between gap-3">

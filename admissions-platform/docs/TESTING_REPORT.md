@@ -84,4 +84,4 @@ npm run a11y
 node scripts/keyboard-check.mjs
 ```
 
-To audit signed-in pages, set `LOGIN` to a demo account, for example `LOGIN=student@proxima.test node scripts/a11y.mjs http://localhost:3100 /en/dashboard`. For the phone layout add `WIDTH=390`. Screenshots: `node scripts/shots.mjs` (see the header of the file).
+To audit signed-in pages, set `LOGIN` to a demo account, for example `LOGIN=student@trailmark.test node scripts/a11y.mjs http://localhost:3100 /en/dashboard`. For the phone layout add `WIDTH=390`. Screenshots: `node scripts/shots.mjs` (see the header of the file).

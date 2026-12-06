@@ -3,10 +3,10 @@ import type { DeepPartial } from "@/i18n/dictionaries";
 
 export const site: DeepPartial<Dictionary["site"]> = {
   meta: {
-    title: "Proxima — 방금 입시를 치른 대학생들의 미국 대학 입시 멘토링",
-    titleTemplate: "%s · Proxima",
+    title: "Trailmark Admissions — 방금 입시를 치른 대학생들의 미국 대학 입시 멘토링",
+    titleTemplate: "%s · Trailmark Admissions",
     description:
-      "2025–26 입시 시즌에 직접 지원한 코넬 대학교(Cornell University) 재학생 세 명이 제공하는 개인 맞춤 입시 멘토링, SAT/ACT 준비, 에세이 코칭. 최근의 경험, 투명하게 공개한 가격.",
+      "2025–26 입시 시즌에 직접 지원한 코넬 대학교(Cornell University) 재학생 세 명이 제공하는 개인 맞춤 입시 멘토링, SAT/ACT 준비, 에세이 지도. 첫 수업은 무료입니다.",
   },
   nav: {
     services: "서비스",
@@ -25,8 +25,8 @@ export const site: DeepPartial<Dictionary["site"]> = {
     contact: "문의",
     signIn: "로그인",
     dashboard: "대시보드",
-    book: "무료 상담 예약",
-    bookShort: "상담 예약",
+    book: "무료 첫 수업 예약",
+    bookShort: "무료 첫 수업",
     menu: "메뉴",
     close: "닫기",
     skip: "본문으로 건너뛰기",
@@ -71,8 +71,26 @@ export const site: DeepPartial<Dictionary["site"]> = {
     errorRate: "시도 횟수가 너무 많습니다. 몇 분 뒤에 다시 시도해 주세요.",
     errorValidation: "표시된 항목을 확인해 주세요.",
     independent:
-      "Proxima는 독립적으로 운영됩니다. 코넬 대학교(Cornell University)를 비롯한 어떤 대학과도 제휴 관계가 없으며, 후원이나 보증을 받지 않습니다. 대학 이름은 멘토가 재학 중인 학교를 설명하고 공개 데이터를 제시하는 목적으로만 사용합니다.",
+      "Trailmark Admissions는 독립적으로 운영됩니다. 코넬 대학교(Cornell University)를 비롯한 어떤 대학과도 제휴 관계가 없으며, 후원이나 보증을 받지 않습니다. 대학 이름은 멘토가 재학 중인 학교를 설명하고 공개 데이터를 제시하는 목적으로만 사용합니다.",
     noGuarantee: "어떤 대학이든 합격을 보장할 수 있는 사람은 없으며, 저희도 결코 보장하지 않습니다.",
+  },
+  contact: {
+    title: "창업자에게 직접 연락하기",
+    body: "저희 중 누구에게든 전화, 문자, 이메일을 주세요. 영업일 기준 2일 이내에 답변드립니다.",
+    call: "전화 또는 문자",
+    email: "이메일",
+    form: "메시지 보내기",
+  },
+  photoCredits: {
+    eyebrow: "사진 출처",
+    title: "캠퍼스 사진을 찍은 분들.",
+    body: "이 사이트의 모든 캠퍼스 사진은 위키미디어 공용(Wikimedia Commons)에서 가져왔으며 공개 라이선스에 따라 사용합니다. 사진마다 저작자, 라이선스, 원본 링크를 여기에 밝힙니다.",
+    by: "사진: {author}",
+    license: "라이선스",
+    resized: "변경 사항: 크기 조정.",
+    cropped: "변경 사항: 자르기 및 크기 조정.",
+    source: "위키미디어 공용의 원본",
+    note: "어느 대학의 캠퍼스 사진을 싣는다고 해서 그 대학이 저희와 관련이 있다는 뜻은 아닙니다. 사진을 찍은 분들과 사진 속 대학은 Trailmark Admissions를 보증하지 않습니다. 라이선스가 2차 저작물의 동일 조건 공유를 요구하는 경우, 크기를 조정한 사본도 같은 라이선스로 제공합니다.",
   },
   preview: {
     ribbon: "미리보기 버전",
@@ -98,9 +116,10 @@ export const site: DeepPartial<Dictionary["site"]> = {
     disclaimer: "교육 서비스 고지사항",
     dataRequests: "개인정보 요청",
     dataMethodology: "데이터 방법론",
+    photoCredits: "사진 출처",
     rights: "모든 권리 보유.",
     translationNotice: "이 번역은 아직 해당 언어에 능통한 편집자의 검토를 거치지 않은 초안입니다. 뜻이 분명하지 않은 부분이 있다면 영어 원문이 기준이 됩니다.",
-    contactNote: "궁금한 점이 있으신가요? 문의 양식을 이용해 주시면 창업자가 영업일 기준 2일 이내에 답변드립니다.",
+    contactNote: "궁금한 점이 있으신가요? 창업자에게 전화, 문자, 이메일을 주시거나 문의 양식을 이용해 주세요. 영업일 기준 2일 이내에 답변드립니다.",
   },
   notFound: {
     title: "지도에 없는 페이지입니다.",

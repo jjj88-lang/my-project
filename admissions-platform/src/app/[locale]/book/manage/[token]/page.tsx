@@ -42,7 +42,7 @@ export default async function ManageBookingPage({ params, searchParams }: Params
       <Section className="!pt-14">
         <div className="max-w-3xl">
           {sp.error ? (
-            <p role="alert" className="mb-6 rounded-xl border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ember-700">
+            <p role="alert" className="mb-6 rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700">
               {errors[sp.error] ?? errors.generic}
             </p>
           ) : null}
@@ -63,7 +63,7 @@ export default async function ManageBookingPage({ params, searchParams }: Params
             </dl>
             {b.status === "confirmed" ? (
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href={`/api/bookings/${token}/ics`} className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 font-medium text-paper hover:bg-night-3">
+                <a href={`/api/bookings/${token}/ics`} className="inline-flex min-h-11 items-center rounded-full bg-pine-600 px-5 font-medium text-white hover:bg-pine-700">
                   {t.addToCalendar}
                 </a>
               </div>
@@ -87,7 +87,7 @@ export default async function ManageBookingPage({ params, searchParams }: Params
                 <form action={cancelBookingAction} className="mt-5">
                   <input type="hidden" name="token" value={token} />
                   <input type="hidden" name="locale" value={locale} />
-                  <button type="submit" className="inline-flex min-h-11 items-center rounded-full border border-ember-600 px-5 font-medium text-ember-700 hover:bg-ember/10">
+                  <button type="submit" className="inline-flex min-h-11 items-center rounded-full border border-pine-600 px-5 font-medium text-pine-700 hover:bg-pine-600/10">
                     {t.cancelConfirm}
                   </button>
                 </form>

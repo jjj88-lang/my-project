@@ -46,7 +46,7 @@ export function ActionForm({
         <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         {children}
         {state.status === "error" ? (
-          <div ref={alertRef} tabIndex={-1} role="alert" className="mt-5 rounded-xl border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ember-700 outline-none">
+          <div ref={alertRef} tabIndex={-1} role="alert" className="mt-5 rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700 outline-none">
             {errors[state.code ?? "generic"] ?? errors.generic}
           </div>
         ) : null}
@@ -94,7 +94,7 @@ export function Field({
   const code = state.fields?.[name];
   const error = code ? (errors[code] ?? errors.required) : undefined;
   const describedBy = [help ? `${name}-help` : null, error ? `${name}-error` : null].filter(Boolean).join(" ") || undefined;
-  const shared = { id: name, name, "aria-invalid": error ? true : undefined, "aria-describedby": describedBy, className: `${control} ${error ? "border-ember-600" : "border-line"} ${as === "textarea" ? "min-h-32 py-3" : "h-12"}` } as const;
+  const shared = { id: name, name, "aria-invalid": error ? true : undefined, "aria-describedby": describedBy, className: `${control} ${error ? "border-pine-600" : "border-line"} ${as === "textarea" ? "min-h-32 py-3" : "h-12"}` } as const;
   return (
     <div className={className}>
       <label htmlFor={name} className="text-sm font-medium">
@@ -116,7 +116,7 @@ export function Field({
         </p>
       ) : null}
       {error ? (
-        <p id={`${name}-error`} className="mt-1.5 text-sm text-ember-700">
+        <p id={`${name}-error`} className="mt-1.5 text-sm text-pine-700">
           {error}
         </p>
       ) : null}
@@ -134,7 +134,7 @@ export function Checkbox({ name, children }: { name: string; children: ReactNode
         <span>{children}</span>
       </label>
       {code ? (
-        <p id={`${name}-error`} className="mt-1.5 text-sm text-ember-700">
+        <p id={`${name}-error`} className="mt-1.5 text-sm text-pine-700">
           {errors[code] ?? errors.consent}
         </p>
       ) : null}
@@ -145,7 +145,7 @@ export function Checkbox({ name, children }: { name: string; children: ReactNode
 export function Submit({ children, pendingLabel, className = "" }: { children: ReactNode; pendingLabel: string; className?: string }) {
   const { pending } = useContext(Ctx);
   return (
-    <button type="submit" disabled={pending} className={`inline-flex min-h-12 items-center justify-center rounded-full bg-ember-600 px-7 font-medium text-white transition-colors hover:bg-ember-700 disabled:opacity-60 ${className}`}>
+    <button type="submit" disabled={pending} className={`inline-flex min-h-12 items-center justify-center rounded-full bg-pine-600 px-7 font-medium text-white transition-colors hover:bg-pine-700 disabled:opacity-60 ${className}`}>
       {pending ? pendingLabel : children}
     </button>
   );

@@ -8,7 +8,7 @@ import type { FounderRecord } from "@/data/founders";
 export function FounderPortrait({
   founder,
   pendingLabel,
-  sizes = "(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw",
+  sizes = "(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw",
   preload = false,
   className = "",
 }: {
@@ -19,7 +19,7 @@ export function FounderPortrait({
   className?: string;
 }) {
   return (
-    <div className={`group relative aspect-[4/5] overflow-hidden rounded-2xl bg-night ${className}`}>
+    <div className={`relative aspect-[4/5] overflow-hidden rounded-3xl bg-sage ${className}`}>
       {founder.photo ? (
         <Image
           src={founder.photo}
@@ -27,20 +27,15 @@ export function FounderPortrait({
           fill
           sizes={sizes}
           preload={preload}
-          className="object-cover grayscale-[0.85] contrast-[1.05] transition-[filter,transform] duration-700 ease-out group-hover:scale-[1.02] group-hover:grayscale-0"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           style={{ objectPosition: founder.photoPosition }}
         />
       ) : (
-        <div className="on-dark flex h-full w-full flex-col items-center justify-center text-paper">
-          <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-0 h-full w-full opacity-40">
-            <circle cx="100" cy="92" r="86" fill="none" stroke="#e9ecf5" strokeOpacity="0.18" />
-            <circle cx="100" cy="92" r="54" fill="none" stroke="#e9ecf5" strokeOpacity="0.25" strokeDasharray="1 5" />
-            <circle cx="151" cy="60" r="5" fill="#e4572e" />
-          </svg>
-          <span aria-hidden="true" className="font-[family-name:var(--font-instrument)] text-8xl leading-none">
+        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-sage to-pine-100 text-pine-700">
+          <span aria-hidden="true" className="display text-8xl !leading-none">
             {founder.initials}
           </span>
-          <span className="eyebrow mt-5 text-mist">{pendingLabel}</span>
+          <span className="mt-5 text-sm font-semibold text-pine-700">{pendingLabel}</span>
           <span className="sr-only">{founder.name}</span>
         </div>
       )}

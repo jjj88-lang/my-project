@@ -2,7 +2,7 @@ export const foundersContent = {
   page: {
     eyebrow: "The founders",
     title: "Three students who were in your seat a year ago.",
-    body: "We are first-year students at Cornell University, all on the pre-medical track, who applied to college in the 2025–26 cycle. We started Proxima because the most useful advice we got during our own applications came from people only a year or two ahead of us.",
+    body: "We are first-year students at Cornell University, all on the pre-medical track, who applied to college in the 2025–26 cycle. We started Trailmark because the most useful advice we got during our own applications came from people only a year or two ahead of us.",
     whyTitle: "Why three backgrounds matter",
     whyBody: "No two students start from the same place. Between us we've applied from a large public school in the Midwest, a selective exam school in New York City, and an IB international school in Southeast Asia. Whichever is closest to your situation, one of us has lived a version of it.",
     limitsTitle: "What our experience does and doesn't establish",

@@ -25,7 +25,7 @@ export default async function DashboardLayout({ children, params }: { children: 
       <div className="border-b border-line bg-paper">
         <div className="container-x flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
           <div className="min-w-0">
-            <p className="eyebrow text-ember-700">{user.isAdmin ? `${t.roles[user.role]} · ${t.roles.admin}` : t.roles[user.role]}</p>
+            <p className="eyebrow text-pine-700">{user.isAdmin ? `${t.roles[user.role]} · ${t.roles.admin}` : t.roles[user.role]}</p>
             <p className="display mt-1 truncate text-3xl">{fmt(t.hello, { name: user.name.split(" ")[0] })}</p>
           </div>
           <nav aria-label={t.title} className="flex flex-wrap items-center gap-x-1 gap-y-2 text-sm">
@@ -42,7 +42,7 @@ export default async function DashboardLayout({ children, params }: { children: 
         </div>
       </div>
       <div className="container-x py-8 sm:py-10">
-        {env.seedDemo ? <p className="mb-6 rounded-xl border border-ember/40 bg-ember/10 px-4 py-2.5 text-sm text-ember-700">{t.demoNotice}</p> : null}
+        {env.seedDemo ? <p className="mb-6 rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-2.5 text-sm text-pine-700">{t.demoNotice}</p> : null}
         {children}
       </div>
     </div>

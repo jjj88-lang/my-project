@@ -1,6 +1,6 @@
 import "../globals.css";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { brand } from "@/brand.config";
@@ -13,16 +13,15 @@ import { getDictionary } from "@/i18n/dictionaries";
 
 // Fonts are downloaded at build time and served from our own origin, so nothing
 // is requested from Google (or any third party) when a visitor loads the site.
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap", axes: ["opsz"] });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
 export const viewport: Viewport = {
-  themeColor: brand.theme.night,
+  themeColor: brand.theme.paper,
   width: "device-width",
   initialScale: 1,
 };
@@ -57,15 +56,15 @@ export default async function RootLayout({ children, params }: { children: React
   const dict = await getDictionary(locale);
 
   return (
-    <html lang={localeMeta[locale].htmlLang} className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang={localeMeta[locale].htmlLang} className={`${dmSans.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
         {/* Marks the document as script-capable so scroll reveals can start hidden without hiding content from no-JS visitors. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         {brand.stage === "preview" ? (
-          <div className="no-print bg-ember-700 px-4 py-1.5 text-center text-xs text-white">
-            <strong className="font-semibold">{dict.site.preview.ribbon}.</strong> <span className="opacity-90">{dict.site.preview.detail}</span>
+          <div className="no-print bg-sage px-4 py-1.5 text-center text-xs text-ink/80">
+            <strong className="font-semibold">{dict.site.preview.ribbon}.</strong> <span>{dict.site.preview.detail}</span>
           </div>
         ) : null}
         <Header locale={locale} dict={dict} />

@@ -1,6 +1,6 @@
 # Working on this project
 
-A trilingual admissions-mentoring site and platform for three Cornell first-year students. "Proxima" is a working name. Start with `README.md`, then `docs/LAUNCH_CHECKLIST.md` and `docs/KNOWN_ISSUES.md`.
+Trailmark Admissions: a trilingual admissions-mentoring site and platform for three Cornell first-year students. The founders chose the name; it has not been legally cleared (see `docs/BRAND_GUIDELINES.md`). Start with `README.md`, then `docs/LAUNCH_CHECKLIST.md` and `docs/KNOWN_ISSUES.md`.
 
 @AGENTS.md
 
@@ -8,7 +8,7 @@ A trilingual admissions-mentoring site and platform for three Cornell first-year
 
 - **Never fabricate.** No invented accomplishments, admissions results, scores, testimonials, reviews, client counts, availability or college data. Missing data stays missing ("Not published").
 - **Never guarantee or imply admission**, scholarships or score gains, in any language. A test enforces this.
-- **Founder privacy.** The site shows each founder's school, program, test score and named honors only. No GPA, class rank, addresses, phone numbers or personal email. Résumés never enter the repository or `public/`. Do not write about a founder's personal circumstances in any committed file.
+- **Founder privacy.** The site shows each founder's school, program, test score and named honors, and, at the founders' own request, the one phone number and cornell.edu email address each of them supplied for the business (`src/data/founders.ts`). Nothing else: no GPA, class rank, home addresses or other numbers and addresses. Résumés never enter the repository or `public/`. Do not write about a founder's personal circumstances in any committed file.
 - **A founder's family background is never presented as a qualification.**
 - **Independent.** Not affiliated with or endorsed by Cornell or any university. Founders are current students, not former admissions officers or licensed professionals. Keep the disclaimer on every page. No university logos.
 - **This repository is public.** Site code, founder bios and photos belong here. Pricing strategy, the financial model, the founder credential database, competitor research and marketing plans do not; they are delivered to the founders as files.
@@ -16,7 +16,9 @@ A trilingual admissions-mentoring site and platform for three Cornell first-year
 - **Do not spend money or commit the founders**: no domains, trademarks, hosting, subscriptions, live payments, outreach or deployment without their explicit instruction.
 - **Prices stay proposed** (`pricingStatus.approved = false` in `src/data/pricing.ts`) until the founders approve them. Checkout stays in demo or Stripe test mode.
 - **Legal pages are drafts.** Never claim legal compliance. Never remove the draft banner without a lawyer's sign-off.
-- **Students write their own essays.** Do not add features that write or rewrite essay text.
+- **Essays: we help, we do not write.** Public copy says what the founders asked it to say: we help with essays (topic, structure, detailed feedback, final polish). It no longer carries "we never write your essay" statements. Never describe the service as writing essays for students, and do not add features that generate or rewrite essay text.
+- **The first session is complimentary** for every new family: a 30-minute planning call or a trial lesson. Do not attach conditions to it in copy that the booking flow does not enforce.
+- **Photographs must be licensed and credited.** Campus photographs come from Wikimedia Commons under public-domain, CC0, CC BY or CC BY-SA licences, are listed in `src/data/campus-photos.json` and are credited on `/photo-credits`. Do not add a photograph without its entry. No stock or AI-generated images.
 
 ## Commands
 
@@ -34,7 +36,8 @@ In Claude Code cloud sessions: set `PLAYWRIGHT_CHROMIUM=/opt/pw-browsers/chromiu
 - `src/data/` holds pricing, founders, services and `colleges.generated.json`. Never edit the generated file by hand; run `npm run import-colleges`.
 - `src/server/` holds everything trusted. `src/server/actions/` are Server Actions.
 - `src/brand.config.ts` holds the name and contact details.
-- Design tokens are in `src/app/globals.css`. Use `ember-700`, not `ember`, for small text on light backgrounds.
+- Design tokens are in `src/app/globals.css`: white surfaces, evergreen (`pine-*`) and one amber accent (`sun`). The amber button (`variant="accent"`) is reserved for booking the complimentary first session. Text on amber is `ink`; use `pine-700` for small evergreen text and `gold` for amber-coloured text on white.
+- `src/components/home/` holds the homepage sections and their interactive pieces (gallery, first-session picker, service tabs, college map, cost explorer). The map outline in `src/data/us-map.generated.json` is built by `npm run build-map`; never edit it by hand.
 
 ## Engineering rules learned the hard way
 

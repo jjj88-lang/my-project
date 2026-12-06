@@ -19,7 +19,7 @@ export default async function ParentsPage({ params }: LocaleParams) {
         <ButtonLink href={href(locale, "/book")} arrow>
           {dict.site.nav.book}
         </ButtonLink>
-        <ButtonLink href={href(locale, "/pricing")} variant="ghost-dark">
+        <ButtonLink href={href(locale, "/pricing")} variant="ghost">
           {dict.site.nav.pricing}
         </ButtonLink>
       </PageHero>

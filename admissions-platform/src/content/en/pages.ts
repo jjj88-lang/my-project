@@ -5,7 +5,7 @@ const about: PageContent = {
   metaDescription: "Why three Cornell students started an admissions mentorship service, what we believe, and what we will never do.",
   eyebrow: "About",
   title: "The help we wished we'd had, built for the students coming next.",
-  body: "Proxima was started in 2026 by three first-year Cornell students. The name is Latin for nearest: we think the most useful guide is often the person closest to where you are.",
+  body: "Trailmark Admissions was started in 2026 by three first-year Cornell students. A trail mark is the painted blaze that tells a hiker they are still on the path, left by someone who walked it first. That is the job we want to do.",
   blocks: [
     {
       kind: "prose",
@@ -24,7 +24,7 @@ const about: PageContent = {
       style: "numbered",
       tone: "paper-2",
       items: [
-        { title: "The student does the work", body: "We coach, question and give feedback. We never write essays, invent activities or submit anything on a student's behalf." },
+        { title: "Honest applications", body: "We coach, question and give detailed feedback. We never invent activities or inflate a record: the application stays true to the student." },
         { title: "Real interests beat manufactured ones", body: "We help students go deeper in what they genuinely care about, not collect credentials they think colleges want." },
         { title: "Honesty over reassurance", body: "If a college list is unrealistic or an essay isn't working, we say so, kindly and early." },
         { title: "Parents deserve visibility", body: "You'll always know what we're doing and why, without us breaking your child's trust." },
@@ -46,14 +46,14 @@ const about: PageContent = {
     {
       kind: "note",
       title: "Independent, and clear about it",
-      body: "Proxima is an independent business. It is not affiliated with, sponsored by or endorsed by Cornell University or any other institution. We mention Cornell only because it is where we study.",
+      body: "Trailmark is an independent business. It is not affiliated with, sponsored by or endorsed by Cornell University or any other institution. We mention Cornell only because it is where we study.",
     },
   ],
 };
 
 const methodology: PageContent = {
   metaTitle: "Our methodology",
-  metaDescription: "How Proxima mentorship works: assessment, a written roadmap, weekly execution, honest reporting and clear ethical boundaries.",
+  metaDescription: "How Trailmark mentorship works: assessment, a written roadmap, weekly execution, honest reporting and clear ethical boundaries.",
   eyebrow: "Methodology",
   title: "A method you can inspect.",
   body: "Good mentoring shouldn't be a black box. This is exactly how we work with a student, what we produce, and where we draw the line.",
@@ -93,7 +93,6 @@ const methodology: PageContent = {
       body: "These rules protect the student, and they aren't negotiable at any price.",
       style: "check",
       items: [
-        { title: "Write, rewrite or supply essay text", body: "Applications require the work to be the applicant's own. We ask questions and give feedback; the student writes every sentence." },
         { title: "Invent or inflate", body: "No exaggerated hours, no paper organizations, no purchased awards. If it didn't happen, it doesn't go on the application." },
         { title: "Guarantee outcomes", body: "No admission guarantees, no promised score gains, no \"success rates\" we can't substantiate." },
         { title: "Submit for a student", body: "The student submits their own applications from their own accounts." },
@@ -117,7 +116,7 @@ const methodology: PageContent = {
 
 const how: PageContent = {
   metaTitle: "How it works",
-  metaDescription: "From a free first call to ongoing mentorship: each step of working with Proxima, with timing and what you receive.",
+  metaDescription: "From a complimentary first session to ongoing mentorship: each step of working with Trailmark, with timing and what you receive.",
   eyebrow: "How it works",
   title: "From first call to first session in about a week.",
   body: "No long sales process. Here is every step, and what you'll have in hand after each one.",
@@ -154,7 +153,7 @@ const how: PageContent = {
 
 const parents: PageContent = {
   metaTitle: "For parents",
-  metaDescription: "What parents can expect from Proxima: who we are, what your child receives, how progress is reported, what it costs and how student information is protected.",
+  metaDescription: "What parents can expect from Trailmark: who we are, what your child receives, how progress is reported, what it costs and how student information is protected.",
   eyebrow: "For parents",
   title: "You're allowed to be skeptical. Here are straight answers.",
   body: "You've probably never heard of us, and you're considering trusting us with your child's time and your money. This page is everything we'd want to know in your position.",
@@ -167,7 +166,7 @@ const parents: PageContent = {
       items: [
         { title: "Who", body: "Three current Cornell students who applied to college in 2025–26. Their scores, honors and results are on their profiles." },
         { title: "What", body: "One-to-one mentorship, test preparation and essay coaching, with written plans and reports." },
-        { title: "How much", body: "Published on our pricing page. Single sessions, packages and programs; the first call is free." },
+        { title: "How much", body: "Published on our pricing page. Single sessions, packages and programs; your first session is complimentary." },
         { title: "How you'll know it's working", body: "A parent dashboard and a written report every month." },
         { title: "If it isn't working", body: "Stop any time. Unused sessions are refunded under a plain-language policy." },
         { title: "How to reach us", body: "Message a founder directly. We reply within two business days." },
@@ -242,7 +241,7 @@ const parents: PageContent = {
 
 const students: PageContent = {
   metaTitle: "For students",
-  metaDescription: "Admissions mentoring from people who were in your position a year ago. What working with a Proxima mentor is actually like.",
+  metaDescription: "Admissions mentoring from people who were in your position a year ago. What working with a Trailmark mentor is actually like.",
   eyebrow: "For students",
   title: "We were you, about a year ago.",
   body: "Same Common App. Same deadlines. Same 11 p.m. feeling that everyone else has it figured out. They don't, and neither did we. Here's what we can do for you.",
@@ -256,7 +255,7 @@ const students: PageContent = {
         { title: "A plan that fits your life", body: "We start from what you actually care about and how much time you actually have." },
         { title: "Straight answers", body: "Is this essay topic any good? Should I retake the ACT? Is my list too top-heavy? We'll tell you what we really think." },
         { title: "Less wasted effort", body: "We'll help you drop the things that don't matter so you can go deeper on the ones that do." },
-        { title: "Your voice, improved", body: "We don't write your essays. We help you find what you want to say and say it well." },
+        { title: "Your voice, improved", body: "We help you find what you want to say, then say it well: topic, structure and feedback on every draft." },
         { title: "Accountability without nagging", body: "A short task list, a regular check-in, and someone who notices when you follow through." },
         { title: "Your private space", body: "Your drafts and notes are yours. Parents see progress, not your first attempts." },
       ],
@@ -405,7 +404,7 @@ const dataMethodology: PageContent = {
 
 const faq = {
   metaTitle: "Frequently asked questions",
-  metaDescription: "Answers about Proxima's mentors, services, pricing, essay ethics, privacy and how sessions work.",
+  metaDescription: "Answers about Trailmark's mentors, services, pricing, essay help, privacy and how sessions work.",
   eyebrow: "FAQ",
   title: "Questions, answered plainly.",
   body: "If yours isn't here, ask us. A founder will reply.",
@@ -414,7 +413,7 @@ const faq = {
       title: "About us",
       items: [
         { q: "Who are the mentors?", a: "Right now, the three founders: Justin, Taiyo and Brian, all first-year students at Cornell University. Each profile lists scores, honors and experience." },
-        { q: "Are you affiliated with Cornell?", a: "No. We are students there. Proxima is an independent business and Cornell has no connection to it." },
+        { q: "Are you affiliated with Cornell?", a: "No. We are students there. Trailmark is an independent business and Cornell has no connection to it." },
         { q: "Are you former admissions officers?", a: "No, and we won't imply it. We're near-peer mentors: students who recently and successfully went through the process ourselves." },
         { q: "Why are there no testimonials?", a: "Because we're new and haven't completed a full admissions cycle with clients. We'll publish reviews only when they're real, attributed with permission, and labeled with the service they relate to." },
       ],
@@ -424,7 +423,7 @@ const faq = {
       items: [
         { q: "Which grades do you work with?", a: "Grades 8 through 12, and gap-year applicants. Students under 13 cannot have accounts; a parent contacts us instead." },
         { q: "Do you guarantee admission or a score?", a: "No. Anyone who does is misleading you. We commit to the work and to honest advice." },
-        { q: "Do you write essays?", a: "Never. We coach brainstorming, structure and revision. The student writes every word." },
+        { q: "How do you help with essays?", a: "From the first idea to the final polish: brainstorming, structure and detailed feedback on every draft." },
         { q: "Can you help with only one thing?", a: "Yes. Book a single session, a test prep package or an essay package without committing to a program." },
         { q: "Do you work with international students?", a: "Yes. Brian applied from an international school with the IB Diploma and mentors in English and Korean." },
         { q: "Do you help with the SAT and the ACT?", a: "Both. Two founders scored 35 and 36 on the ACT, and Taiyo has tutored both tests professionally. We don't have official SAT scores of our own to publish, and we say so." },

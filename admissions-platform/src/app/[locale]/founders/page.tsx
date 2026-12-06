@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FinalCta } from "@/components/home/sections";
+import { ContactLines } from "@/components/site/ContactMenu";
 import { FounderPortrait } from "@/components/site/FounderPortrait";
 import { Arrow, PageHero, Section, SectionHead, fmt } from "@/components/ui/primitives";
 import { founders } from "@/data/founders";
@@ -24,17 +25,17 @@ export default async function FoundersPage({ params }: LocaleParams) {
             return (
               <li key={f.slug} className="reveal grid items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
                 <Link href={href(locale, `/founders/${f.slug}`)} className={`block ${i % 2 ? "md:order-2" : ""}`} aria-hidden="true" tabIndex={-1}>
-                  <FounderPortrait founder={f} pendingLabel={t.photoPending} preload={i === 0} sizes="(min-width: 768px) 40vw, 90vw" className="max-w-md" />
+                  <FounderPortrait founder={f} pendingLabel={t.photoPending} preload={i === 0} sizes="(min-width: 768px) 40vw, 90vw" className="max-w-md shadow-[var(--shadow-soft)]" />
                 </Link>
                 <div>
-                  <p className="eyebrow text-ember-700">{p.role}</p>
-                  <h2 className="display mt-3 text-5xl sm:text-6xl">{f.name}</h2>
-                  <p className="eyebrow mt-3 text-muted">{p.origin} → Cornell</p>
+                  <p className="kicker text-pine-700">{p.role}</p>
+                  <h2 className="display mt-3 text-4xl sm:text-5xl">{f.name}</h2>
+                  <p className="mt-3 text-sm font-semibold text-muted">{p.origin} → Cornell</p>
                   <p className="mt-6 text-xl leading-relaxed">{p.headline}</p>
                   <ul className="mt-6 space-y-2 text-ink/85">
                     {p.facts.map((fact) => (
                       <li key={fact} className="flex gap-3">
-                        <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-ember" />
+                        <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-sun" />
                         {fact}
                       </li>
                     ))}
@@ -42,10 +43,11 @@ export default async function FoundersPage({ params }: LocaleParams) {
                   <p className="mt-6 text-sm text-muted">
                     <span className="font-medium text-ink/80">{t.admittedTo}:</span> {f.admitted.join(" · ")}
                   </p>
-                  <Link href={href(locale, `/founders/${f.slug}`)} className="mt-6 inline-flex items-center gap-1.5 font-medium text-ember-700">
+                  <Link href={href(locale, `/founders/${f.slug}`)} className="mt-6 inline-flex items-center gap-1.5 font-medium text-pine-700">
                     <span className="link-underline">{fmt(t.profileCta, { name: f.firstName })}</span>
                     <Arrow />
                   </Link>
+                  <ContactLines person={{ name: f.name, ...f.contact }} callLabel={dict.site.contact.call} emailLabel={dict.site.contact.email} className="mt-6 border-t border-line pt-5" />
                 </div>
               </li>
             );

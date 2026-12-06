@@ -50,14 +50,14 @@ export const services = {
     includes: "What's included",
     process: "How it works",
     outcomes: "What you'll have at the end",
-    boundary: "Where we draw the line",
+    boundary: "Good to know",
     mentors: "Who you'll work with",
     packages: "Ways to book this",
-    packagesBody: "Prices are shown in full. The first call is always free.",
+    packagesBody: "Prices are shown in full. Your first session is always complimentary.",
     related: "Other services",
     faq: "Common questions",
     notSure: "Not sure which one fits?",
-    notSureBody: "Tell us what's going on in a free 30-minute call. We'll recommend the smallest thing that would actually help.",
+    notSureBody: "Tell us what's going on in your complimentary first session. We'll recommend the smallest thing that would actually help.",
   },
   items: {
     "admissions-mentorship": {
@@ -147,16 +147,16 @@ export const services = {
     "essay-coaching": {
       name: "Personal statement coaching",
       tagline: "Find the story only you can tell, then tell it well.",
-      summary: "The personal statement is the one place an admissions reader hears the student's own voice. We coach from first brainstorm to final draft, and the student writes every word.",
+      summary: "The personal statement is the one place an admissions reader hears the student's own voice. We help from the first brainstorm to the final polish: finding the topic, building the structure and giving detailed feedback on every draft.",
       forWho: ["Rising seniors starting the Common App essay", "Students with a draft that isn't working", "Strong writers who want a demanding reader"],
       includes: ["Brainstorming session to find the right topic", "Outline and structure coaching", "Written feedback on up to three drafts", "A final proofreading pass"],
       process: [
         { title: "Dig", body: "Guided questions to surface moments worth writing about." },
-        { title: "Draft", body: "The student writes; we respond with questions and margin notes." },
+        { title: "Draft", body: "You write; we respond with detailed comments and suggestions on every draft." },
         { title: "Refine", body: "Tighten, cut, and make sure it still sounds like a teenager wrote it." },
       ],
       outcomes: ["An essay the student is proud of", "A clearer sense of their own story", "Skills that carry into every supplement"],
-      boundary: "We never write, rewrite or supply sentences, and we don't use AI to generate essay text. Colleges require the work to be the applicant's own.",
+      boundary: "The essay stays in your voice. Our job is to help you make it the strongest version of what you want to say.",
       faq: [
         { q: "Will you edit my essay directly?", a: "We comment and ask questions; you make the changes. We'll flag grammar and typos in a final pass." },
         { q: "When should I start?", a: "The summer before senior year is ideal. It's never too late to improve a draft." },
@@ -174,7 +174,7 @@ export const services = {
         { title: "Write and review", body: "Draft, feedback, revise." },
       ],
       outcomes: ["Fewer essays written from scratch", "Answers that are specific rather than generic", "Everything submitted on time"],
-      boundary: "Same rule as every essay: the student's own work, start to finish.",
+      boundary: "Every answer stays in your voice, and specific to the college it is written for.",
       faq: [{ q: "How many essays does the package cover?", a: "Up to six supplements. More can be added at a per-essay rate." }],
     },
     "application-review": {

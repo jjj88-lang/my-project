@@ -26,7 +26,7 @@ export default async function SignupPage({ params, searchParams }: Params) {
       footer={
         <p>
           {t.haveAccount}{" "}
-          <Link href={href(locale, `/login${invite && sp.invite ? `?invite=${encodeURIComponent(sp.invite)}` : ""}`)} className="font-medium text-ember-700 underline underline-offset-2">
+          <Link href={href(locale, `/login${invite && sp.invite ? `?invite=${encodeURIComponent(sp.invite)}` : ""}`)} className="font-medium text-pine-700 underline underline-offset-2">
             {t.loginSubmit}
           </Link>
         </p>
