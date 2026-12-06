@@ -1,10 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localeMeta, locales, switchLocalePath, type Locale } from "@/i18n/config";
 
-/** Links to the same page in each language; remembers the choice in a cookie. */
+/**
+ * Links to the same page in each language; remembers the choice in a cookie.
+ *
+ * Plain anchors on purpose. A language change replaces every string on the page, so a full load costs
+ * little, and a router link would prefetch the other languages in the background. On a "not found"
+ * page under a route with a fixed list of addresses (colleges, services, guides) that prefetch is
+ * redirected to itself until the browser gives up.
+ */
 export function LocaleSwitcher({ current, label, tone = "dark" }: { current: Locale; label: string; tone?: "dark" | "light" }) {
   const pathname = usePathname() || `/${current}`;
   const idle = tone === "dark" ? "text-mist hover:text-white" : "text-muted hover:text-ink";
@@ -14,7 +20,7 @@ export function LocaleSwitcher({ current, label, tone = "dark" }: { current: Loc
       {locales.map((l, i) => (
         <span key={l} className="flex items-center">
           {i > 0 ? <span aria-hidden="true" className="mx-1 opacity-30">/</span> : null}
-          <Link
+          <a
             href={switchLocalePath(pathname, l)}
             hrefLang={localeMeta[l].htmlLang}
             lang={localeMeta[l].htmlLang}
@@ -25,7 +31,7 @@ export function LocaleSwitcher({ current, label, tone = "dark" }: { current: Loc
             className={`rounded px-1 py-1 ${l === current ? `${active} font-medium` : idle}`}
           >
             {localeMeta[l].short}
-          </Link>
+          </a>
         </span>
       ))}
     </nav>

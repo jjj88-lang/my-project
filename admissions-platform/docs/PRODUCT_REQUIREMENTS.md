@@ -94,7 +94,7 @@ Help families get through U.S. college admissions with mentors who did it last y
 | Security | Partial | `docs/SECURITY.md` lists controls and gaps |
 | Privacy for minors | Partial | `docs/PRIVACY_REQUIREMENTS.md`; needs counsel |
 | Trilingual | Partial | Machine drafts awaiting fluent review |
-| Tests | Built | 85 unit and integration, 20 browser |
+| Tests | Built | 85 unit and integration, 22 browser |
 | Documentation | Built | This folder |
 
 ## Out of scope for this build
