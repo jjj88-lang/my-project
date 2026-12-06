@@ -32,14 +32,14 @@ export const tools: DeepPartial<Dictionary["tools"]> = {
     cats: { academics: "학업", testing: "시험", activities: "활동", applications: "에세이 및 지원서", planning: "리스트 및 재정" },
     progress: "{total}개 중 {done}개 완료",
     nextTitle: "다음 세 단계",
-    nextEmpty: "이 학년의 항목을 모두 체크하셨네요. 흔치 않은 일입니다. 상담을 예약하시면 다음 단계를 함께 찾아보겠습니다.",
+    nextEmpty: "이 학년의 항목을 모두 체크하셨네요. 상담을 예약하시면 다음 단계를 함께 찾아보겠습니다.",
     allTitle: "전체 단계",
     disclaimer: "모든 항목을 완료한다고 해서 어느 대학이든 합격이 보장되는 것은 아니며, 일부를 놓쳤다고 해서 가능성이 사라지는 것도 아닙니다. 대학은 각 지원서를 전체적으로 읽습니다.",
     cta: "창업자와 결과에 대해 이야기하기",
     items: {
       g9: [
         { id: "9-courses", cat: "academics", text: "12학년까지 수강할 과목을 미리 계획해 두었다.", why: "수강 과목의 난이도는 학교가 제공하는 과목을 기준으로 평가되므로, 수강 순서를 일찍 계획하세요." },
-        { id: "9-habits", cat: "academics", text: "나에게 맞는 공부 루틴이 있고, 성적이 노력을 반영한다.", why: "9학년 성적도 반영되며, 지금 만든 습관이 계속 이어집니다." },
+        { id: "9-habits", cat: "academics", text: "나에게 맞는 공부 루틴이 있고, 성적이 노력을 반영한다.", why: "대부분의 대학은 성적표에서 9학년 성적을 보며, 지금 만든 습관이 계속 이어집니다." },
         { id: "9-teacher", cat: "academics", text: "나를 잘 아는 선생님이 최소 한 분 있다.", why: "추천서는 오랜 시간 쌓아 온 관계에서 나옵니다." },
         { id: "9-try", cat: "activities", text: "내가 정말 무엇을 즐기는지 알아보려고 몇 가지 활동을 시도해 보았다.", why: "지금의 탐색이 나중의 깊이를 가능하게 합니다." },
         { id: "9-keep", cat: "activities", text: "내년에도 계속할 활동 한두 가지를 정했다.", why: "긴 목록보다 꾸준한 참여가 더 중요합니다." },
@@ -49,7 +49,7 @@ export const tools: DeepPartial<Dictionary["tools"]> = {
       ],
       g10: [
         { id: "10-rigor", cat: "academics", text: "시간표가 도전적이지만 감당할 수 있는 수준이다.", why: "대학은 무너지지 않으면서 자신의 한계를 넓혀 가는 모습을 보고 싶어 합니다." },
-        { id: "10-trend", cat: "academics", text: "성적이 안정적이거나 오르고 있다.", why: "상승 추세는 긍정적으로 읽힙니다." },
+        { id: "10-trend", cat: "academics", text: "성적이 안정적이거나 오르고 있다.", why: "많은 대학이 평균만이 아니라 성적의 흐름도 본다고 밝힙니다." },
         { id: "10-psat", cat: "testing", text: "출발점을 확인하려고 SAT 또는 ACT 모의시험을 치러 보았다.", why: "기준 점수를 알면 얼마나 준비가 필요한지 알 수 있습니다." },
         { id: "10-choose", cat: "testing", text: "SAT와 ACT 중 어느 시험에 집중할지 정했다.", why: "한 가지 시험을 준비하는 것이 두 가지를 준비하는 것보다 훨씬 효율적입니다." },
         { id: "10-depth", cat: "activities", text: "최소 한 가지 활동에서 더 큰 책임을 맡았다.", why: "주도성과 리더십은 꾸준한 참여에서 자랍니다." },

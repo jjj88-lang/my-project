@@ -5,7 +5,7 @@ import type { Dictionary } from "@/content/en";
 import { signUp } from "@/server/actions/auth";
 import { ActionForm, Checkbox, Field, Submit } from "./ActionForm";
 
-export function SignupForm({ app, locale, invite, initialRole }: { app: Dictionary["app"]; locale: string; invite?: string; initialRole: "parent" | "student" }) {
+export function SignupForm({ app, locale, invite, inviteEmail, initialRole }: { app: Dictionary["app"]; locale: string; invite?: string; inviteEmail?: string; initialRole: "parent" | "student" }) {
   const t = app.auth;
   const [role, setRole] = useState<"parent" | "student">(initialRole);
   const tz = typeof Intl !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone : "";
@@ -23,7 +23,7 @@ export function SignupForm({ app, locale, invite, initialRole }: { app: Dictiona
         </div>
       </fieldset>
       <Field label={t.name} name="name" autoComplete="name" required maxLength={120} />
-      <Field label={t.email} name="email" type="email" autoComplete="email" required maxLength={254} />
+      <Field label={t.email} name="email" type="email" autoComplete="email" required maxLength={254} defaultValue={inviteEmail} />
       <Field label={t.newPassword} name="password" type="password" autoComplete="new-password" required minLength={10} help={t.passwordHelp} />
       {role === "student" ? (
         <>
@@ -31,6 +31,7 @@ export function SignupForm({ app, locale, invite, initialRole }: { app: Dictiona
           {invite ? null : <Field label={t.parentEmail} name="parentEmail" type="email" help={t.parentEmailHelp} maxLength={254} />}
         </>
       ) : null}
+      {invite ? <Checkbox name="linkConsent">{t.inviteConsent}</Checkbox> : null}
       <Checkbox name="agree">
         {role === "parent" ? t.agreeParent : t.agree}{" "}
         <Link href={`/${locale}/legal/terms`} className="underline underline-offset-2" target="_blank">

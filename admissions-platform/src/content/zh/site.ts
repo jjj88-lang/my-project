@@ -71,7 +71,7 @@ export const site: DeepPartial<Dictionary["site"]> = {
     errorRate: "尝试次数过多，请过几分钟再试。",
     errorValidation: "请检查标出的字段。",
     independent:
-      "Proxima 是一家独立公司，与康奈尔大学（Cornell University）及其他任何高校均无隶属关系，也未获得其赞助或认可。本站提及大学名称，仅用于说明导师的就读院校以及展示公开数据。",
+      "Proxima 独立运营，与康奈尔大学（Cornell University）及其他任何高校均无隶属关系，也未获得其赞助或认可。本站提及大学名称，仅用于说明导师的就读院校以及展示公开数据。",
     noGuarantee: "没有任何人能保证被哪一所大学录取，我们也从不做这样的保证。",
   },
   preview: {

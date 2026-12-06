@@ -29,14 +29,14 @@ export const tools = {
     cats: { academics: "Academics", testing: "Testing", activities: "Activities", applications: "Essays and applications", planning: "List and finances" },
     progress: "{done} of {total} done",
     nextTitle: "Your next three steps",
-    nextEmpty: "You've ticked everything for this grade. That's rare. Book a call and we'll look for what's next together.",
+    nextEmpty: "You've ticked everything for this grade. Book a call and we'll look for what's next together.",
     allTitle: "All milestones",
     disclaimer: "Completing every item does not guarantee admission anywhere, and missing some does not rule you out. Colleges read each application in full.",
     cta: "Talk through your results with a founder",
     items: {
       g9: [
         { id: "9-courses", cat: "academics", text: "I've mapped out the courses I plan to take through grade 12.", why: "Rigor is judged against what your school offers, so plan the sequence early." },
-        { id: "9-habits", cat: "academics", text: "I have a study routine that works and my grades reflect my effort.", why: "Ninth-grade grades count, and habits formed now carry forward." },
+        { id: "9-habits", cat: "academics", text: "I have a study routine that works and my grades reflect my effort.", why: "Most colleges see ninth-grade grades on the transcript, and habits formed now carry forward." },
         { id: "9-teacher", cat: "academics", text: "At least one teacher knows me well.", why: "Recommendations come from relationships built over time." },
         { id: "9-try", cat: "activities", text: "I've tried a few activities to see what I actually enjoy.", why: "Exploration now makes depth possible later." },
         { id: "9-keep", cat: "activities", text: "I've chosen one or two activities to stick with next year.", why: "Sustained commitment matters more than a long list." },
@@ -46,7 +46,7 @@ export const tools = {
       ],
       g10: [
         { id: "10-rigor", cat: "academics", text: "My schedule is challenging but I can sustain it.", why: "Colleges want to see you stretch without collapsing." },
-        { id: "10-trend", cat: "academics", text: "My grades are steady or improving.", why: "An upward trend is read favorably." },
+        { id: "10-trend", cat: "academics", text: "My grades are steady or improving.", why: "Many colleges say they look at the direction of your grades, not only the average." },
         { id: "10-psat", cat: "testing", text: "I've taken a practice SAT or ACT to see my starting point.", why: "A baseline tells you how much preparation you need." },
         { id: "10-choose", cat: "testing", text: "I've decided whether to focus on the SAT or the ACT.", why: "Preparing for one test is far more efficient than two." },
         { id: "10-depth", cat: "activities", text: "I've taken on more responsibility in at least one activity.", why: "Initiative and leadership grow from sustained involvement." },

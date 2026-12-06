@@ -71,7 +71,7 @@ export const site: DeepPartial<Dictionary["site"]> = {
     errorRate: "시도 횟수가 너무 많습니다. 몇 분 뒤에 다시 시도해 주세요.",
     errorValidation: "표시된 항목을 확인해 주세요.",
     independent:
-      "Proxima는 독립된 회사입니다. 코넬 대학교(Cornell University)를 비롯한 어떤 대학과도 제휴 관계가 없으며, 후원이나 보증을 받지 않습니다. 대학 이름은 멘토가 재학 중인 학교를 설명하고 공개 데이터를 제시하는 목적으로만 사용합니다.",
+      "Proxima는 독립적으로 운영됩니다. 코넬 대학교(Cornell University)를 비롯한 어떤 대학과도 제휴 관계가 없으며, 후원이나 보증을 받지 않습니다. 대학 이름은 멘토가 재학 중인 학교를 설명하고 공개 데이터를 제시하는 목적으로만 사용합니다.",
     noGuarantee: "어떤 대학이든 합격을 보장할 수 있는 사람은 없으며, 저희도 결코 보장하지 않습니다.",
   },
   preview: {

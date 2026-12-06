@@ -78,3 +78,53 @@ test("the site header offers the dashboard once signed in, and sign-in again aft
   await signOut(page);
   await expect(page.getByRole("banner").getByRole("link", { name: "Sign in" })).toBeVisible();
 });
+
+test("a parent invites a student, who sees who is asking and must agree before the accounts are linked", async ({ page }) => {
+  const parentEmail = unique("inviter");
+  const studentEmail = unique("invitee");
+  await fillSignup(page, { role: "parent", email: parentEmail });
+  await expect(page).toHaveURL(/\/en\/dashboard/);
+  await page.getByLabel("Student's email").fill(studentEmail);
+  await page.getByRole("button", { name: "Send invitation" }).click();
+  await expect(page.getByText("Invitation sent.")).toBeVisible();
+  await signOut(page);
+
+  // The preview keeps a copy of each email for administrators; read the invitation link from it.
+  await signIn(page, "justin@proxima.test");
+  await page.goto("/en/dashboard/admin");
+  const mail = page.locator("#outbox li", { hasText: studentEmail }).first();
+  await mail.locator("summary").click();
+  const link = (await mail.locator("pre").textContent())?.match(/https?:\/\/\S+\/en\/signup\?invite=\S+/)?.[0];
+  expect(link).toBeTruthy();
+  const inviteUrl = new URL(link!);
+  await page.goto("/en/dashboard");
+  await signOut(page);
+
+  await page.goto(inviteUrl.pathname + inviteUrl.search);
+  const notice = page.getByRole("note");
+  await expect(notice).toContainText(`Test Person (${parentEmail}) has invited you to link accounts`);
+  await expect(notice).toContainText("only if you choose to share it");
+  await expect(page.getByLabel("Email address")).toHaveValue(studentEmail);
+
+  // Someone else cannot use the invitation with a different address.
+  const year = new Date().getFullYear() - 16;
+  await page.getByLabel("Full name").fill("Invited Student");
+  await page.getByLabel("Email address").fill(unique("someone-else"));
+  await page.getByLabel("Password", { exact: true }).fill("a-long-enough-password");
+  await page.getByLabel("Date of birth").fill(`${year}-01-15`);
+  for (const box of await page.getByRole("checkbox").all()) await box.check();
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(alertBox(page)).toContainText("sent to a different email address");
+
+  // The invited student, agreeing to the link, needs no separate parent email.
+  await page.getByLabel("Email address").fill(studentEmail);
+  await page.getByLabel("Password", { exact: true }).fill("a-long-enough-password");
+  for (const box of await page.getByRole("checkbox").all()) await box.check();
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page).toHaveURL(/\/en\/dashboard/);
+  await signOut(page);
+
+  await signIn(page, parentEmail, "a-long-enough-password");
+  await expect(page.getByText("Invited Student").first()).toBeVisible();
+  await expect(page.getByText("No student is linked to your account yet.")).toHaveCount(0);
+});

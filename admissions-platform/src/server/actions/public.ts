@@ -10,6 +10,7 @@ import { env } from "@/server/env";
 import { fail, isBot, ok, parseForm, zChecked, zEmail, zLocale, zOptional, zText, type FormState } from "@/server/form";
 import { rateLimit } from "@/server/rate-limit";
 import { ipHash } from "@/server/request";
+import { logError } from "@/server/log";
 
 const fill = (template: string, values: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
 
@@ -32,7 +33,7 @@ export async function subscribeNewsletter(_prev: FormState, formData: FormData):
     await sendEmail({ to: email, kind: "newsletter-confirm", subject: t.newsletterSubject, text: fill(t.newsletterBody, { confirm: `${env.siteUrl}/api/newsletter/confirm?token=${token}` }) });
     return ok();
   } catch (err) {
-    console.error("newsletter", err);
+    logError("newsletter", err);
     return fail("generic");
   }
 }
@@ -58,10 +59,10 @@ export async function sendContact(_prev: FormState, formData: FormData): Promise
     const [row] = await db.insert(schema.contactMessages).values({ name: d.name, email: d.email, topic: d.topic, message: d.message, locale: d.locale }).returning({ id: schema.contactMessages.id });
     await audit({ action: "contact.received", entity: "contact_message", entityId: row.id, meta: { topic: d.topic }, ipHash: ip });
     const t = (await getDictionary(d.locale)).app.emails;
-    await sendEmail({ to: d.email, kind: "contact-ack", subject: t.contactSubject, text: `${fill(t.greeting, { name: d.name })}\n\n${fill(t.contactBody, { message: d.message })}\n\n${t.signoff}` });
+    await sendEmail({ to: d.email, kind: "contact-ack", subject: t.contactSubject, text: `${fill(t.greeting, { name: d.name })}\n\n${t.contactBody}\n\n${t.signoff}` });
     return ok();
   } catch (err) {
-    console.error("contact", err);
+    logError("contact", err);
     return fail("generic");
   }
 }
@@ -88,7 +89,7 @@ export async function sendPrivacyRequest(_prev: FormState, formData: FormData): 
     await audit({ action: "privacy.request", entity: "privacy_request", entityId: row.id, meta: { kind: d.kind }, ipHash: ip });
     return ok();
   } catch (err) {
-    console.error("privacy request", err);
+    logError("privacy request", err);
     return fail("generic");
   }
 }

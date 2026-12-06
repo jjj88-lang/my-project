@@ -8,22 +8,33 @@ import { audit } from "./audit";
 import { getDb, schema } from "./db/client";
 import { sendEmail } from "./email";
 import { env } from "./env";
+import { logError } from "@/server/log";
 
-export type PaymentMode = "stripe-test" | "stripe-live" | "demo";
+export type PaymentMode = "stripe-test" | "stripe-live" | "demo" | "closed";
 
 /**
- * Which payment path is active.
- * - No Stripe key: a clearly labelled demo checkout that moves no money.
- * - A test key (sk_test_…): Stripe Checkout in test mode.
- * - A live key is honoured only when ALLOW_LIVE_PAYMENTS=true AND prices have
- *   been approved in src/data/pricing.ts. Otherwise we fall back to demo.
+ * Which payment path is active. Pure, so every combination is unit-tested.
+ *
+ * On a production-stage site money is either real or checkout is closed: a demo
+ * or test-mode payment there would hand out sessions for nothing.
+ * - Production: live key + ALLOW_LIVE_PAYMENTS=true + approved prices, else "closed".
+ * - Preview, no key: a clearly labelled demo checkout that moves no money.
+ * - Preview, test key (sk_test_…): Stripe Checkout in test mode.
+ * - Preview, live key: honoured only with both switches, else "closed". A live
+ *   key never falls back to the demo path.
  */
-export function paymentMode(): PaymentMode {
-  const key = env.stripeSecretKey;
+export function resolvePaymentMode(input: { key?: string; allowLive: boolean; approved: boolean; production: boolean }): PaymentMode {
+  const { key } = input;
+  const isTestKey = !!key && (key.startsWith("sk_test_") || key.startsWith("rk_test_"));
+  const liveOk = !!key && !isTestKey && input.allowLive && input.approved;
+  if (input.production) return liveOk ? "stripe-live" : "closed";
   if (!key) return "demo";
-  if (key.startsWith("sk_test_") || key.startsWith("rk_test_")) return "stripe-test";
-  if (env.allowLivePayments && pricingStatus.approved) return "stripe-live";
-  return "demo";
+  if (isTestKey) return "stripe-test";
+  return liveOk ? "stripe-live" : "closed";
+}
+
+export function paymentMode(): PaymentMode {
+  return resolvePaymentMode({ key: env.stripeSecretKey, allowLive: env.allowLivePayments, approved: pricingStatus.approved, production: env.isLiveSite });
 }
 
 let stripeClient: Stripe | undefined;
@@ -55,7 +66,7 @@ export async function fulfillOrder(orderId: string, via: string): Promise<boolea
   if (done) {
     await audit({ action: "order.paid", entity: "order", entityId: orderId, meta: { via } });
     // A failed receipt email must never undo or block a recorded payment.
-    await sendOrderEmail(orderId).catch((err) => console.error("order email", err));
+    await sendOrderEmail(orderId).catch((err) => logError("order email", err));
   }
   return done;
 }
@@ -94,7 +105,7 @@ export async function handleStripeEvent(event: { id: string; type: string; data:
   return result;
 }
 
-type Ref = { id?: string; payment_status?: string; metadata?: Record<string, string> | null; client_reference_id?: string | null };
+type Ref = { id?: string; payment_status?: string; amount_total?: number | null; currency?: string | null; refunded?: boolean; metadata?: Record<string, string> | null; client_reference_id?: string | null };
 
 async function applyStripeEvent(event: { type: string; data: { object: unknown } }): Promise<"processed" | "ignored"> {
   const db = await getDb();
@@ -103,6 +114,15 @@ async function applyStripeEvent(event: { type: string; data: { object: unknown }
   if (!orderId || !/^[0-9a-f-]{36}$/i.test(orderId)) return "ignored";
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     if (obj.payment_status !== "paid") return "ignored";
+    // Defence in depth: the paid session must be the one we created for this order, for the amount we set.
+    const [order] = await db.select().from(schema.orders).where(eq(schema.orders.id, orderId)).limit(1);
+    if (!order || order.provider !== "stripe") return "ignored";
+    const sameSession = !order.providerSessionId || order.providerSessionId === obj.id;
+    const sameAmount = obj.amount_total == null || (obj.amount_total === order.amountCents && (obj.currency ?? "usd").toLowerCase() === order.currency.toLowerCase());
+    if (!sameSession || !sameAmount) {
+      await audit({ action: "order.mismatch", entity: "order", entityId: orderId, meta: { session: obj.id ?? null, amount: obj.amount_total ?? null } });
+      return "ignored";
+    }
     await fulfillOrder(orderId, `stripe:${event.type}`);
     return "processed";
   }
@@ -111,7 +131,15 @@ async function applyStripeEvent(event: { type: string; data: { object: unknown }
     return "processed";
   }
   if (event.type === "charge.refunded") {
-    await db.update(schema.orders).set({ status: "refunded" }).where(eq(schema.orders.id, orderId));
+    // Stripe sends this for partial refunds too. Only a full refund ends the order and its remaining sessions.
+    if (obj.refunded !== true) {
+      await audit({ action: "order.partial_refund", entity: "order", entityId: orderId });
+      return "processed";
+    }
+    await db.transaction(async (tx) => {
+      await tx.update(schema.orders).set({ status: "refunded" }).where(eq(schema.orders.id, orderId));
+      await tx.update(schema.enrollments).set({ status: "cancelled" }).where(eq(schema.enrollments.orderId, orderId));
+    });
     await audit({ action: "order.refunded", entity: "order", entityId: orderId });
     return "processed";
   }

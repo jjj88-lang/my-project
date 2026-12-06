@@ -104,6 +104,8 @@ export type BookingRow = typeof schema.bookings.$inferSelect;
 export type NewBooking = Omit<typeof schema.bookings.$inferInsert, "id" | "manageTokenHash" | "endsAt" | "status" | "createdAt">;
 
 export class SlotTakenError extends Error {}
+/** The enrollment has no unscheduled sessions left (or is no longer active). */
+export class NoSessionsLeftError extends Error {}
 
 /**
  * Creates a booking only if the slot is still genuinely open. The check and
@@ -120,6 +122,14 @@ export async function createBooking(input: NewBooking, db?: Db): Promise<{ booki
   try {
     const booking = await conn.transaction(async (tx) => {
       await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${input.mentorId}))`);
+      if (input.enrollmentId) {
+        // Lock the enrollment row and count inside the transaction, so parallel requests
+        // cannot each see "one session left" and all get through.
+        const locked = await tx.execute(sql`select "sessions_total", "sessions_used", "status" from "enrollments" where "id" = ${input.enrollmentId} for update`);
+        const e = locked.rows[0] as { sessions_total: number; sessions_used: number; status: string } | undefined;
+        const scheduled = await tx.select({ id: schema.bookings.id }).from(schema.bookings).where(and(eq(schema.bookings.enrollmentId, input.enrollmentId), eq(schema.bookings.status, "confirmed")));
+        if (!e || e.status !== "active" || Number(e.sessions_used) + scheduled.length >= Number(e.sessions_total)) throw new NoSessionsLeftError();
+      }
       const rules = await tx.select().from(schema.availabilityRules).where(eq(schema.availabilityRules.mentorId, input.mentorId));
       const busy = await tx
         .select({ mentorId: schema.bookings.mentorId, startsAt: schema.bookings.startsAt, endsAt: schema.bookings.endsAt })
@@ -133,6 +143,7 @@ export async function createBooking(input: NewBooking, db?: Db): Promise<{ booki
     return { booking, manageToken };
   } catch (err) {
     // 23505 = unique violation from the partial index: someone else got there first.
+    if (err instanceof NoSessionsLeftError) throw err;
     if (err instanceof SlotTakenError || (err as { code?: string })?.code === "23505" || (err as { cause?: { code?: string } })?.cause?.code === "23505") throw new SlotTakenError();
     throw err;
   }

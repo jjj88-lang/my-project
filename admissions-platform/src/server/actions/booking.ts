@@ -6,7 +6,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { hasLocale, localeMeta, type Locale } from "@/i18n/config";
 import { audit } from "@/server/audit";
 import { getCurrentUser } from "@/server/auth";
-import { cancelBooking, canChange, createBooking, findBookingByToken, findEnrollmentWithRoom, SlotTakenError, type BookingRow } from "@/server/booking";
+import { cancelBooking, canChange, createBooking, findBookingByToken, findEnrollmentWithRoom, NoSessionsLeftError, SlotTakenError, type BookingRow } from "@/server/booking";
 import { getDb, schema } from "@/server/db/client";
 import { sendEmail } from "@/server/email";
 import { env } from "@/server/env";
@@ -14,6 +14,7 @@ import { fail, isBot, ok, parseForm, zChecked, zEmail, zLocale, zOptional, zText
 import { rateLimit } from "@/server/rate-limit";
 import { ipHash } from "@/server/request";
 import { formatInZone, isValidTimeZone } from "@/server/time";
+import { logError } from "@/server/log";
 
 const fill = (template: string, values: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
 const zZone = z.string().refine(isValidTimeZone, "required");
@@ -92,6 +93,8 @@ export async function bookConsultation(_prev: FormState, formData: FormData): Pr
   if ("error" in parsed) return parsed.error.fields?.slot || parsed.error.fields?.mentorId ? fail("slot_invalid", parsed.error.fields) : parsed.error;
   const d = parsed.data;
   if (d.bookerRole === "student" && d.studentAge !== "on") return fail("validation", { studentAge: "consent" });
+  // Grade 8 and below can include children under 13, whose details we must not collect from the child.
+  if (d.bookerRole === "student" && d.studentGrade === "8") return fail("parent_books", { studentGrade: "parent_books" });
   try {
     const ip = await ipHash();
     if (!(await rateLimit(`book:ip:${ip}`, 8, 3600)) || !(await rateLimit(`book:email:${d.email}`, 4, 86400))) return fail("rate");
@@ -133,7 +136,8 @@ export async function bookConsultation(_prev: FormState, formData: FormData): Pr
     return ok({ startsAt: booking.startsAt.toISOString(), mentor: mentor.name, token: manageToken, email: booking.email });
   } catch (err) {
     if (err instanceof SlotTakenError) return fail("slot_taken");
-    console.error("booking", err);
+    if (err instanceof NoSessionsLeftError) return fail("no_sessions");
+    logError("booking", err);
     return fail("generic");
   }
 }
@@ -169,14 +173,17 @@ export async function rescheduleBooking(_prev: FormState, formData: FormData): P
     const db = await getDb();
     // Release the old time and take the new one atomically: if the new slot is gone, nothing changes.
     next = await db.transaction(async (tx) => {
-      await tx.update(schema.bookings).set({ status: "cancelled", cancelledAt: new Date() }).where(eq(schema.bookings.id, old.id));
+      // Only a booking that is still confirmed can be moved; a parallel request that lost the race stops here.
+      const released = await tx.update(schema.bookings).set({ status: "cancelled", cancelledAt: new Date() }).where(and(eq(schema.bookings.id, old.id), eq(schema.bookings.status, "confirmed"))).returning({ id: schema.bookings.id });
+      if (!released.length) throw new SlotTakenError();
       const { id: _id, manageTokenHash: _h, endsAt: _e, status: _s, createdAt: _c, cancelledAt: _x, reminderSentAt: _r, ...rest } = old;
       void [_id, _h, _e, _s, _c, _x, _r];
       return createBooking({ ...rest, mentorId: mentor.id, startsAt: new Date(d.slot), timezone: d.timezone }, tx as unknown as Awaited<ReturnType<typeof getDb>>);
     });
   } catch (err) {
     if (err instanceof SlotTakenError) return fail("slot_taken");
-    console.error("reschedule", err);
+    if (err instanceof NoSessionsLeftError) return fail("no_sessions");
+    logError("reschedule", err);
     return fail("generic");
   }
   await audit({ action: "booking.rescheduled", entity: "booking", entityId: next.booking.id, meta: { from: old.id } });

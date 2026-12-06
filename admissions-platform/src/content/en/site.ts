@@ -68,7 +68,7 @@ export const site = {
     errorRate: "Too many attempts. Please wait a few minutes and try again.",
     errorValidation: "Please check the highlighted fields.",
     independent:
-      "Proxima is an independent company. It is not affiliated with, sponsored by or endorsed by Cornell University or any other college or university. University names are used only to describe where our mentors study and to present public data.",
+      "Proxima is an independent business. It is not affiliated with, sponsored by or endorsed by Cornell University or any other college or university. University names are used only to describe where our mentors study and to present public data.",
     noGuarantee: "No one can guarantee admission to any college, and we never do.",
   },
   preview: {

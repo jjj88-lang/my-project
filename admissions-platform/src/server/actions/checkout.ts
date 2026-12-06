@@ -13,6 +13,7 @@ import { fail, parseForm, zChecked, zLocale, type FormState } from "@/server/for
 import { fulfillOrder, getStripe, paymentMode } from "@/server/payments";
 import { rateLimit } from "@/server/rate-limit";
 import { ageOn } from "@/server/time";
+import { logError } from "@/server/log";
 
 const checkoutSchema = z.object({
   slug: z.string().max(60),
@@ -55,6 +56,7 @@ export async function createCheckout(_prev: FormState, formData: FormData): Prom
   }
 
   const mode = paymentMode();
+  if (mode === "closed") return fail("checkout_closed");
   let target: string;
   try {
     const [order] = await db
@@ -90,7 +92,7 @@ export async function createCheckout(_prev: FormState, formData: FormData): Prom
       target = session.url;
     }
   } catch (err) {
-    console.error("checkout", err);
+    logError("checkout", err);
     return fail("generic");
   }
   redirect(target);

@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull, lt } from "drizzle-orm";
 import { localeMeta, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { dueReminders } from "@/server/booking";
@@ -38,5 +38,11 @@ export async function GET(req: Request) {
     });
     sent += 1;
   }
+  // Housekeeping: nothing here is needed once it has expired.
+  const daysAgo = (n: number) => new Date(Date.now() - n * 86400_000);
+  await db.delete(schema.sessions).where(lt(schema.sessions.expiresAt, new Date()));
+  await db.delete(schema.authTokens).where(lt(schema.authTokens.expiresAt, daysAgo(30)));
+  await db.delete(schema.rateLimits).where(lt(schema.rateLimits.windowStart, daysAgo(2)));
+  await db.delete(schema.emailOutbox).where(lt(schema.emailOutbox.createdAt, daysAgo(90)));
   return Response.json({ due: due.length, sent });
 }

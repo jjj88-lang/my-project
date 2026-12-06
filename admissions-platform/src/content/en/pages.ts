@@ -2,7 +2,7 @@ import type { PageContent } from "../types";
 
 const about: PageContent = {
   metaTitle: "About us",
-  metaDescription: "Why three Cornell students started an admissions mentorship company, what we believe, and what we will never do.",
+  metaDescription: "Why three Cornell students started an admissions mentorship service, what we believe, and what we will never do.",
   eyebrow: "About",
   title: "The help we wished we'd had, built for the students coming next.",
   body: "Proxima was started in 2026 by three first-year Cornell students. The name is Latin for nearest: we think the most useful guide is often the person closest to where you are.",
@@ -107,9 +107,9 @@ const methodology: PageContent = {
       style: "columns",
       tone: "paper-2",
       items: [
-        { title: "Company channels only", body: "Sessions and messages happen on our platform and scheduled video calls, not on personal social media." },
+        { title: "Official channels only", body: "Sessions and messages happen on our platform and scheduled video calls, not on personal social media." },
         { title: "Parents in the loop", body: "For students under 18, a parent or guardian knows who the mentor is and when sessions happen." },
-        { title: "A way to raise concerns", body: "Any student or parent can report a concern to the founders directly, and we commit to respond within one business day." },
+        { title: "A way to raise concerns", body: "Any student or parent can report a concern to the founders directly. A concern about one founder goes to the other two. We aim to respond within one business day." },
       ],
     },
   ],
@@ -142,7 +142,7 @@ const how: PageContent = {
       tone: "paper-2",
       items: [
         { title: "Where", body: "Online, by video. All you need is a laptop and a quiet place." },
-        { title: "When", body: "Evenings and weekends, U.S. Eastern Time, with slots that work for Asia-Pacific mornings." },
+        { title: "When", body: "Each mentor lists their own open times, mostly evenings and weekends, U.S. Eastern Time. The booking page shows only times that are really open, in your time zone." },
         { title: "Who", body: "A founder, matched to the student's background and goals. You keep the same mentor." },
         { title: "Languages", body: "Sessions are in English. Korean is available with Brian. Our Chinese pages are for reading; sessions are not yet offered in Chinese." },
         { title: "Rescheduling", body: "Free with 24 hours' notice." },
@@ -165,7 +165,7 @@ const parents: PageContent = {
       title: "What you're getting.",
       style: "columns",
       items: [
-        { title: "Who", body: "Three current Cornell students who applied to college in 2025–26. Their verified scores, honors and results are on their profiles." },
+        { title: "Who", body: "Three current Cornell students who applied to college in 2025–26. Their scores, honors and results are on their profiles." },
         { title: "What", body: "One-to-one mentorship, test preparation and essay coaching, with written plans and reports." },
         { title: "How much", body: "Published on our pricing page. Single sessions, packages and programs; the first call is free." },
         { title: "How you'll know it's working", body: "A parent dashboard and a written report every month." },
@@ -181,7 +181,7 @@ const parents: PageContent = {
       paragraphs: [
         "What it gives you: mentors who navigated the current process themselves, with strong results, a year ago. We know how the Common App works today, what the current SAT and ACT are like, how supplements are really written, and how it feels to be seventeen and doing all of it at once. Students tend to open up to someone close to their own age, and that honesty is what makes mentoring work.",
         "What it doesn't give you: decades of client outcomes, inside knowledge of how any admissions office decides, or professional counseling credentials. We have read thousands fewer applications than a former admissions officer has. If that depth of experience is what your family needs, an established firm or an independent educational consultant may be the better choice.",
-        "Many families find that the right answer is a combination: a school counselor for official guidance, and a near-peer mentor for the week-to-week work of actually getting it done.",
+        "Often the right answer is a combination: a school counselor for official guidance, and a near-peer mentor for the week-to-week work of actually getting it done.",
       ],
     },
     {
@@ -216,7 +216,7 @@ const parents: PageContent = {
       style: "columns",
       items: [
         { title: "Minimal data", body: "We collect what we need to mentor well, and nothing else. No advertising trackers. We do not sell personal information." },
-        { title: "Under 13", body: "Children under 13 cannot create accounts. A parent contacts us and holds the account." },
+        { title: "Under 13", body: "Children under 13 cannot create accounts or send us their details. A parent contacts us instead." },
         { title: "Under 18", body: "A parent or guardian is the customer, agrees to the terms and is told who the mentor is." },
         { title: "Professional channels", body: "Mentors communicate through our platform and scheduled video calls." },
         { title: "Your rights", body: "Ask to see, correct or delete your family's data at any time from our privacy requests page." },
@@ -226,7 +226,7 @@ const parents: PageContent = {
     {
       kind: "faq",
       eyebrow: "Parent questions",
-      title: "Asked on almost every first call.",
+      title: "What parents should ask us.",
       tone: "paper-2",
       items: [
         { q: "My child's school has a counselor. Why would we need this?", a: "School counselors are essential and they submit official documents we never touch. But many are responsible for hundreds of students. We add time: an hour every week or two focused entirely on your child's plan and progress." },
@@ -234,7 +234,7 @@ const parents: PageContent = {
         { q: "Can I join the sessions?", a: "You're welcome on the first call and on review calls. Regular sessions work better one-to-one, and you'll see a summary of each." },
         { q: "What if my child doesn't get along with their mentor?", a: "Tell us. We'll switch mentors or refund unused sessions, without argument." },
         { q: "Do you help with financial aid?", a: "We help families understand the process, find each college's net price calculator and track deadlines. We don't complete financial aid forms or give financial or tax advice." },
-        { q: "You're all students. What happens during your exams?", a: "We publish our availability a term ahead and limit how many families we take so that sessions aren't squeezed. If a mentor must move a session, you'll get notice and a replacement time." },
+        { q: "You're all students. What happens during your exams?", a: "We plan to limit how many families each mentor takes so that sessions aren't squeezed, and to post availability well ahead of exam periods. If a mentor must move a session, you'll get notice and a choice between a new time and a refund for that session." },
       ],
     },
   ],
@@ -413,8 +413,8 @@ const faq = {
     {
       title: "About us",
       items: [
-        { q: "Who are the mentors?", a: "Right now, the three founders: Justin, Taiyo and Brian, all first-year students at Cornell University. Each profile lists verified scores, honors and experience." },
-        { q: "Are you affiliated with Cornell?", a: "No. We are students there. Proxima is an independent company and Cornell has no connection to it." },
+        { q: "Who are the mentors?", a: "Right now, the three founders: Justin, Taiyo and Brian, all first-year students at Cornell University. Each profile lists scores, honors and experience." },
+        { q: "Are you affiliated with Cornell?", a: "No. We are students there. Proxima is an independent business and Cornell has no connection to it." },
         { q: "Are you former admissions officers?", a: "No, and we won't imply it. We're near-peer mentors: students who recently and successfully went through the process ourselves." },
         { q: "Why are there no testimonials?", a: "Because we're new and haven't completed a full admissions cycle with clients. We'll publish reviews only when they're real, attributed with permission, and labeled with the service they relate to." },
       ],
@@ -422,7 +422,7 @@ const faq = {
     {
       title: "Services",
       items: [
-        { q: "Which grades do you work with?", a: "Grades 8 through 12, and gap-year applicants. Students under 13 need a parent to hold the account." },
+        { q: "Which grades do you work with?", a: "Grades 8 through 12, and gap-year applicants. Students under 13 cannot have accounts; a parent contacts us instead." },
         { q: "Do you guarantee admission or a score?", a: "No. Anyone who does is misleading you. We commit to the work and to honest advice." },
         { q: "Do you write essays?", a: "Never. We coach brainstorming, structure and revision. The student writes every word." },
         { q: "Can you help with only one thing?", a: "Yes. Book a single session, a test prep package or an essay package without committing to a program." },
@@ -436,7 +436,7 @@ const faq = {
         { q: "How do sessions happen?", a: "By video call, one-to-one, usually 60 minutes." },
         { q: "What time zone are you in?", a: "U.S. Eastern Time. The booking page shows every slot in your local time." },
         { q: "What if we need to reschedule?", a: "Reschedule free of charge up to 24 hours before the session." },
-        { q: "How do we communicate between sessions?", a: "Through messages in your account. We reply within two school days." },
+        { q: "How do we communicate between sessions?", a: "Through messages in your account. We reply within two business days." },
       ],
     },
     {

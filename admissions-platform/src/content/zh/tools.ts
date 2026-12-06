@@ -32,14 +32,14 @@ export const tools: DeepPartial<Dictionary["tools"]> = {
     cats: { academics: "学业", testing: "标化考试", activities: "课外活动", applications: "文书与申请", planning: "选校与费用" },
     progress: "已完成 {done}/{total}",
     nextTitle: "你接下来的三步",
-    nextEmpty: "这个年级的事项你全都勾选了。这很少见。预约一次通话，我们一起看看下一步是什么。",
+    nextEmpty: "这个年级的事项你全都勾选了。预约一次通话，我们一起看看下一步是什么。",
     allTitle: "全部事项",
     disclaimer: "完成所有事项并不能保证被任何学校录取，漏掉几项也不意味着没有机会。大学会完整地审阅每一份申请。",
     cta: "与创始人聊聊你的结果",
     items: {
       g9: [
         { id: "9-courses", cat: "academics", text: "我已经规划好到 12 年级为止打算修读的课程。", why: "课程难度是对照你学校所开设的课程来评判的，所以要尽早规划先后顺序。" },
-        { id: "9-habits", cat: "academics", text: "我有一套行之有效的学习习惯，成绩能反映出我的努力。", why: "9 年级的成绩是算数的，现在养成的习惯会一直延续下去。" },
+        { id: "9-habits", cat: "academics", text: "我有一套行之有效的学习习惯，成绩能反映出我的努力。", why: "大多数大学会在成绩单上看到 9 年级的成绩，现在养成的习惯会一直延续下去。" },
         { id: "9-teacher", cat: "academics", text: "至少有一位老师很了解我。", why: "推荐信来自长期建立起来的关系。" },
         { id: "9-try", cat: "activities", text: "我尝试过几种活动，想看看自己真正喜欢什么。", why: "现在的探索，让日后的深入成为可能。" },
         { id: "9-keep", cat: "activities", text: "我已经选定一两项明年继续坚持的活动。", why: "长期的投入比一长串清单更重要。" },
@@ -49,7 +49,7 @@ export const tools: DeepPartial<Dictionary["tools"]> = {
       ],
       g10: [
         { id: "10-rigor", cat: "academics", text: "我的课表有挑战性，但我能坚持下来。", why: "大学希望看到你挑战自己，而不是被压垮。" },
-        { id: "10-trend", cat: "academics", text: "我的成绩稳定或在进步。", why: "上升的趋势会得到正面的解读。" },
+        { id: "10-trend", cat: "academics", text: "我的成绩稳定或在进步。", why: "不少大学表示，他们不仅看平均成绩，也看成绩的走向。" },
         { id: "10-psat", cat: "testing", text: "我做过一次 SAT 或 ACT 模考，了解了自己的起点。", why: "有了基准分，才知道需要准备多少。" },
         { id: "10-choose", cat: "testing", text: "我已经决定主攻 SAT 还是 ACT。", why: "准备一种考试比准备两种高效得多。" },
         { id: "10-depth", cat: "activities", text: "我在至少一项活动中承担了更多责任。", why: "主动性和领导力来自长期的参与。" },

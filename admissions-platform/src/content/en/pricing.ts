@@ -25,7 +25,7 @@ export const pricing = {
     bestFor: "Best for",
     buy: "Get started",
     book: "Book your free call",
-    popular: "Most chosen",
+    popular: "Our suggestion",
     details: "Details",
     checkoutSoon: "Online checkout opens at launch. For now, book a free call and we'll set you up.",
   },
@@ -56,8 +56,8 @@ export const pricing = {
     },
     "test-prep-20": {
       name: "Test prep · Extended",
-      tagline: "Twenty sessions for a larger climb.",
-      bestFor: "Students starting further from their goal or preparing for both tests.",
+      tagline: "Twenty sessions, for when there is more ground to cover.",
+      bestFor: "Students starting further from their goal, or who want more time on each section.",
       includes: ["Everything in Standard", "Twenty 60-minute coaching sessions", "Five full practice tests reviewed", "Mid-program parent review call"],
     },
     "personal-statement": {
@@ -82,7 +82,7 @@ export const pricing = {
       name: "Monthly mentorship",
       tagline: "Two sessions a month and support in between.",
       bestFor: "Grades 9–11 building a strong foundation without a long commitment.",
-      includes: ["Two 60-minute sessions each month", "Shared roadmap and task list", "Message support, answered within two school days", "Monthly progress report for parents"],
+      includes: ["Two 60-minute sessions each month", "Shared roadmap and task list", "Message support, answered within two business days", "Monthly progress report for parents"],
     },
     "senior-year": {
       name: "Senior-year application program",
@@ -100,7 +100,7 @@ export const pricing = {
   compare: {
     eyebrow: "For context",
     title: "What others publish.",
-    body: "We think you should be able to compare. These are price points that other organizations publish themselves, or that an industry survey reports. Services differ in scope and in who delivers them, so this is context, not a like-for-like ranking.",
+    body: "We think you should be able to compare. These are price points we collected on the date shown, from what other organizations publish themselves or from an industry survey. Follow each link to check the current figure. Services differ in scope and in who delivers them, so this is context, not a like-for-like ranking.",
     colSource: "Published by",
     colPrice: "Price",
     retrieved: "Retrieved {date}. Prices change; follow each link for current figures.",
@@ -108,7 +108,7 @@ export const pricing = {
   policies: {
     title: "The fine print, in plain language.",
     items: [
-      { title: "Unused sessions are refundable", body: "If it isn't working, tell us. We refund sessions you haven't used, less any package discount already applied. Full terms are in our refund policy." },
+      { title: "Unused sessions are refundable", body: "If it isn't working, tell us. We refund the unused share of what you paid: the price divided by the number of sessions, for each session not yet used. Full terms are in our refund policy." },
       { title: "Reschedule with 24 hours' notice", body: "Life happens. Move a session up to 24 hours before it starts at no cost." },
       { title: "No automatic renewals", body: "Nothing renews on its own. You choose to continue each time." },
       { title: "A parent or guardian is the customer", body: "For students under 18, a parent or guardian makes the purchase and agrees to the terms." },
@@ -119,7 +119,7 @@ export const pricing = {
   faq: [
     { q: "Why are you so much less expensive than large firms?", a: "We have no office, no sales team and no layers of staff. You pay for a mentor's time and preparation, and little else. We're also newer and less experienced than established counselors, and our prices reflect that honestly." },
     { q: "Can we start small and upgrade?", a: "Yes. The price of a single session can be applied toward a package if you upgrade within 14 days." },
-    { q: "Do you offer financial help?", a: "We set aside a limited number of reduced-fee places each term for families for whom price is the barrier. Ask us on your first call." },
+    { q: "Do you offer financial help?", a: "We intend to offer a limited number of reduced-fee places for families for whom price is the barrier. The details are not set yet; ask us on your first call." },
     { q: "How do we pay?", a: "By card through our payment provider's secure checkout. We never see or store your card number." },
   ],
 };

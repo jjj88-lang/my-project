@@ -108,7 +108,7 @@ export const services = {
       boundary: "We can't advise on visas, immigration or finances. For those, use official government and university sources or a qualified professional.",
       faq: [
         { q: "Do you offer sessions in Chinese?", a: "Not yet. Our website is available in Chinese, but sessions are in English, or in Korean with Brian." },
-        { q: "Can you work around our time zone?", a: "Yes. We offer morning slots for East and Southeast Asia." },
+        { q: "Can you work around our time zone?", a: "Usually. Our evening hours in U.S. Eastern Time fall in the morning in East and Southeast Asia. The booking page shows open times in your time zone." },
       ],
     },
     "sat-prep": {
@@ -200,7 +200,7 @@ export const services = {
       includes: ["One or more 60-minute mock interviews", "Feedback on content, clarity and presence", "A short list of stories to draw on", "Questions to ask the interviewer"],
       process: [
         { title: "Prepare", body: "Identify four or five stories that show who you are." },
-        { title: "Practice", body: "A full mock interview, recorded if you'd like." },
+        { title: "Practice", body: "A full mock interview." },
         { title: "Review", body: "What worked, what to change, and one more round." },
       ],
       outcomes: ["Ready answers that don't sound rehearsed", "Less anxiety", "Good questions of your own"],

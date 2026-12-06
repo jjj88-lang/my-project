@@ -1,5 +1,6 @@
 import "server-only";
 import { getDb, schema } from "./db/client";
+import { logError } from "@/server/log";
 
 /** Record a security-relevant action. Never put secrets or essay text in `meta`. */
 export async function audit(entry: { actorId?: string | null; action: string; entity?: string; entityId?: string; meta?: Record<string, unknown>; ipHash?: string }) {
@@ -14,6 +15,6 @@ export async function audit(entry: { actorId?: string | null; action: string; en
       ipHash: entry.ipHash,
     });
   } catch (err) {
-    console.error("audit log failed", err);
+    logError("audit log failed", err);
   }
 }

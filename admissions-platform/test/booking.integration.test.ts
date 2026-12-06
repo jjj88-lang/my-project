@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { SlotTakenError, bookingIcs, canChange, cancelBooking, createBooking, dueReminders, findBookingByToken, getOpenSlots } from "@/server/booking";
 import { getDb, schema } from "@/server/db/client";
@@ -131,5 +131,28 @@ describe("session allowance (embedded Postgres)", () => {
     // A used session and a scheduled one together fill a two-session program.
     await db.update(schema.enrollments).set({ sessionsUsed: 1 }).where(eq(schema.enrollments.id, enrollment.id));
     expect(await findEnrollmentWithRoom(db, [student.id])).toBeNull();
+  });
+
+  it("lets only one of several simultaneous requests take the last session", async () => {
+    const { NoSessionsLeftError, SlotTakenError } = await import("@/server/booking");
+    const { makeUser } = await import("./helpers");
+    const db = await getDb();
+    const mentor = await makeMentorWithAvailability();
+    const parent = await makeUser("parent");
+    const student = await makeUser("student");
+    const [order] = await db.insert(schema.orders).values({ userId: parent.id, studentId: student.id, packageSlug: "single-session", amountCents: 9500, provider: "demo", status: "paid", termsVersion: "test", termsAcceptedAt: new Date() }).returning();
+    const [enrollment] = await db.insert(schema.enrollments).values({ orderId: order.id, studentId: student.id, packageSlug: "single-session", sessionsTotal: 1, sessionsUsed: 0 }).returning();
+    const open = (await getOpenSlots("session", { mentorIds: [mentor.id] }))[0].slots;
+    // Four different times, requested at once, against a one-session program.
+    const results = await Promise.allSettled([0, 4, 8, 12].map((i) => createBooking({ ...guest(mentor.id, new Date(open[i])), kind: "session", enrollmentId: enrollment.id, studentId: student.id })));
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    for (const r of results) if (r.status === "rejected") expect(r.reason instanceof NoSessionsLeftError || r.reason instanceof SlotTakenError).toBe(true);
+    const confirmed = await db.select().from(schema.bookings).where(and(eq(schema.bookings.enrollmentId, enrollment.id), eq(schema.bookings.status, "confirmed")));
+    expect(confirmed).toHaveLength(1);
+
+    // A cancelled or refunded program cannot be scheduled against at all.
+    await db.update(schema.bookings).set({ status: "cancelled" }).where(eq(schema.bookings.enrollmentId, enrollment.id));
+    await db.update(schema.enrollments).set({ status: "cancelled" }).where(eq(schema.enrollments.id, enrollment.id));
+    await expect(createBooking({ ...guest(mentor.id, new Date(open[16])), kind: "session", enrollmentId: enrollment.id, studentId: student.id })).rejects.toBeInstanceOf(NoSessionsLeftError);
   });
 });

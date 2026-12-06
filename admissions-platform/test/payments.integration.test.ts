@@ -76,34 +76,62 @@ describe("payment fulfilment (embedded Postgres)", () => {
     expect(await fulfillOrder(a.order.id, "late")).toBe(false);
     const b = await pendingOrder();
     await fulfillOrder(b.order.id, "test");
-    await handleStripeEvent({ id: `evt_ref_${b.order.id}`, type: "charge.refunded", data: { object: { metadata: { orderId: b.order.id } } } });
+    // A partial refund leaves the order and its sessions alone.
+    await handleStripeEvent({ id: `evt_part_${b.order.id}`, type: "charge.refunded", data: { object: { refunded: false, metadata: { orderId: b.order.id } } } });
+    expect((await db.select().from(schema.orders).where(eq(schema.orders.id, b.order.id)))[0].status).toBe("paid");
+    expect((await db.select().from(schema.enrollments).where(eq(schema.enrollments.orderId, b.order.id)))[0].status).toBe("active");
+    // A full refund ends both, so refunded sessions can no longer be scheduled.
+    await handleStripeEvent({ id: `evt_ref_${b.order.id}`, type: "charge.refunded", data: { object: { refunded: true, metadata: { orderId: b.order.id } } } });
     expect((await db.select().from(schema.orders).where(eq(schema.orders.id, b.order.id)))[0].status).toBe("refunded");
+    expect((await db.select().from(schema.enrollments).where(eq(schema.enrollments.orderId, b.order.id)))[0].status).toBe("cancelled");
+    const { findEnrollmentWithRoom } = await import("@/server/booking");
+    expect(await findEnrollmentWithRoom(db, [b.student.id])).toBeNull();
+  });
+
+  it("does not fulfil a payment for a different amount or a different checkout session", async () => {
+    const { handleStripeEvent } = await import("@/server/payments");
+    const db = await getDb();
+    const a = await pendingOrder();
+    await handleStripeEvent({ id: `evt_amt_${a.order.id}`, type: "checkout.session.completed", data: { object: { id: "cs_x", payment_status: "paid", amount_total: 100, currency: "usd", metadata: { orderId: a.order.id } } } });
+    expect((await db.select().from(schema.orders).where(eq(schema.orders.id, a.order.id)))[0].status).toBe("pending");
+    await db.update(schema.orders).set({ providerSessionId: `cs_real_${a.order.id}` }).where(eq(schema.orders.id, a.order.id));
+    await handleStripeEvent({ id: `evt_ses_${a.order.id}`, type: "checkout.session.completed", data: { object: { id: "cs_other", payment_status: "paid", amount_total: 54000, currency: "usd", metadata: { orderId: a.order.id } } } });
+    expect((await db.select().from(schema.orders).where(eq(schema.orders.id, a.order.id)))[0].status).toBe("pending");
+    await handleStripeEvent({ id: `evt_ok_${a.order.id}`, type: "checkout.session.completed", data: { object: { id: `cs_real_${a.order.id}`, payment_status: "paid", amount_total: 54000, currency: "usd", metadata: { orderId: a.order.id } } } });
+    expect((await db.select().from(schema.orders).where(eq(schema.orders.id, a.order.id)))[0].status).toBe("paid");
   });
 });
 
 describe("payment mode", () => {
-  const load = async () => (await import("@/server/payments")).paymentMode();
+  const mode = async (input: { key?: string; allowLive?: boolean; approved?: boolean; production?: boolean }) =>
+    (await import("@/server/payments")).resolvePaymentMode({ key: input.key, allowLive: input.allowLive ?? false, approved: input.approved ?? false, production: input.production ?? false });
 
-  it("is a labelled demo when no payment key is set", async () => {
-    vi.stubEnv("STRIPE_SECRET_KEY", "");
-    vi.resetModules();
-    expect(await load()).toBe("demo");
+  it("preview: a labelled demo with no key, Stripe test mode with a test key", async () => {
+    expect(await mode({})).toBe("demo");
+    expect(await mode({ key: "sk_test_123" })).toBe("stripe-test");
+    expect(await mode({ key: "rk_test_123" })).toBe("stripe-test");
   });
 
-  it("uses Stripe test mode with a test key", async () => {
-    vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_123");
-    vi.resetModules();
-    expect(await load()).toBe("stripe-test");
+  it("a live key is used only with the switch on AND approved prices, and never falls back to the demo", async () => {
+    expect(await mode({ key: "sk_live_123" })).toBe("closed");
+    expect(await mode({ key: "sk_live_123", allowLive: true })).toBe("closed");
+    expect(await mode({ key: "sk_live_123", approved: true })).toBe("closed");
+    expect(await mode({ key: "sk_live_123", allowLive: true, approved: true })).toBe("stripe-live");
   });
 
-  it("refuses a live key unless explicitly allowed AND prices are approved", async () => {
+  it("a public site never offers demo or test payments, which would give sessions away", async () => {
+    expect(await mode({ production: true })).toBe("closed");
+    expect(await mode({ production: true, key: "sk_test_123" })).toBe("closed");
+    expect(await mode({ production: true, key: "sk_test_123", allowLive: true, approved: true })).toBe("closed");
+    expect(await mode({ production: true, key: "sk_live_123" })).toBe("closed");
+    expect(await mode({ production: true, key: "sk_live_123", allowLive: true, approved: true })).toBe("stripe-live");
+  });
+
+  it("with today's settings (unapproved prices) a live key keeps checkout closed", async () => {
     vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_123");
-    vi.resetModules();
-    expect(await load()).toBe("demo");
-    // Even with the switch on, unapproved prices keep real payments off.
     vi.stubEnv("ALLOW_LIVE_PAYMENTS", "true");
     vi.resetModules();
-    expect(await load()).toBe("demo");
+    expect((await import("@/server/payments")).paymentMode()).toBe("closed");
   });
 });
 

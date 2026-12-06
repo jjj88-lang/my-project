@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { relationTo, visibleStudentIds } from "@/server/authz";
 import { hashPassword, keyedHash, newToken, sha256, verifyPassword } from "@/server/crypto";
@@ -132,3 +132,47 @@ describe("essay drafts (embedded Postgres)", () => {
     expect(data?.tasks?.map((t) => t.title)).toEqual(["still to do", "finished"]);
   });
 });
+
+describe("client address, stored email copies and error logs", () => {
+  it("takes the address our own proxy saw, not one the caller typed", async () => {
+    const { clientIp } = await import("@/server/request");
+    expect(clientIp("198.51.100.7", null)).toBe("198.51.100.7");
+    // The caller sends a forged first entry; the proxy appends the real one.
+    expect(clientIp("1.1.1.1, 198.51.100.7", null)).toBe("198.51.100.7");
+    expect(clientIp("1.1.1.1, 2.2.2.2, 198.51.100.7", null)).toBe("198.51.100.7");
+    // Two proxies in front (TRUSTED_PROXY_HOPS=2): the second from the right.
+    expect(clientIp("1.1.1.1, 198.51.100.7, 10.0.0.1", null, 2)).toBe("198.51.100.7");
+    expect(clientIp("198.51.100.7", null, 3)).toBe("198.51.100.7");
+    expect(clientIp(null, " 198.51.100.8 ")).toBe("198.51.100.8");
+    expect(clientIp(null, null)).toBe("unknown");
+    expect(clientIp(" , ", null)).toBe("unknown");
+  });
+
+  it("removes sign-in and reset links from the stored copy of an email", async () => {
+    const { redactTokens } = await import("@/server/email");
+    const token = newToken();
+    const text = `Hi Sam,\nReset your password: https://example.test/en/reset-password?token=${token}\nThanks`;
+    const stored = redactTokens(text);
+    expect(stored).not.toContain(token);
+    expect(stored).toContain("Hi Sam,");
+    expect(stored).toContain("https://example.test/en/reset-password?token=");
+  });
+
+  it("does not print query parameters when a database error is logged", async () => {
+    const { logError } = await import("@/server/log");
+    const seen: unknown[][] = [];
+    const spy = vi.spyOn(console, "error").mockImplementation((...args: unknown[]) => void seen.push(args));
+    const cause = Object.assign(new Error('duplicate key value violates unique constraint "users_email_uq"'), { code: "23505", constraint: "users_email_uq", detail: "Key (email)=(private@example.test) already exists." });
+    const err = Object.assign(new Error('Failed query: insert into "users" ("email","birth_date") values ($1,$2)\nparams: private@example.test,2010-04-02'), { cause });
+    logError("signup", err);
+    logError("other", new Error("plain failure"));
+    spy.mockRestore();
+    const printed = JSON.stringify(seen);
+    expect(printed).not.toContain("private@example.test");
+    expect(printed).not.toContain("2010-04-02");
+    expect(printed).toContain("users_email_uq");
+    expect(printed).toContain("23505");
+    expect(printed).toContain("plain failure");
+  });
+});
+

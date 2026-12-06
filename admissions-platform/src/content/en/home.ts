@@ -53,7 +53,7 @@ export const home = {
     title: "A mentor who is one step ahead, not twenty years away.",
     body: "We sat where your student is sitting, last year. We remember which advice helped, what we wish someone had told us, and how it actually felt. We turned that into a structured program with clear deliverables and honest reporting.",
     pillars: [
-      { title: "Recent", body: "We applied through today's Common App, today's testing rules and today's supplements. Nothing here is secondhand." },
+      { title: "Recent", body: "We applied through today's Common App, today's testing rules and today's supplements. Our experience is from the most recent cycle." },
       { title: "Personal", body: "You work directly with a founder. No hand-off to a junior associate after the sales call." },
       { title: "Accessible", body: "Every price is on the website. Start with one session or commit to a full program, whichever fits your family." },
       { title: "Accountable", body: "Written goals, a shared task list and a monthly progress report parents can actually read." },
@@ -174,7 +174,7 @@ export const home = {
       { title: "A written plan in the first two weeks", body: "Goals, priorities and a dated roadmap you can hold us to." },
       { title: "A monthly progress report", body: "Sessions held, work completed, what's next, and anything we need from you." },
       { title: "A parent dashboard", body: "Upcoming sessions, milestones and billing. Your child's private drafts stay private unless they choose to share." },
-      { title: "A direct line to a founder", body: "Questions answered within two business days, by the people who run the company." },
+      { title: "A direct line to a founder", body: "Questions answered within two business days, by the founders themselves." },
       { title: "Fair exit terms", body: "Unused sessions are refundable under a plain-language policy you can read before you pay." },
     ],
     cta: "Read the parent guide",
@@ -186,7 +186,7 @@ export const home = {
       rows: [
         { k: "Sessions held", v: "4 of 4" },
         { k: "Tasks completed", v: "9 of 11" },
-        { k: "Practice ACT", v: "29 → 31" },
+        { k: "Practice tests taken", v: "2" },
       ],
       doneTitle: "Completed this month",
       done: ["Second full practice ACT with error log", "First draft of college list (14 schools)", "Asked two teachers for recommendations"],
@@ -201,7 +201,7 @@ export const home = {
     title: "We're new. Here's what we can show you instead of testimonials.",
     body: "We haven't mentored a full admissions cycle of clients yet, so we have no client results to quote, and we won't borrow anyone else's. What we can offer is everything below, plus a free first conversation so you can judge us for yourself.",
     items: [
-      { title: "Our own results", body: "Each founder's scores, honors and admissions results are on their profile, taken from documents we can show you." },
+      { title: "Our own results", body: "Each founder's scores, honors and admissions results are on their profile, as that founder reported them." },
       { title: "Our methods", body: "The whole process is written down, including what we will and won't do." },
       { title: "Our tools", body: "The College Explorer, readiness check and timeline planner are free. Try them before you spend anything." },
       { title: "Our time", body: "A free 30-minute call with a founder. No pitch deck, no pressure." },
@@ -210,7 +210,7 @@ export const home = {
   },
   faq: {
     eyebrow: "Questions",
-    title: "Asked by nearly every family.",
+    title: "Questions worth asking.",
     cta: "All questions",
     items: [
       {
@@ -235,7 +235,7 @@ export const home = {
       },
       {
         q: "Are you part of Cornell University?",
-        a: "No. We are Cornell students running an independent company. Cornell does not sponsor, endorse or have any connection to Proxima.",
+        a: "No. We are Cornell students running an independent business. Cornell does not sponsor, endorse or have any connection to Proxima.",
       },
     ],
   },

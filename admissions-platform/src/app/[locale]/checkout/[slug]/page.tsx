@@ -56,7 +56,7 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_26rem]">
           <section aria-labelledby="pay" className="order-2 rounded-3xl border border-line bg-paper p-7 sm:p-9 lg:order-1">
             <h2 id="pay" className="text-xl font-semibold">
-              {user ? (blocked ? t.title : t.forStudent) : t.signInTitle}
+              {user ? (blocked || mode === "closed" ? t.title : t.forStudent) : t.signInTitle}
             </h2>
             {!user ? (
               <div className="mt-5">
@@ -69,6 +69,13 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
                     {dict.app.auth.createAccount}
                   </ButtonLink>
                 </div>
+              </div>
+            ) : mode === "closed" ? (
+              <div className="mt-5">
+                <p className="text-muted">{p.labels.checkoutSoon}</p>
+                <ButtonLink href={href(locale, "/book")} variant="dark" className="mt-6" arrow>
+                  {dict.site.nav.book}
+                </ButtonLink>
               </div>
             ) : blocked ? (
               <p role="alert" className="mt-5 rounded-xl border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ember-700">

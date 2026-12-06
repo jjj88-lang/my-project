@@ -38,9 +38,9 @@ const privacy: LegalDoc = {
         "Parents can see session summaries, task completion, logged scores, reports and billing. Essay drafts and private notes are visible to parents only if the student shares them. We will always tell a parent if we have a serious concern about a student's safety.",
       ],
     },
-    { heading: "Who we share it with", paragraphs: ["Only the service providers needed to run the platform, under contracts that limit their use of the data: website hosting, database hosting, payment processing and email delivery. The current list is available on request. We may disclose information if required by law or to protect someone's safety."] },
+    { heading: "Who we share it with", paragraphs: ["Only the service providers needed to run the platform, on terms that limit their use of the data: website hosting, database hosting, payment processing and email delivery. The current list is available on request. We may disclose information if required by law or to protect someone's safety."] },
     { heading: "Where it is stored", paragraphs: ["Our systems are hosted in the United States. If you use Proxima from another country, your information is transferred to and processed in the United States."] },
-    { heading: "How long we keep it", list: ["Account and student work: while the account is active, and deleted within 90 days of a verified deletion request.", "Booking requests from people who never become clients: 12 months.", "Payment records: as long as tax and accounting law requires.", "Security logs: 12 months."] },
+    { heading: "How long we keep it", list: ["Account and student work: while the account is active, and deleted from our live systems within 30 days of a confirmed deletion request. Copies in backups expire on the backup schedule.", "Booking requests from people who never become clients: 12 months.", "Payment records: as long as tax and accounting law requires.", "Security logs: 12 months."] },
     { heading: "Your choices and rights", paragraphs: ["You can ask to see, correct, export or delete your information at any time using the privacy requests page or by writing to us. A parent or guardian can make these requests for a child. Depending on where you live you may have additional rights under local law, including the right to complain to a regulator. We do not discriminate against anyone for exercising these rights."] },
     { heading: "Security", paragraphs: ["We use encrypted connections, hashed passwords, role-based access checks on every request and audit logs of sensitive actions. No system is perfectly secure; if a breach affects your information we will notify you as the law requires."] },
     { heading: "Changes", paragraphs: ["If we change this policy in a way that matters, we will tell account holders by email before the change takes effect."] },
@@ -83,8 +83,8 @@ const refunds: LegalDoc = {
     {
       heading: "Packages and programs",
       list: [
-        "Within 14 days of purchase and before the second session: a full refund, minus the single-session price for one session if it has taken place.",
-        "After that: we refund the amount paid, minus the sessions already used charged at the single-session price. This removes the package discount from the sessions you used; the refund is never less than zero.",
+        "Within 14 days of purchase and before the second session: a full refund, minus the per-session share for one session if it has taken place.",
+        "After that: we refund the unused share of what you paid. The per-session share is the amount paid divided by the number of sessions in the package; you are refunded that share for every session not yet used.",
         "Written work already delivered, such as a completed application review, is not refundable.",
       ],
     },
@@ -110,12 +110,13 @@ const disclaimer: LegalDoc = {
 
 const cookies: LegalDoc = {
   title: "Cookie policy",
-  summary: "We use two strictly necessary cookies and nothing else. No advertising, analytics or social-media cookies.",
+  summary: "We use three strictly necessary cookies and nothing else. No advertising, analytics or social-media cookies.",
   sections: [
     {
       heading: "Cookies we set",
       list: [
         "sid: keeps you signed in. Set only when you log in; removed when you sign out; expires after 30 days. It cannot be read by scripts.",
+        "signed_in: a marker that holds no personal information. It lets the page header show “Dashboard” instead of “Sign in”. Set and removed together with sid.",
         "locale: remembers the language you chose so the site opens in it next time. Expires after one year.",
       ],
     },
@@ -129,10 +130,10 @@ const accessibility: LegalDoc = {
   title: "Accessibility statement",
   summary: "We want this site to work for everyone. Our target is the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.",
   sections: [
-    { heading: "What we've done", list: ["Semantic headings, landmarks and labels throughout.", "Full keyboard access, with a visible focus indicator and a skip link.", "Color contrast checked against WCAG AA.", "Motion is reduced automatically when your device asks for it.", "Forms announce errors and never rely on color alone.", "Data tables and charts have text equivalents.", "The site works without JavaScript for reading content."] },
+    { heading: "What we've done", list: ["Semantic headings, landmarks and labels throughout.", "Full keyboard access, with a visible focus indicator and a skip link.", "Color contrast tested with automated tools against WCAG 2.2 AA.", "Motion is reduced automatically when your device asks for it.", "Forms announce errors and never rely on color alone.", "Data tables and charts have text equivalents.", "The site works without JavaScript for reading content."] },
     { heading: "Known limitations", list: ["The site has been tested with automated tools and by keyboard, but has not yet had a full audit with assistive technology by an independent specialist.", "Chinese and Korean translations are drafts awaiting review by fluent editors.", "Video sessions take place on third-party video software with its own accessibility features."] },
     { heading: "Tell us what's not working", paragraphs: ["If any part of the site is difficult to use, please tell us through the contact page. Say what you were trying to do and what technology you use. We aim to reply within two business days and to fix confirmed problems promptly."] },
-    { heading: "Accommodations", paragraphs: ["Tell us how we can make sessions work better for a student, whether that's captions, shorter sessions, written follow-ups or anything else. One of our founders ran a mentoring organization for students with ADHD and learning differences, and we take this seriously."] },
+    { heading: "Accommodations", paragraphs: ["Tell us how we can make sessions work better for a student, whether that's captions, shorter sessions, written follow-ups or anything else. One of our founders co-founded a mentoring organization for students with ADHD and learning differences, and we take this seriously."] },
   ],
 };
 

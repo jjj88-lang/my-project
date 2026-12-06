@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { and, eq, gt } from "drizzle-orm";
 import { getDb, schema } from "./db/client";
 import { newToken, sha256 } from "./crypto";
+import { env } from "./env";
 import { userAgent } from "./request";
 
 export const SESSION_COOKIE = "sid";
@@ -22,12 +23,12 @@ export async function createSession(userId: string): Promise<void> {
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production" && !process.env.INSECURE_COOKIES,
+    secure: env.isProd && !env.insecureCookies,
     path: "/",
     expires: expiresAt,
   });
   // A readable hint so the static site header can show "Dashboard" instead of "Sign in". Not a credential.
-  (await cookies()).set(SIGNED_IN_HINT, "1", { httpOnly: false, sameSite: "lax", secure: process.env.NODE_ENV === "production" && !process.env.INSECURE_COOKIES, path: "/", expires: expiresAt });
+  (await cookies()).set(SIGNED_IN_HINT, "1", { httpOnly: false, sameSite: "lax", secure: env.isProd && !env.insecureCookies, path: "/", expires: expiresAt });
 }
 
 export async function destroySession(): Promise<void> {

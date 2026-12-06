@@ -12,36 +12,14 @@ import { sendEmail } from "@/server/email";
 import { env } from "@/server/env";
 import { fail, isBot, ok, parseForm, zChecked, zEmail, zLocale, zText, type FormState } from "@/server/form";
 import { rateLimit } from "@/server/rate-limit";
-import { createFamilyInvite } from "@/server/invites";
+import { createFamilyInvite, inviteMatches, linkFamily, lookupInvite } from "@/server/invites";
 import { ipHash } from "@/server/request";
 import { ageOn, isValidTimeZone } from "@/server/time";
+import { logError } from "@/server/log";
 
 const fill = (template: string, values: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
 const zPassword = z.string().min(10, "password_short").max(200, "too_long");
 const zInvite = z.string().max(100).optional();
-
-/** Link a parent and a student when the signed-in user is the person the invitation was sent to. */
-async function acceptInvite(token: string | undefined, user: User): Promise<void> {
-  if (!token) return;
-  const db = await getDb();
-  const rows = await db
-    .select()
-    .from(schema.authTokens)
-    .where(and(eq(schema.authTokens.tokenHash, sha256(token)), eq(schema.authTokens.purpose, "family_invite"), isNull(schema.authTokens.usedAt), gt(schema.authTokens.expiresAt, new Date())))
-    .limit(1);
-  const invite = rows[0];
-  if (!invite || !invite.meta.inviterId || invite.meta.inviteeRole !== user.role || invite.email !== user.email) return;
-  const [parentId, studentId] = user.role === "parent" ? [user.id, invite.meta.inviterId] : [invite.meta.inviterId, user.id];
-  await db.insert(schema.familyLinks).values({ parentId, studentId }).onConflictDoNothing();
-  // Programs the parent bought before the student had an account now belong to the student.
-  const waiting = await db.select({ id: schema.orders.id }).from(schema.orders).where(and(eq(schema.orders.userId, parentId), isNull(schema.orders.studentId)));
-  for (const o of waiting) {
-    await db.update(schema.orders).set({ studentId }).where(eq(schema.orders.id, o.id));
-    await db.update(schema.enrollments).set({ studentId }).where(and(eq(schema.enrollments.orderId, o.id), isNull(schema.enrollments.studentId)));
-  }
-  await db.update(schema.authTokens).set({ usedAt: new Date() }).where(eq(schema.authTokens.id, invite.id));
-  await audit({ actorId: user.id, action: "family.linked", entity: "user", entityId: studentId, meta: { parentId } });
-}
 
 const signUpSchema = z.object({
   role: z.enum(["parent", "student"], { error: "required" }),
@@ -54,6 +32,8 @@ const signUpSchema = z.object({
   timezone: z.string().optional(),
   locale: zLocale,
   invite: zInvite,
+  /** Ticked on the form after the invitee has been shown who invited them. */
+  linkConsent: z.string().optional(),
 });
 
 export async function signUp(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -61,6 +41,11 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
   const parsed = parseForm(signUpSchema, formData);
   if ("error" in parsed) return parsed.error;
   const d = parsed.data;
+  // An invitation counts only if it is valid, was sent to this email for this role, and the person agreed to link.
+  const found = await lookupInvite(d.invite);
+  if (found && d.linkConsent !== "on") return fail("validation", { linkConsent: "consent" });
+  const invite = inviteMatches(found, { email: d.email, role: d.role }) ? found : null;
+  if (found && !invite) return fail("invite_mismatch", { email: "invite_mismatch" });
   let birthDate: string | undefined;
   let parentEmail: string | undefined;
   if (d.role === "student") {
@@ -70,7 +55,8 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
     // Under 13: stop here, before anything is stored.
     if (age < 13) return fail("under_13");
     birthDate = d.birthDate;
-    if (age < 18 && !d.invite) {
+    // A minor needs a guardian: either the parent who invited them, or a parent email we will invite.
+    if (age < 18 && !invite) {
       const pe = zEmail.safeParse(d.parentEmail);
       if (!pe.success) return fail("validation", { parentEmail: "parent_email" });
       if (pe.data === d.email) return fail("validation", { parentEmail: "parent_email_same" });
@@ -94,17 +80,17 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
       { userId: user.id, kind: "privacy", version: LEGAL_VERSION, ipHash: ip },
     ]);
     await audit({ actorId: user.id, action: "user.signup", entity: "user", entityId: user.id, meta: { role: d.role }, ipHash: ip });
-    await acceptInvite(d.invite, user);
+    if (invite) await linkFamily(invite, user, ip);
     if (parentEmail) await createFamilyInvite(user, parentEmail, "parent", d.locale);
     await createSession(user.id);
   } catch (err) {
-    console.error("signup", err);
+    logError("signup", err);
     return fail("generic");
   }
   redirect(`/${d.locale}/dashboard`);
 }
 
-const signInSchema = z.object({ email: zEmail, password: z.string().min(1, "required").max(200), locale: zLocale, invite: zInvite });
+const signInSchema = z.object({ email: zEmail, password: z.string().min(1, "required").max(200), locale: zLocale, invite: zInvite, linkConsent: z.string().optional() });
 
 export async function signIn(_prev: FormState, formData: FormData): Promise<FormState> {
   const parsed = parseForm(signInSchema, formData);
@@ -112,7 +98,9 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   const d = parsed.data;
   try {
     const ip = await ipHash();
-    if (!(await rateLimit(`login:ip:${ip}`, 20, 900)) || !(await rateLimit(`login:email:${d.email}`, 8, 900))) return fail("rate");
+    // Three windows: per address, per address-and-account (the usual guessing pattern), and a higher
+    // per-account ceiling, so one person hammering an email cannot easily lock its owner out.
+    if (!(await rateLimit(`login:ip:${ip}`, 20, 900)) || !(await rateLimit(`login:pair:${ip}:${d.email}`, 8, 900)) || !(await rateLimit(`login:email:${d.email}`, 40, 900))) return fail("rate");
     const db = await getDb();
     const rows = await db.select().from(schema.users).where(eq(schema.users.email, d.email)).limit(1);
     const user = rows[0];
@@ -122,10 +110,11 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
       return fail("invalid_login");
     }
     await createSession(user.id);
-    await acceptInvite(d.invite, user);
+    const found = await lookupInvite(d.invite);
+    if (inviteMatches(found, user) && d.linkConsent === "on") await linkFamily(found, user, ip);
     await audit({ actorId: user.id, action: "user.login", entity: "user", entityId: user.id, ipHash: ip });
   } catch (err) {
-    console.error("login", err);
+    logError("login", err);
     return fail("generic");
   }
   redirect(`/${d.locale}/dashboard`);
@@ -159,7 +148,7 @@ export async function requestPasswordReset(_prev: FormState, formData: FormData)
     }
     return ok();
   } catch (err) {
-    console.error("reset request", err);
+    logError("reset request", err);
     return fail("generic");
   }
 }
@@ -183,10 +172,12 @@ export async function resetPassword(_prev: FormState, formData: FormData): Promi
     if (!userId) return fail("token");
     await db.update(schema.users).set({ passwordHash: await hashPassword(d.password) }).where(eq(schema.users.id, userId));
     await revokeAllSessions(userId);
+    // Any other reset links issued to this person stop working too.
+    await db.update(schema.authTokens).set({ usedAt: new Date() }).where(and(eq(schema.authTokens.userId, userId), eq(schema.authTokens.purpose, "password_reset"), isNull(schema.authTokens.usedAt)));
     await audit({ actorId: userId, action: "user.password_reset", entity: "user", entityId: userId, ipHash: await ipHash() });
     return ok();
   } catch (err) {
-    console.error("reset", err);
+    logError("reset", err);
     return fail("generic");
   }
 }

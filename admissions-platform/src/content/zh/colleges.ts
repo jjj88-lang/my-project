@@ -75,7 +75,7 @@ export const colleges: DeepPartial<Dictionary["colleges"]> = {
     },
     policyNote: "标化政策近年来变化很快。现行要求和截止日期尚未经我们团队核实，所以请务必在该院校的官方招生网站上确认。",
     costTitle: "要花多少钱？",
-    costBody: "公布的就读总费用是未扣除任何助学金的全额价格。大多数家庭实际支付的更少。净价格是学生在扣除助学金和奖学金之后平均支付的金额。",
+    costBody: "公布的就读总费用是未扣除任何助学金的全额价格。不少家庭实际支付的更少。净价格是学生在扣除助学金和奖学金之后平均支付的金额。",
     tuition: "学杂费",
     tuitionIn: "学杂费（州内）",
     tuitionOut: "学杂费（州外）",

@@ -72,7 +72,7 @@ export const collegesContent = {
     },
     policyNote: "Testing policies have been changing quickly. Current requirements and deadlines have not yet been verified by our team, so always confirm them on the college's official admissions site.",
     costTitle: "What does it cost?",
-    costBody: "The published cost of attendance is the full price before any financial aid. Most families pay less. Net price is what students paid on average after grants and scholarships.",
+    costBody: "The published cost of attendance is the full price before any financial aid. Many families pay less. Net price is what students paid on average after grants and scholarships.",
     tuition: "Tuition and fees",
     tuitionIn: "Tuition and fees, in-state",
     tuitionOut: "Tuition and fees, out-of-state",
