@@ -6,11 +6,13 @@ Last updated: 2026-12-06
 
 | Locale | Route | Status | Coverage |
 | --- | --- | --- | --- |
-| English | `/en` | Source | 2,596 strings |
-| Simplified Chinese | `/zh` (`lang="zh-Hans"`) | **Machine draft, not yet reviewed by a fluent speaker** | 2,462 of 2,596 (94.8%) |
-| Korean | `/ko` | **Machine draft, not yet reviewed by a fluent speaker** | 2,462 of 2,596 (94.8%) |
+| English | `/en` | Source | 2,604 strings |
+| Simplified Chinese | `/zh` (`lang="zh-Hans"`) | **Machine draft, not yet reviewed by a fluent speaker** | 2,470 of 2,604 (94.9%) |
+| Korean | `/ko` | **Machine draft, not yet reviewed by a fluent speaker** | 2,470 of 2,604 (94.9%) |
 
 The 134 untranslated strings are the bodies of the legal documents (`legal.docs`). They are left in English on purpose: the English text is itself an unreviewed draft, and translating a contract before counsel has approved it would create two unreviewed versions that can disagree. Chinese and Korean visitors see a note that the English version governs.
+
+Two other things stay in English in every language: proper nouns (colleges, programs, honors), and the short descriptions of other companies' published prices on the pricing page, which quote English-language sources.
 
 The status lives in `translationStatus` in `src/i18n/config.ts`. While a locale is not `reviewed`, the footer says the translation is a draft. Change the value only after a fluent reviewer signs off.
 

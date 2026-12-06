@@ -55,6 +55,7 @@ export const colleges: DeepPartial<Dictionary["colleges"]> = {
       net: "平均净价格",
       grad: "毕业率",
       earnings: "收入中位数",
+      fall: "{year} 年秋季",
     },
     admissionsTitle: "录取有多难？",
     admissionsBody: "在 {year} 年秋季入学的这一届，{name} 共收到 {applied} 份申请，录取了 {admitted} 人。",

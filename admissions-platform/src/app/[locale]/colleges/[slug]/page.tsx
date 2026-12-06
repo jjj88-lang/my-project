@@ -90,8 +90,8 @@ export default async function CollegePage({ params }: Params) {
   const incomeMax = Math.max(...incomeRows.map((r) => r.value ?? 0), 1);
   const samePrice = c.cost.tuitionInState === c.cost.tuitionOutOfState;
   const key: [string, string | null, string][] = [
-    [d.key.admitRate, fmtPct(a.rate), `Fall ${admYear}`],
-    [d.key.applicants, fmtInt(a.applied), `Fall ${admYear}`],
+    [d.key.admitRate, fmtPct(a.rate), fmt(d.key.fall, { year: admYear })],
+    [d.key.applicants, fmtInt(a.applied), fmt(d.key.fall, { year: admYear })],
     [d.key.cost, fmtUsd(c.cost.costOfAttendance), dataLabels.costAcademicYear ?? ""],
     [d.key.net, fmtUsd(c.cost.avgNetPrice), String(dataLabels.netPriceYear ?? "")],
     [d.key.grad, fmtPct(c.outcomes.gradRate, 0), String(dataLabels.completionYear ?? "")],

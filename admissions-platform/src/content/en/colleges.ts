@@ -52,6 +52,7 @@ export const collegesContent = {
       net: "Average net price",
       grad: "Graduation rate",
       earnings: "Median earnings",
+      fall: "Fall {year}",
     },
     admissionsTitle: "How hard is it to get in?",
     admissionsBody: "For the entering class of fall {year}, {name} received {applied} applications and admitted {admitted}.",

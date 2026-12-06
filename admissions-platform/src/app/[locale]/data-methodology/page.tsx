@@ -1,5 +1,5 @@
 import { Blocks } from "@/components/site/Blocks";
-import { ButtonLink, PageHero, Section, SectionHead } from "@/components/ui/primitives";
+import { ButtonLink, PageHero, Section, SectionHead, fmt } from "@/components/ui/primitives";
 import { dataLabels, dataset } from "@/lib/colleges";
 import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
@@ -14,8 +14,8 @@ export default async function DataMethodologyPage({ params }: LocaleParams) {
   const { locale, dict } = await loadLocale(params);
   const t = dict.pages.dataMethodology;
   const years: [string, string][] = [
-    [dict.colleges.detail.key.admitRate, `Fall ${dataLabels.admissionsYear}`],
-    [dict.colleges.detail.scoresTitle, `Fall ${dataLabels.admissionsYear}`],
+    [dict.colleges.detail.key.admitRate, fmt(dict.colleges.detail.key.fall, { year: dataLabels.admissionsYear ?? "" })],
+    [dict.colleges.detail.scoresTitle, fmt(dict.colleges.detail.key.fall, { year: dataLabels.admissionsYear ?? "" })],
     [dict.colleges.detail.coa, `${dataLabels.costAcademicYear}`],
     [dict.colleges.detail.net, `${dataLabels.netPriceYear}`],
     [dict.colleges.detail.grad, `${dataLabels.completionYear}`],

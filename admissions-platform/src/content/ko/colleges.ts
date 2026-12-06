@@ -55,6 +55,7 @@ export const colleges: DeepPartial<Dictionary["colleges"]> = {
       net: "평균 순비용",
       grad: "졸업률",
       earnings: "중위 소득",
+      fall: "{year}년 가을",
     },
     admissionsTitle: "합격은 얼마나 어려운가요?",
     admissionsBody: "{year}년 가을 학기 입학생 선발에서 {name}에는 {applied}건의 지원서가 접수되었고, {admitted}명이 합격했습니다.",

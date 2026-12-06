@@ -27,7 +27,7 @@ export default async function ComparePage({ params, searchParams }: Params) {
     {
       title: t.sections.admissions,
       rows: [
-        [`${d.key.admitRate} · Fall ${dataLabels.admissionsYear}`, (c) => fmtPct(c.admissions.rate)],
+        [`${d.key.admitRate} · ${fmt(d.key.fall, { year: dataLabels.admissionsYear ?? "" })}`, (c) => fmtPct(c.admissions.rate)],
         [d.key.applicants, (c) => fmtInt(c.admissions.applied)],
         [t.satTotal, (c) => { const r = satTotalRange(c); return r ? `${r.lo}–${r.hi}` : null; }],
         [d.act, (c) => range(c.admissions.act25, c.admissions.act75)],
