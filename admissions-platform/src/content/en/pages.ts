@@ -426,7 +426,7 @@ const faq = {
         { q: "How do you help with essays?", a: "From the first idea to the final polish: brainstorming, structure and detailed feedback on every draft." },
         { q: "Can you help with only one thing?", a: "Yes. Book a single session, a test prep package or an essay package without committing to a program." },
         { q: "Do you work with international students?", a: "Yes. Brian applied from an international school with the IB Diploma and mentors in English and Korean." },
-        { q: "Do you help with the SAT and the ACT?", a: "Both. Two founders scored 35 and 36 on the ACT, and Taiyo has tutored both tests professionally. We don't have official SAT scores of our own to publish, and we say so." },
+        { q: "Do you help with the SAT and the ACT?", a: "Both. Taiyo and Brian each scored 1600 on the SAT, Justin and Taiyo each scored 36 on the ACT, and Taiyo has tutored both tests professionally." },
       ],
     },
     {

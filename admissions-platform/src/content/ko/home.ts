@@ -11,7 +11,7 @@ export const home: DeepPartial<Dictionary["home"]> = {
     secondary: "서비스 살펴보기",
     reassurance: "30분 무료 상담 또는 체험 수업. 카드 정보는 필요 없습니다.",
     facts: [
-      { k: "저희의 점수", v: "ACT 36 · ACT 35 · IB 43/45" },
+      { k: "저희의 점수", v: "SAT 1600 · ACT 36" },
       { k: "지원한 시즌", v: "2025–26" },
       { k: "사용 언어", v: "English · 中文 · 한국어" },
     ],
@@ -79,8 +79,8 @@ export const home: DeepPartial<Dictionary["home"]> = {
     details: "자세히 보기",
     items: [
       { slug: "admissions-mentorship", name: "입시 멘토링", body: "과목 선택부터 제출 버튼을 누르는 순간까지 이어지는 1:1 플래닝." },
-      { slug: "sat-prep", name: "SAT 준비", body: "진단, 약점을 중심으로 짠 학습 계획, 그리고 매주 이루어지는 점검." },
-      { slug: "act-prep", name: "ACT 준비", body: "35점과 36점을 받은 멘토들의 코칭. 현행 ACT 형식에 맞췄습니다." },
+      { slug: "sat-prep", name: "SAT 준비", body: "진단, 약점을 중심으로 짠 학습 계획, 그리고 매주 이루어지는 점검. 창업자 중에는 직접 1600점을 받은 멘토가 있습니다." },
+      { slug: "act-prep", name: "ACT 준비", body: "직접 36점을 받은 멘토들의 코칭. 현행 ACT 형식에 맞췄습니다." },
       { slug: "essay-coaching", name: "에세이 코칭", body: "이야기를 찾고, 구조를 잡고, 한 줄 한 줄 다듬는 과정을 멘토가 함께합니다." },
       { slug: "extracurricular-strategy", name: "활동 및 리더십", body: "진짜 관심사를 눈에 보이는 성과가 있는 꾸준한 활동으로 발전시킵니다." },
       { slug: "research-guidance", name: "연구 활동 가이드", body: "제대로 된 연구 경험을 찾는 방법과 올바르게 연락하는 방법." },

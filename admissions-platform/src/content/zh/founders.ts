@@ -35,9 +35,9 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       school: "Washburn Rural High School，2026 届",
       cornell: "生物科学专业，农业与生命科学学院，2030 届",
       headline: "从堪萨斯州的一所公立高中走到这里，整个申请流程都是自己摸索出来的。",
-      short: "ACT 35 分。全美十名 GE-Reagan Foundation Scholar 之一。高中时以第一作者发表研究论文。",
+      short: "ACT 36 分。全美十名 GE-Reagan Foundation Scholar 之一。高中时以第一作者发表研究论文。",
       facts: [
-        "ACT 35 分",
+        "ACT 36 分",
         "GE-Reagan Foundation Scholar，全美入选的 10 人之一",
         "Cornell Tradition Fellow · Biology Scholars Program",
         "Journal of Student Research 论文第一作者（2024 年）",
@@ -45,7 +45,7 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       ],
       bio: [
         "Justin 在堪萨斯州托皮卡长大，毕业于 Washburn Rural High School，一所大型公立高中。他从中西部申请，远离那些每年把几十名学生送进录取竞争激烈的大学的高中，整个流程基本上是边做边学：该考哪些考试，附近没有大学实验室时怎样找到科研机会，奖学金评审委员会真正看重的是什么。",
-        "他的 ACT 成绩是 35 分。他独立设计并发表了一项经济学研究：通过调查托皮卡的餐馆老板，衡量新冠疫情前后成本上涨在多大程度上传导到了菜单价格；这篇论文发表在 Journal of Student Research 上，Justin 是第一作者。他在当地医院的围手术期科室做了四年志愿者。他还联合创办了 Future Frame，这个辅导组织后来发展到 31 名导师，为 500 多名有 ADHD（注意缺陷多动障碍）、学习障碍和执行功能困难的学生提供支持。",
+        "他的 ACT 成绩是 36 分。他独立设计并发表了一项经济学研究：通过调查托皮卡的餐馆老板，衡量新冠疫情前后成本上涨在多大程度上传导到了菜单价格；这篇论文发表在 Journal of Student Research 上，Justin 是第一作者。他在当地医院的围手术期科室做了四年志愿者。他还联合创办了 Future Frame，这个辅导组织后来发展到 31 名导师，为 500 多名有 ADHD（注意缺陷多动障碍）、学习障碍和执行功能困难的学生提供支持。",
         "他入选 GE-Reagan Foundation Scholar，是从全美约 13,000 名申请者中选出的十名学生之一。从 2021 年起，他还一直在一家日本料理店工作，先后做过服务员、铁板烧厨师和寿司厨师，期间培训过 40 多名新员工。",
         "在康奈尔大学，他就读生物科学专业，是 Cornell Tradition Fellow，也是 Biology Scholars Program 的成员，并继续研究 AI 工具在临床决策支持中的可靠性。",
       ],
@@ -66,8 +66,9 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       school: "Hunter College High School，2026 届",
       cornell: "环境与可持续发展专业，农业与生命科学学院，2030 届",
       headline: "毕业于纽约市竞争最激烈的公立学校之一，还辅导过这所学校的入学考试。",
-      short: "ACT 36 分。曾在纽约一家备考机构辅导 SAT 和 ACT。高中期间做了两年实验室研究。",
+      short: "SAT 1600 分，ACT 36 分。曾在纽约一家备考机构辅导 SAT 和 ACT。高中期间做了两年实验室研究。",
       facts: [
+        "SAT 1600 分",
         "ACT 36 分",
         "在 Kweller Prep 辅导 SAT、ACT 和 Hunter 入学考试（2026 年）",
         "Urban Barcoding Research Program，36 名入选者之一",
@@ -76,7 +77,7 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       ],
       bio: [
         "Taiyo 在纽约市长大，就读于 Hunter College High School。这是一所择优录取的公立学校，几乎人人都志向高远，让人觉得几乎不可能脱颖而出。他了解这类学校特有的压力：优异的成绩只是底线，真正的问题是，其余的时间你用来做什么。",
-        "他在 ACT 中取得 36 分满分。毕业后的那个暑假，他在纽约的辅导机构 Kweller Prep 辅导 SAT、ACT 和 Hunter 入学考试。他既当过考生，也当过辅导老师，从两个角度都了解标化考试。",
+        "他在 SAT 中取得 1600 分满分，在 ACT 中取得 36 分满分。毕业后的那个暑假，他在纽约的辅导机构 Kweller Prep 辅导 SAT、ACT 和 Hunter 入学考试。他既当过考生，也当过辅导老师，从两个角度都了解标化考试。",
         "他很早就开始做科研。他是入选 Urban Barcoding Research Program 的 36 名学生之一，在项目中完成了 100 多个小时的独立 DNA 条形码研究，并在项目的研讨会上作了报告。此后两年，他在拉瓜迪亚社区学院（LaGuardia Community College）担任实验室实习生，研究下水道溢流如何影响 Newtown Creek 中塑料垃圾上定殖细菌的抗生素耐药性。",
         "他还担任过学校园艺社（Horticultural Society）的财务和秘书、攀岩社副社长，同时是一名竞技击剑运动员：2022 年和 2023 年 PSAL 男子 A 组冠军，并入选 USA Fencing All-Academic First Team。在康奈尔大学，他就读环境与可持续发展专业。",
       ],
@@ -97,8 +98,9 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       school: "Jakarta Intercultural School，IB 文凭课程，2026 届",
       cornell: "营养科学专业，农业与生命科学学院，2030 届",
       headline: "从印度尼西亚的一所国际学校，凭 IB 文凭申请美国大学。",
-      short: "IB 43/45。英国化学奥林匹克（UK Chemistry Olympiad）银奖。在韩国两家生物科技公司做过科研实习。",
+      short: "SAT 1600 分。IB 43/45。英国化学奥林匹克（UK Chemistry Olympiad）银奖。在韩国两家生物科技公司做过科研实习。",
       facts: [
+        "SAT 1600 分",
         "IB 文凭 43/45，数学 HL 和化学 HL 均为 7 分",
         "英国化学奥林匹克（UK Chemistry Olympiad）银奖（2026 年）",
         "在韩国两家生物科技公司担任科研实习生",
@@ -106,7 +108,7 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
         "会说韩语、英语和德语",
       ],
       bio: [
-        "Brian 从印度尼西亚的 Jakarta Intercultural School 申请美国大学，IB 文凭成绩为 43 分（满分 45 分）。他清楚从另一种教育体系、另一个时区申请美国大学是什么感受：怎样向美国的招生官呈现 IB 课程，弄清哪些考试是真正需要的，以及在身边大多数人都习惯凭考试升学的环境里，理解什么是综合评审。",
+        "Brian 从印度尼西亚的 Jakarta Intercultural School 申请美国大学，IB 文凭成绩为 43 分（满分 45 分），SAT 成绩为 1600 分。他清楚从另一种教育体系、另一个时区申请美国大学是什么感受：怎样向美国的招生官呈现 IB 课程，弄清哪些考试是真正需要的，以及在身边大多数人都习惯凭考试升学的环境里，理解什么是综合评审。",
         "他的兴趣在化学与健康的交汇处。他在首尔的 Gene 1:1 完成了科研实习，他调配的一款益生菌饮品被选入该公司的产品线；他还在水原的 HEM Pharma 实习，参与微生物组样本的相关工作。他是一篇关于饮食与肠–脑轴的综述的主要作者，该文被所在学校的 Sigma Xi 分会选中发表；他获得了英国化学奥林匹克银奖，并且是学校 2026 届数学学术奖（Mathematics Academic Award）的唯一获得者。",
         "他也为别人做实事。他创办了 D-Free，与 MedSAR Rwanda 合作开展腹泻疾病预防，惠及 Gisagara 区的 500 多名居民；还创办了 Reminart，为京畿道失智照护机构的住户带去音乐活动。在雅加达，他每月为患有阿尔茨海默病的长者组织活动。",
         "在康奈尔大学，他就读营养科学专业。他用英语和韩语辅导。",

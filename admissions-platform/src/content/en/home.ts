@@ -8,7 +8,7 @@ export const home = {
     secondary: "Explore our services",
     reassurance: "A complimentary 30-minute call or trial lesson. No card needed.",
     facts: [
-      { k: "Our own scores", v: "ACT 36 · ACT 35 · IB 43/45" },
+      { k: "Our own scores", v: "SAT 1600 · ACT 36" },
       { k: "We applied in", v: "2025–26" },
       { k: "We work in", v: "English · 中文 · 한국어" },
     ],
@@ -76,8 +76,8 @@ export const home = {
     details: "See the full details",
     items: [
       { slug: "admissions-mentorship", name: "Admissions mentorship", body: "Ongoing one-to-one planning from course selection to the submit button." },
-      { slug: "sat-prep", name: "SAT preparation", body: "A diagnostic, a study plan built around your weak spots, and weekly accountability." },
-      { slug: "act-prep", name: "ACT preparation", body: "Coaching from mentors who scored 35 and 36, updated for the current ACT format." },
+      { slug: "sat-prep", name: "SAT preparation", body: "A diagnostic, a study plan built around your weak spots, and weekly accountability, with founders who scored 1600 themselves." },
+      { slug: "act-prep", name: "ACT preparation", body: "Coaching from mentors who scored a 36 themselves, updated for the current ACT format." },
       { slug: "essay-coaching", name: "Essay coaching", body: "Find the story, shape the draft and polish every line, with a mentor beside you." },
       { slug: "extracurricular-strategy", name: "Activities & leadership", body: "Turn real interests into sustained commitments with visible impact." },
       { slug: "research-guidance", name: "Research guidance", body: "How to find legitimate research experience and reach out the right way." },

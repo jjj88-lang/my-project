@@ -25,6 +25,7 @@ The site is a working preview. It is **not ready for the public.** Nothing below
 ## 3. Founder sign-off on what the site says (blockers)
 
 - [ ] **Each founder reads their own profile** and confirms every fact, score, honor, number and date. Remove anything they would not say in front of an admissions officer.
+- [ ] Each founder checks their published test score against the official score report (Justin ACT 36; Taiyo SAT 1600 and ACT 36; Brian SAT 1600 and IB 43/45) and says whether any of them is a superscore.
 - [ ] Brian supplies a photo and his list of admissions results, or confirms the profile should stay as it is.
 - [ ] Confirm that publishing ACT and IB scores and named honors is still what each founder wants. GPA and class rank are deliberately not shown.
 - [ ] **Prices.** Approve, change or remove every price in `src/data/pricing.ts`, then set `pricingStatus.approved = true`. Until then the site labels them as proposed and live payments stay off.

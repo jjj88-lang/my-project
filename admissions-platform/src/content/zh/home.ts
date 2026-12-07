@@ -11,7 +11,7 @@ export const home: DeepPartial<Dictionary["home"]> = {
     secondary: "了解我们的服务",
     reassurance: "免费的 30 分钟规划通话或试听课。无需绑定银行卡。",
     facts: [
-      { k: "我们自己的成绩", v: "ACT 36 · ACT 35 · IB 43/45" },
+      { k: "我们自己的成绩", v: "SAT 1600 · ACT 36" },
       { k: "我们的申请季", v: "2025–26" },
       { k: "授课语言", v: "English · 中文 · 한국어" },
     ],
@@ -79,8 +79,8 @@ export const home: DeepPartial<Dictionary["home"]> = {
     details: "查看完整介绍",
     items: [
       { slug: "admissions-mentorship", name: "升学辅导", body: "从选课到点击提交，全程一对一规划。" },
-      { slug: "sat-prep", name: "SAT 备考", body: "一次诊断测试、一份针对薄弱环节的学习计划，加上每周跟进。" },
-      { slug: "act-prep", name: "ACT 备考", body: "由考出 35 分和 36 分的导师辅导，内容已按现行 ACT 考试形式更新。" },
+      { slug: "sat-prep", name: "SAT 备考", body: "一次诊断测试、一份针对薄弱环节的学习计划，加上每周跟进。创始人中有人自己考出了 1600 分。" },
+      { slug: "act-prep", name: "ACT 备考", body: "由自己考出 36 分的导师辅导，内容已按现行 ACT 考试形式更新。" },
       { slug: "essay-coaching", name: "文书辅导", body: "找到故事，搭好结构，逐句打磨，全程有导师陪伴。" },
       { slug: "extracurricular-strategy", name: "课外活动与领导力", body: "把真实的兴趣变成长期的投入，做出看得见的影响。" },
       { slug: "research-guidance", name: "科研指导", body: "如何找到正规的科研机会，并以恰当的方式主动联系。" },

@@ -32,9 +32,9 @@ export const foundersContent = {
       school: "Washburn Rural High School, Class of 2026",
       cornell: "Biological Sciences, College of Agriculture and Life Sciences, Class of 2030",
       headline: "Got here from a public high school in Kansas, by working out the process himself.",
-      short: "ACT 35. One of ten GE-Reagan Foundation Scholars nationally. First-author research paper in high school.",
+      short: "ACT 36. One of ten GE-Reagan Foundation Scholars nationally. First-author research paper in high school.",
       facts: [
-        "ACT 35",
+        "ACT 36",
         "GE-Reagan Foundation Scholar, 1 of 10 selected nationally",
         "Cornell Tradition Fellow · Biology Scholars Program",
         "First author, Journal of Student Research (2024)",
@@ -42,7 +42,7 @@ export const foundersContent = {
       ],
       bio: [
         "Justin grew up in Topeka, Kansas, and graduated from Washburn Rural High School, a large public high school. Applying from the Midwest, a long way from the schools that send dozens of students to selective colleges every year, he learned the process largely by doing it: which tests to take, how to find research without a university lab down the road, what a scholarship committee is actually looking for.",
-        "He scored a 35 on the ACT. He designed and published an independent economics study, surveying Topeka restaurant owners to measure how rising costs passed through to menu prices before and after COVID-19; it appeared in the Journal of Student Research with Justin as first author. He volunteered for four years in the perioperative unit of his local hospital. And he co-founded Future Frame, a mentoring organization that grew to 31 mentors supporting more than 500 students with ADHD, learning disabilities and executive-function challenges.",
+        "He scored a 36 on the ACT. He designed and published an independent economics study, surveying Topeka restaurant owners to measure how rising costs passed through to menu prices before and after COVID-19; it appeared in the Journal of Student Research with Justin as first author. He volunteered for four years in the perioperative unit of his local hospital. And he co-founded Future Frame, a mentoring organization that grew to 31 mentors supporting more than 500 students with ADHD, learning disabilities and executive-function challenges.",
         "He was named a GE-Reagan Foundation Scholar, one of ten students chosen nationally from roughly 13,000 applicants. He has also worked at a Japanese restaurant since 2021, as a server, a hibachi chef and a sushi chef, and trained more than 40 new hires along the way.",
         "At Cornell he studies Biological Sciences as a Cornell Tradition Fellow and a member of the Biology Scholars Program, and continues research on the reliability of AI tools for clinical decision support.",
       ],
@@ -63,8 +63,9 @@ export const foundersContent = {
       school: "Hunter College High School, Class of 2026",
       cornell: "Environment and Sustainability, College of Agriculture and Life Sciences, Class of 2030",
       headline: "Came through one of New York City's most competitive public schools, and tutored its entrance exam.",
-      short: "ACT 36. Tutored the SAT and ACT at a New York test-prep company. Two years of lab research in high school.",
+      short: "SAT 1600 and ACT 36. Tutored the SAT and ACT at a New York test-prep company. Two years of lab research in high school.",
       facts: [
+        "SAT 1600",
         "ACT 36",
         "Tutor for the SAT, ACT and Hunter admissions test at Kweller Prep (2026)",
         "Urban Barcoding Research Program, 1 of 36 selected",
@@ -73,7 +74,7 @@ export const foundersContent = {
       ],
       bio: [
         "Taiyo grew up in New York City and attended Hunter College High School, a selective public school where nearly everyone is aiming high and it can feel impossible to stand out. He knows the particular pressure of a school like that: strong grades are the baseline, and the question is what you do with the rest of your time.",
-        "He scored a perfect 36 on the ACT, and after graduating he spent the summer tutoring the SAT, the ACT and the Hunter admissions test at Kweller Prep, a New York tutoring company. He understands standardized tests from both sides of the table.",
+        "He scored a perfect 1600 on the SAT and a perfect 36 on the ACT, and after graduating he spent the summer tutoring the SAT, the ACT and the Hunter admissions test at Kweller Prep, a New York tutoring company. He understands standardized tests from both sides of the table.",
         "His research started early. He was one of 36 students selected for the Urban Barcoding Research Program, where he completed more than 100 hours of independent DNA barcoding research and presented at its symposium. He then spent two years as a lab intern at LaGuardia Community College, studying how sewer overflows affect antibiotic resistance in the bacteria that colonize plastic debris in Newtown Creek.",
         "He was also treasurer and secretary of his school's Horticultural Society, vice president of the climbing club, and a competitive fencer: PSAL Boys A Division champion in 2022 and 2023, and USA Fencing All-Academic First Team. At Cornell he studies Environment and Sustainability.",
       ],
@@ -94,8 +95,9 @@ export const foundersContent = {
       school: "Jakarta Intercultural School, IB Diploma, Class of 2026",
       cornell: "Nutritional Sciences, College of Agriculture and Life Sciences, Class of 2030",
       headline: "Applied to U.S. universities from an international school in Indonesia, with the IB Diploma.",
-      short: "IB 43/45. UK Chemistry Olympiad Silver. Research internships at two biotech companies in Korea.",
+      short: "SAT 1600. IB 43/45. UK Chemistry Olympiad Silver. Research internships at two biotech companies in Korea.",
       facts: [
+        "SAT 1600",
         "IB Diploma 43/45, with 7s in HL Mathematics and HL Chemistry",
         "UK Chemistry Olympiad, Silver Award (2026)",
         "Research intern at two biotech companies in South Korea",
@@ -103,7 +105,7 @@ export const foundersContent = {
         "Speaks Korean, English and German",
       ],
       bio: [
-        "Brian applied to American universities from Jakarta Intercultural School in Indonesia, where he earned an IB Diploma score of 43 out of 45. He knows what it's like to apply to the U.S. from another system and another time zone: presenting IB coursework to American readers, sorting out which tests are really needed, and making sense of holistic admissions when most people around you grew up with exam-based entry.",
+        "Brian applied to American universities from Jakarta Intercultural School in Indonesia, where he earned an IB Diploma score of 43 out of 45 and scored 1600 on the SAT. He knows what it's like to apply to the U.S. from another system and another time zone: presenting IB coursework to American readers, sorting out which tests are really needed, and making sense of holistic admissions when most people around you grew up with exam-based entry.",
         "His interests sit where chemistry meets health. He completed research internships at Gene 1:1 in Seoul, where a probiotic drink he formulated was selected for the company's product line, and at HEM Pharma in Suwon, working with microbiome samples. He was lead author of a review on diet and the gut–brain axis selected for publication by his school's Sigma Xi chapter, earned a Silver Award in the UK Chemistry Olympiad, and received his school's Mathematics Academic Award as its sole recipient in the Class of 2026.",
         "He also builds things for other people. He founded D-Free, which worked with MedSAR Rwanda on diarrheal disease prevention and reached more than 500 residents of Gisagara District, and Reminart, which brought music sessions to memory-care residents in Gyeonggi Province. In Jakarta he led monthly programs for seniors with Alzheimer's disease.",
         "At Cornell he studies Nutritional Sciences. He mentors in English and Korean.",

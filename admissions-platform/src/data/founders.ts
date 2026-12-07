@@ -4,6 +4,10 @@
  * Public display rules (confirmed by the founders, Dec 2026): test scores and
  * named honors are shown; GPA and class rank are not.
  *
+ * Scores: on 7 December 2026 a founder reported ACT 36 for Justin and SAT 1600 for Taiyo
+ * and for Brian. Taiyo's ACT 36 and Brian's IB 43/45 come from their résumés and stay on
+ * their profiles. All scores are self-reported; none was checked against a score report.
+ *
  * Contact details: on 6 December 2026 the founders asked for these phone numbers and
  * email addresses to be published on the site. Nothing else from a résumé goes here.
  */
@@ -33,7 +37,7 @@ export const founders: FounderRecord[] = [
     initials: "JJ",
     photo: "/images/founders/justin-jeon.jpg",
     photoPosition: "50% 20%",
-    score: { label: "ACT", value: "35" },
+    score: { label: "ACT", value: "36" },
     admitted: ["Cornell", "UCLA", "UC Berkeley", "Case Western Reserve", "UW–Madison"],
     origin: { city: "Topeka, Kansas", lat: 39.05, lon: -95.68 },
     contact: { phone: "785-409-0871", tel: "+17854090871", email: "jjj88@cornell.edu" },
@@ -45,7 +49,7 @@ export const founders: FounderRecord[] = [
     initials: "TP",
     photo: "/images/founders/taiyo-perlman.jpg",
     photoPosition: "50% 25%",
-    score: { label: "ACT", value: "36" },
+    score: { label: "SAT", value: "1600" },
     admitted: ["Cornell", "Georgia Tech", "Michigan", "UNC–Chapel Hill"],
     origin: { city: "New York City", lat: 40.71, lon: -74.01 },
     contact: { phone: "203-561-1039", tel: "+12035611039", email: "tdp46@cornell.edu" },
@@ -56,7 +60,7 @@ export const founders: FounderRecord[] = [
     firstName: "Brian",
     initials: "BL",
     photo: null,
-    score: { label: "IB", value: "43/45" },
+    score: { label: "SAT", value: "1600" },
     // Only Cornell has been confirmed so far; add the rest once Brian supplies them.
     admitted: ["Cornell"],
     origin: { city: "Jakarta, Indonesia", lat: -6.21, lon: 106.85 },

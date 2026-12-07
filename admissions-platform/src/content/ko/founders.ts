@@ -35,9 +35,9 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       school: "Washburn Rural High School, 2026년 졸업",
       cornell: "생명과학(Biological Sciences) 전공, 농업생명과학대학(College of Agriculture and Life Sciences), 2030년 졸업 예정",
       headline: "캔자스의 공립 고등학교에서, 입시 과정을 스스로 하나하나 알아 가며 이곳까지 왔습니다.",
-      short: "ACT 35점. 미국 전역에서 10명을 선발하는 GE-Reagan Foundation Scholar. 고등학교 재학 중 제1저자로 연구 논문 발표.",
+      short: "ACT 36점. 미국 전역에서 10명을 선발하는 GE-Reagan Foundation Scholar. 고등학교 재학 중 제1저자로 연구 논문 발표.",
       facts: [
-        "ACT 35점",
+        "ACT 36점",
         "GE-Reagan Foundation Scholar, 미국 전역에서 선발된 10명 중 1명",
         "Cornell Tradition Fellow · Biology Scholars Program",
         "Journal of Student Research 제1저자 (2024)",
@@ -45,7 +45,7 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       ],
       bio: [
         "Justin은 캔자스주 토피카에서 자랐고, 대규모 공립 고등학교인 Washburn Rural High School을 졸업했습니다. 해마다 수십 명의 학생을 입학 경쟁이 치열한 대학에 보내는 학교들과는 거리가 먼 미국 중서부에서 지원하면서, 그는 입시 과정의 대부분을 직접 부딪쳐 가며 배웠습니다. 어떤 시험을 봐야 하는지, 가까이에 대학 연구실이 없을 때 연구 기회를 어떻게 찾는지, 장학금 심사위원회가 실제로 무엇을 보는지 같은 것들입니다.",
-        "ACT에서 35점을 받았습니다. 토피카의 식당 운영자들을 설문 조사해 코로나19 전후로 비용 상승이 메뉴 가격에 얼마나 반영되었는지를 측정한 독립 경제학 연구를 직접 설계하고 발표했으며, 이 논문은 Justin을 제1저자로 하여 Journal of Student Research에 실렸습니다. 지역 병원의 수술 전후 관리 병동에서 4년간 봉사했습니다. 또한 멘토링 단체 Future Frame을 공동 설립했고, 이 단체는 멘토 31명이 ADHD, 학습 장애, 실행 기능의 어려움을 겪는 학생 500명 이상을 지원하는 규모로 성장했습니다.",
+        "ACT에서 36점을 받았습니다. 토피카의 식당 운영자들을 설문 조사해 코로나19 전후로 비용 상승이 메뉴 가격에 얼마나 반영되었는지를 측정한 독립 경제학 연구를 직접 설계하고 발표했으며, 이 논문은 Justin을 제1저자로 하여 Journal of Student Research에 실렸습니다. 지역 병원의 수술 전후 관리 병동에서 4년간 봉사했습니다. 또한 멘토링 단체 Future Frame을 공동 설립했고, 이 단체는 멘토 31명이 ADHD, 학습 장애, 실행 기능의 어려움을 겪는 학생 500명 이상을 지원하는 규모로 성장했습니다.",
         "약 13,000명의 지원자 가운데 미국 전역에서 10명을 선발하는 GE-Reagan Foundation Scholar로 선정되었습니다. 2021년부터는 일식당에서 서버, 히바치(철판 요리) 셰프, 스시 셰프로 일해 왔고, 그동안 40명이 넘는 신입 직원을 교육했습니다.",
         "코넬 대학교에서는 Cornell Tradition Fellow이자 Biology Scholars Program의 일원으로 생명과학을 전공하고 있으며, 임상 의사결정을 지원하는 AI 도구의 신뢰성에 관한 연구를 이어 가고 있습니다.",
       ],
@@ -66,8 +66,9 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       school: "Hunter College High School, 2026년 졸업",
       cornell: "환경·지속가능성(Environment and Sustainability) 전공, 농업생명과학대학(College of Agriculture and Life Sciences), 2030년 졸업 예정",
       headline: "뉴욕시에서 경쟁이 가장 치열한 공립학교 중 한 곳을 다녔고, 그 학교의 입학시험을 지도했습니다.",
-      short: "ACT 36점. 뉴욕의 시험 준비 전문 업체에서 SAT와 ACT 지도. 고등학교 재학 중 2년간 실험실 연구.",
+      short: "SAT 1600점, ACT 36점. 뉴욕의 시험 준비 전문 업체에서 SAT와 ACT 지도. 고등학교 재학 중 2년간 실험실 연구.",
       facts: [
+        "SAT 1600점",
         "ACT 36점",
         "Kweller Prep에서 SAT, ACT, Hunter 입학시험 지도 (2026)",
         "Urban Barcoding Research Program, 선발된 36명 중 1명",
@@ -76,7 +77,7 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       ],
       bio: [
         "Taiyo는 뉴욕시에서 자랐고, 선발제 공립학교인 Hunter College High School을 다녔습니다. 거의 모든 학생이 높은 목표를 향해 달리는 곳이라, 눈에 띄는 것이 불가능하게 느껴질 수 있는 학교입니다. 그는 이런 학교 특유의 압박감을 잘 압니다. 좋은 성적은 기본이고, 남은 시간에 무엇을 하느냐가 관건이 됩니다.",
-        "ACT에서 만점인 36점을 받았고, 졸업 후 여름에는 뉴욕의 교육 업체 Kweller Prep에서 SAT, ACT, Hunter 입학시험을 가르쳤습니다. 표준화 시험을 응시자와 지도자, 양쪽 입장에서 모두 이해하고 있습니다.",
+        "SAT에서 만점인 1600점, ACT에서 만점인 36점을 받았고, 졸업 후 여름에는 뉴욕의 교육 업체 Kweller Prep에서 SAT, ACT, Hunter 입학시험을 가르쳤습니다. 표준화 시험을 응시자와 지도자, 양쪽 입장에서 모두 이해하고 있습니다.",
         "연구는 일찍 시작했습니다. Urban Barcoding Research Program에 선발된 36명 중 한 명으로, 100시간이 넘는 독립 DNA 바코딩 연구를 수행하고 프로그램 심포지엄에서 발표했습니다. 이후 2년 동안 LaGuardia Community College에서 실험실 인턴으로 일하며, 하수 범람이 Newtown Creek의 플라스틱 쓰레기에 서식하는 박테리아의 항생제 내성에 미치는 영향을 연구했습니다.",
         "학교 원예부(Horticultural Society)의 회계 겸 서기, 클라이밍 동아리 부회장으로도 활동했고, 펜싱 선수로서 2022년과 2023년 PSAL Boys A Division 우승, USA Fencing All-Academic First Team 선정 기록이 있습니다. 코넬 대학교에서는 환경·지속가능성을 전공하고 있습니다.",
       ],
@@ -97,8 +98,9 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
       school: "Jakarta Intercultural School, IB 디플로마, 2026년 졸업",
       cornell: "영양과학(Nutritional Sciences) 전공, 농업생명과학대학(College of Agriculture and Life Sciences), 2030년 졸업 예정",
       headline: "인도네시아의 국제학교에서 IB 디플로마로 미국 대학에 지원했습니다.",
-      short: "IB 43/45점. 영국 화학 올림피아드(UK Chemistry Olympiad) 은상. 한국의 바이오테크 기업 두 곳에서 연구 인턴십.",
+      short: "SAT 1600점. IB 43/45점. 영국 화학 올림피아드(UK Chemistry Olympiad) 은상. 한국의 바이오테크 기업 두 곳에서 연구 인턴십.",
       facts: [
+        "SAT 1600점",
         "IB 디플로마 43/45점, HL 수학과 HL 화학에서 7점",
         "영국 화학 올림피아드(UK Chemistry Olympiad) 은상 (2026)",
         "한국의 바이오테크 기업 두 곳에서 연구 인턴",
@@ -106,7 +108,7 @@ export const founders: DeepPartial<Dictionary["founders"]> = {
         "한국어, 영어, 독일어 구사",
       ],
       bio: [
-        "Brian은 인도네시아의 Jakarta Intercultural School에서 미국 대학에 지원했고, 이 학교에서 IB 디플로마 45점 만점에 43점을 받았습니다. 그는 다른 교육 제도, 다른 시간대에서 미국에 지원하는 것이 어떤 일인지 잘 압니다. IB 이수 과목을 미국의 입학사정관에게 어떻게 보여 줄지, 어떤 시험이 정말 필요한지 가려내는 일, 그리고 주변 사람들 대부분이 시험 성적 중심의 입시에 익숙한 환경에서 종합 평가(holistic admissions) 방식을 이해해 가는 일까지 직접 겪었습니다.",
+        "Brian은 인도네시아의 Jakarta Intercultural School에서 미국 대학에 지원했고, 이 학교에서 IB 디플로마 45점 만점에 43점을, SAT에서는 1600점을 받았습니다. 그는 다른 교육 제도, 다른 시간대에서 미국에 지원하는 것이 어떤 일인지 잘 압니다. IB 이수 과목을 미국의 입학사정관에게 어떻게 보여 줄지, 어떤 시험이 정말 필요한지 가려내는 일, 그리고 주변 사람들 대부분이 시험 성적 중심의 입시에 익숙한 환경에서 종합 평가(holistic admissions) 방식을 이해해 가는 일까지 직접 겪었습니다.",
         "그의 관심사는 화학과 건강이 만나는 지점에 있습니다. 서울의 Gene 1:1에서 연구 인턴십을 하며 직접 배합한 프로바이오틱 음료가 회사 제품군에 채택되었고, 수원의 HEM Pharma에서는 마이크로바이옴 샘플을 다루는 연구 인턴십을 마쳤습니다. 식단과 장–뇌 축(gut–brain axis)에 관한 리뷰 논문의 주저자였으며, 이 논문은 학교 Sigma Xi 지부의 출판 대상으로 선정되었습니다. 영국 화학 올림피아드(UK Chemistry Olympiad)에서 은상을 받았고, 2026년 졸업생 중 유일하게 학교의 Mathematics Academic Award를 수상했습니다.",
         "다른 사람을 위한 일도 직접 만들어 갑니다. MedSAR Rwanda와 협력해 설사병 예방 활동을 펼치며 르완다 Gisagara District 주민 500명 이상에게 다가간 D-Free를 설립했고, 경기도의 기억 돌봄(memory care) 시설 어르신들에게 음악 세션을 제공한 Reminart도 설립했습니다. 자카르타에서는 알츠하이머병을 앓는 어르신들을 위한 월례 프로그램을 이끌었습니다.",
         "코넬 대학교에서는 영양과학을 전공하고 있습니다. 영어와 한국어로 멘토링합니다.",

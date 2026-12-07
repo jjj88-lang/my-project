@@ -21,6 +21,7 @@ Everything here is true of the code as committed. Items that block a public laun
 ## Content that needs a founder's eyes
 
 - **Founder profiles** were written from résumés and the founders' notes. Each founder must read their own page and confirm every fact, including details such as hours volunteered, people trained, titles and scores.
+- **Test scores are founder-reported and unverified.** They were updated on 7 December 2026 (Justin ACT 36; Taiyo and Brian SAT 1600) on a founder's word. Each founder should check the number on their profile against their official score report, and say whether any figure is a superscore, before the site is public.
 - **Brian's admissions results** beyond Cornell were not supplied, so his profile lists only Cornell. His photo was not supplied, so his profile shows a monogram.
 - **Service commitments** on the site were proposed by the development team and are promises once published: replies within two business days, a concern answered within one business day, session summaries, monthly reports, rescheduling terms, a planned reduced-fee option. Keep only what the founders will actually do.
 - **Guides** under `/resources` are general advice written from the founders' perspective. Each needs a founder to read and own it.

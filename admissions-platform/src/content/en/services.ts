@@ -123,7 +123,7 @@ export const services = {
         { title: "Rehearse", body: "Full timed tests and a test-day plan." },
       ],
       outcomes: ["A clear picture of your strengths and gaps", "Reliable timing strategy", "A study habit you can keep without us"],
-      boundary: "We use official practice materials and never promise a score increase. Our founders' published scores are on the ACT; Taiyo has tutored the SAT professionally.",
+      boundary: "We use official practice materials and never promise a score increase. Taiyo and Brian each scored 1600 on the SAT, and Taiyo has tutored it professionally.",
       faq: [
         { q: "How long should I prepare?", a: "Most students do well with eight to twelve weeks of steady work before a test date." },
         { q: "Do I need to submit scores?", a: "It depends on each college's current policy. We'll check the official requirements for every college on your list with you." },
@@ -131,7 +131,7 @@ export const services = {
     },
     "act-prep": {
       name: "ACT preparation",
-      tagline: "Coaching from two founders who scored 35 and 36.",
+      tagline: "Coaching from two founders who each scored a 36.",
       summary: "The ACT rewards pace and consistency. We teach both, section by section, using your own practice results to decide what to work on next.",
       forWho: ["Students who prefer the ACT's direct style", "Students aiming for the top score band", "Students who run out of time on test day"],
       includes: ["Diagnostic review of an official practice test", "Section-by-section pacing strategy", "One-to-one coaching on English, math, reading and science", "Timed practice and full test review", "Score tracking parents can see"],

@@ -6,9 +6,9 @@ Last updated: 2026-12-06
 
 | Locale | Route | Status | Coverage |
 | --- | --- | --- | --- |
-| English | `/en` | Source | 2,663 strings |
-| Simplified Chinese | `/zh` (`lang="zh-Hans"`) | **Machine draft, not yet reviewed by a fluent speaker** | 2,529 of 2,663 (95.0%) |
-| Korean | `/ko` | **Machine draft, not yet reviewed by a fluent speaker** | 2,529 of 2,663 (95.0%) |
+| English | `/en` | Source | 2,665 strings |
+| Simplified Chinese | `/zh` (`lang="zh-Hans"`) | **Machine draft, not yet reviewed by a fluent speaker** | 2,531 of 2,665 (95.0%) |
+| Korean | `/ko` | **Machine draft, not yet reviewed by a fluent speaker** | 2,531 of 2,665 (95.0%) |
 
 The 134 untranslated strings are the bodies of the legal documents (`legal.docs`). They are left in English on purpose: the English text is itself an unreviewed draft, and translating a contract before counsel has approved it would create two unreviewed versions that can disagree. Chinese and Korean visitors see a note that the English version governs.
 
