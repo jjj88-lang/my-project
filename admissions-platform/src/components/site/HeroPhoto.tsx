@@ -6,10 +6,11 @@ import { photoBySlug } from "@/lib/photos";
 
 /**
  * A campus photograph for the frame on the right of a page header (pass it as PageHero's `media`).
- * Renders nothing when the photograph is not in the library, and PageHero then lays out without a frame.
+ * Give one photograph, or several in order of preference: the first one in the library is used.
+ * Renders nothing when none is there, and PageHero then lays out without a frame.
  */
-export function heroPhoto(slug: string, dict: Dictionary) {
-  const photo = photoBySlug(slug);
+export function heroPhoto(slug: string | string[], dict: Dictionary) {
+  const photo = [slug].flat().map(photoBySlug).find(Boolean);
   if (!photo) return undefined;
   const college = collegeBySlug(photo.college);
   const caption = fmt(dict.home.why.photoCaption, { subject: photo.subject, college: college?.name ?? "" });

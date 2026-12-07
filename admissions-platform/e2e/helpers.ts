@@ -16,8 +16,16 @@ export async function signOut(page: Page) {
   await expect(page).toHaveURL(/\/en$/);
 }
 
-/** Picks the nth open time on the booking page and returns its label. */
-export async function pickSlot(page: Page, index = 0) {
+/**
+ * Picks the nth open time on the booking page and returns its label. Pass `day` to choose a later
+ * day first: the earliest open time can be less than 24 hours away, which is too close to reschedule.
+ */
+export async function pickSlot(page: Page, index = 0, day?: number) {
+  if (day !== undefined) {
+    const days = page.getByRole("group", { name: "Choose a day and time" }).getByRole("button");
+    await days.nth(day).click();
+    await expect(days.nth(day)).toHaveAttribute("aria-pressed", "true");
+  }
   const slots = page.locator("button.num[aria-pressed]");
   await expect(slots.first()).toBeVisible();
   const slot = slots.nth(index);

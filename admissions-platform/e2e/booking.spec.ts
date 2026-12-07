@@ -5,7 +5,8 @@ test("a family can book, reschedule and cancel a complimentary first session", a
   const email = unique("family");
   await page.goto("/en/book");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Pick a time");
-  await pickSlot(page, 0);
+  // A time on a later day, so the booking is far enough ahead to be rescheduled online.
+  await pickSlot(page, 0, 2);
   await page.getByLabel("Your name").fill("Test Family");
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Country where the student goes to school").fill("United States");
@@ -25,7 +26,7 @@ test("a family can book, reschedule and cancel a complimentary first session", a
   const before = await page.locator("dd.text-lg").first().textContent();
 
   // Reschedule to a different time.
-  await pickSlot(page, 1);
+  await pickSlot(page, 1, 2);
   await page.getByRole("button", { name: "Move to this time" }).click();
   await expect(page).toHaveURL(/\/book\/manage\//);
   await expect(page.getByText("Confirmed")).toBeVisible();

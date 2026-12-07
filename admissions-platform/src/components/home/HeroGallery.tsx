@@ -50,7 +50,7 @@ export function HeroGallery({ slides, label, slideLabel, creditHref }: { slides:
               alt={n === active ? s.alt : ""}
               aria-hidden={n === active ? undefined : true}
               fill
-              sizes="(min-width: 1024px) 580px, 100vw"
+              sizes="(min-width: 1024px) 920px, 115vw"
               preload={n === 0}
               className={`object-cover transition-opacity duration-1000 ease-out ${n === active ? "kenburns opacity-100" : "opacity-0"}`}
               style={{ objectPosition: s.focus }}
@@ -58,13 +58,13 @@ export function HeroGallery({ slides, label, slideLabel, creditHref }: { slides:
           ) : null,
         )}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
-        <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6">
+        <figcaption className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1.5 p-4 text-white sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:p-6">
           <span aria-live="polite">
             <span className="display block text-xl sm:text-2xl">{current.name}</span>
             <span className="mt-0.5 block text-sm text-white/90">{current.place}</span>
           </span>
           {slides.length > 1 ? (
-            <span role="group" aria-label={label} className="flex shrink-0 items-center">
+            <span role="group" aria-label={label} className="-ml-2 flex shrink-0 items-center sm:ml-0">
               {slides.map((s, n) => (
                 <button
                   key={s.src}

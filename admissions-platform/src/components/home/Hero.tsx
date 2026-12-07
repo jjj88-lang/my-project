@@ -9,8 +9,9 @@ import { photoBySlug } from "@/lib/photos";
 import { HeroGallery, type Slide } from "./HeroGallery";
 import { Island } from "@/components/site/Island";
 
-/** Cornell first (where the founders study), then other campuses from the College Explorer. */
-const GALLERY = ["cornell", "ucla", "michigan", "uc-berkeley", "georgia-tech", "unc-chapel-hill"];
+/** Cornell first (where the founders study), then other campuses from the College Explorer. The first six we have a photograph of are shown. */
+const GALLERY = ["cornell", "ucla", "michigan", "uc-berkeley", "georgia-tech", "unc-chapel-hill", "dartmouth", "columbia", "mit"];
+const GALLERY_SIZE = 6;
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const t = dict.home.hero;
@@ -28,7 +29,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         focus: photo.focus,
       },
     ];
-  });
+  }).slice(0, GALLERY_SIZE);
 
   return (
     <section className="relative isolate overflow-hidden bg-white">
@@ -70,7 +71,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           {/* Who you will work with */}
           <Link
             href={href(locale, "/founders")}
-            className="lift absolute -left-3 top-6 flex items-center gap-3 rounded-2xl border border-line bg-white py-3 pl-3 pr-5 shadow-[var(--shadow-soft)] sm:-left-8 sm:top-10"
+            className="lift absolute -top-9 left-3 flex items-center gap-3 rounded-2xl border border-line bg-white py-3 pl-3 pr-5 shadow-[var(--shadow-soft)] sm:-left-8 sm:top-10"
           >
             <span className="flex -space-x-3">
               {founders.map((f) => (

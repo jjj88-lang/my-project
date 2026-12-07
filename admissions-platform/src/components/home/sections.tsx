@@ -83,7 +83,7 @@ export function WhySection({ locale, dict }: P) {
     <Section labelledBy="home-why">
       <SectionHead id="home-why" eyebrow={t.eyebrow} title={t.title} body={t.body} />
       <div className="mt-12 grid gap-4 lg:grid-cols-12">
-        {photo ? <PhotoTile photo={photo} dict={dict} sizes="(min-width: 1024px) 480px, 100vw" className="reveal min-h-[18rem] lg:col-span-5 lg:row-span-2" /> : null}
+        {photo ? <PhotoTile photo={photo} dict={dict} sizes="(min-width: 1024px) 700px, 100vw" className="reveal min-h-[18rem] lg:col-span-5 lg:row-span-2" /> : null}
 
         <article className={`${tile} on-dark flex flex-col justify-between bg-forest text-white lg:col-span-4`} style={delay(60)}>
           <p className="display text-5xl text-sun sm:text-6xl">{t.cycle.stat}</p>

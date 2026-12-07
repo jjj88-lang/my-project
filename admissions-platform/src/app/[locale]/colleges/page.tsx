@@ -9,7 +9,7 @@ import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
 import { heroPhoto } from "@/components/site/HeroPhoto";
 import { Island } from "@/components/site/Island";
 
-const PAGE_PHOTO = "princeton";
+const PAGE_PHOTO = ["columbia", "princeton"];
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale, dict } = await loadLocale(params);

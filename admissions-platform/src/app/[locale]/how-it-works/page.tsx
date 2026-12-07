@@ -5,7 +5,7 @@ import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
 import { heroPhoto } from "@/components/site/HeroPhoto";
 
-const PAGE_PHOTO = "unc-chapel-hill";
+const PAGE_PHOTO = ["unc-chapel-hill", "dartmouth"];
 
 export async function generateMetadata({ params }: LocaleParams) {
   const { locale, dict } = await loadLocale(params);
