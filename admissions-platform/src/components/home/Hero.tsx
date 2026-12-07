@@ -10,7 +10,7 @@ import { HeroGallery, type Slide } from "./HeroGallery";
 import { Island } from "@/components/site/Island";
 
 /** Cornell first (where the founders study), then other campuses from the College Explorer. The first six we have a photograph of are shown. */
-const GALLERY = ["cornell", "ucla", "michigan", "uc-berkeley", "georgia-tech", "unc-chapel-hill", "dartmouth", "columbia", "mit"];
+const GALLERY = ["cornell", "ucla", "michigan", "uc-berkeley", "unc-chapel-hill", "case-western", "dartmouth", "columbia", "mit"];
 const GALLERY_SIZE = 6;
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
