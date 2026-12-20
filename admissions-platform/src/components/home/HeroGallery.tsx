@@ -58,10 +58,10 @@ export function HeroGallery({ slides, label, slideLabel, creditHref }: { slides:
           ) : null,
         )}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/80 via-black/55 to-transparent sm:h-2/5 sm:from-black/70 sm:via-black/25" />
-        <figcaption className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1.5 p-4 text-white sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:p-6">
+        <figcaption className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1.5 p-4 text-ink sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:p-6">
           <span aria-live="polite">
             <span className="display block text-xl sm:text-2xl">{current.name}</span>
-            <span className="mt-0.5 block text-sm text-white/90">{current.place}</span>
+            <span className="mt-0.5 block text-sm text-ink/90">{current.place}</span>
           </span>
           {slides.length > 1 ? (
             <span role="group" aria-label={label} className="-ml-2 flex shrink-0 items-center sm:ml-0">
@@ -74,7 +74,7 @@ export function HeroGallery({ slides, label, slideLabel, creditHref }: { slides:
                   onClick={() => go(n)}
                   className="group/dot inline-flex size-7 items-center justify-center"
                 >
-                  <span className={`block h-2 rounded-full transition-[width,background-color] duration-200 ease-out ${n === active ? "w-5 bg-sun" : "w-2 bg-white/70 group-hover/dot:bg-white"}`} />
+                  <span className={`block h-2 rounded-card transition-[width,background-color] duration-200 ease-out ${n === active ? "w-5 bg-lamp" : "w-2 bg-card/70 group-hover/dot:bg-card"}`} />
                 </button>
               ))}
             </span>

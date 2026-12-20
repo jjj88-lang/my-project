@@ -63,7 +63,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
                     </th>
                     <td className="py-3 pr-4">
                       <Pill>{u.isAdmin ? `${roles[u.role]} · ${roles.admin}` : roles[u.role]}</Pill>
-                      {u.status === "disabled" ? <span className="ml-2 text-xs text-pine-700">{t.disabled}</span> : null}
+                      {u.status === "disabled" ? <span className="ml-2 text-xs text-lamp">{t.disabled}</span> : null}
                     </td>
                     <td className="py-3 pr-4">
                       {u.role === "student" ? (
@@ -84,7 +84,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
                             <label className="sr-only" htmlFor={`m-${u.id}`}>
                               {t.assign}: {u.name}
                             </label>
-                            <select id={`m-${u.id}`} name="mentorId" className="h-9 rounded-full border border-line bg-card px-3 text-xs">
+                            <select id={`m-${u.id}`} name="mentorId" className="h-9 rounded-card border border-line bg-card px-3 text-xs">
                               {mentors.map((m) => (
                                 <option key={m.id} value={m.id}>
                                   {m.name}
@@ -236,7 +236,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
                         → {m.toEmail} · {m.status} · {when(m.createdAt)}
                       </span>
                     </summary>
-                    <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-card p-3 text-xs leading-relaxed">{m.body}</pre>
+                    <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-card bg-card p-3 text-xs leading-relaxed">{m.body}</pre>
                   </details>
                 </li>
               ))}

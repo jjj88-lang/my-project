@@ -18,7 +18,7 @@ const fallback: Strings = {
   notFound: { title: "This page isn't here.", body: "The link may be out of date, or the page may have moved.", home: "Back to the home page", colleges: "Explore colleges", book: "Book a free call" },
   failure: { title: "Something went wrong.", body: "The page couldn't load. Please try again.", retry: "Try again", contact: "Contact us" },
 };
-const pill = "inline-flex min-h-11 items-center rounded-full px-5 font-medium";
+const pill = "inline-flex min-h-11 items-center rounded-card px-5 font-medium";
 
 function useLocale() {
   const p = useParams<{ locale?: string }>();
@@ -30,11 +30,11 @@ export function NotFoundView() {
   const locale = useLocale();
   return (
     <div className="container-x flex min-h-[60vh] flex-col justify-center py-24">
-      <p className="num text-sm text-pine-700">404</p>
+      <p className="num text-sm text-lamp">404</p>
       <h1 className="display mt-3 max-w-3xl text-5xl sm:text-7xl">{t.title}</h1>
       <p className="mt-5 max-w-xl text-lg text-muted">{t.body}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href={`/${locale}`} className={`${pill} bg-pine-600 text-white hover:bg-pine-700`}>
+        <Link href={`/${locale}`} className={`${pill} bg-ink text-paper hover:bg-lamp`}>
           {t.home}
         </Link>
         <Link href={`/${locale}/colleges`} className={`${pill} border border-ink/25 hover:border-ink`}>
@@ -56,7 +56,7 @@ export function FailureView({ retry, digest }: { retry: () => void; digest?: str
       <h1 className="display max-w-3xl text-5xl sm:text-7xl">{t.title}</h1>
       <p className="mt-5 max-w-xl text-lg text-muted">{t.body}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <button type="button" onClick={retry} className={`${pill} bg-pine-600 text-white hover:bg-pine-700`}>
+        <button type="button" onClick={retry} className={`${pill} bg-ink text-paper hover:bg-lamp`}>
           {t.retry}
         </button>
         <Link href={`/${locale}/contact`} className={`${pill} border border-ink/25 hover:border-ink`}>

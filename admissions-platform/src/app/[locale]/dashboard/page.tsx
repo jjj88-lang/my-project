@@ -44,7 +44,7 @@ async function StudentHome({ user, locale, dict }: HomeProps) {
   const pending = data.hasParent ? [] : await db.select({ id: schema.authTokens.id }).from(schema.authTokens).where(and(eq(schema.authTokens.purpose, "family_invite"), sql`${schema.authTokens.meta}->>'inviterId' = ${user.id}`, isNull(schema.authTokens.usedAt))).limit(1);
   return (
     <>
-      {pending.length ? <p className="mb-6 rounded-xl border border-line bg-paper px-4 py-3 text-sm">{dict.app.dash.student.guardianPending}</p> : null}
+      {pending.length ? <p className="mb-6 rounded-card border border-line bg-paper px-4 py-3 text-sm">{dict.app.dash.student.guardianPending}</p> : null}
       <StudentWorkspace data={data} viewer={user} locale={locale} dict={dict} />
     </>
   );
@@ -62,12 +62,12 @@ async function StudentCards({ ids, locale, dict, empty }: { ids: string[]; local
         const mine = tasks.filter((x) => x.studentId === s.id);
         return (
           <li key={s.id}>
-            <Link href={href(locale, `/dashboard/students/${s.id}`)} className="flex h-full items-center justify-between gap-4 rounded-xl border border-line bg-card p-4 transition-colors hover:border-ink">
+            <Link href={href(locale, `/dashboard/students/${s.id}`)} className="flex h-full items-center justify-between gap-4 rounded-card border border-line bg-card p-4 transition-colors hover:border-ink">
               <span>
                 <span className="block font-medium">{s.name}</span>
                 <span className="num mt-0.5 block text-xs text-muted">{mine.length ? fmt(t.tasks.progress, { done: mine.filter((x) => x.status === "done").length, total: mine.length }) : t.tasks.title}</span>
               </span>
-              <span className="text-sm font-medium text-pine-700">{t.open} →</span>
+              <span className="text-sm font-medium text-lamp">{t.open} →</span>
             </Link>
           </li>
         );
@@ -116,7 +116,7 @@ async function ParentHome({ user, locale, dict }: HomeProps) {
           ) : (
             <Empty>
               {t.parent.noOrders}{" "}
-              <Link href={href(locale, "/pricing")} className="font-medium text-pine-700 underline underline-offset-2">
+              <Link href={href(locale, "/pricing")} className="font-medium text-lamp underline underline-offset-2">
                 {t.student.browse}
               </Link>
             </Empty>

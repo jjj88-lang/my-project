@@ -32,7 +32,7 @@ export default async function PhotoCreditsPage({ params }: LocaleParams) {
                   <p>
                     {t.license}:{" "}
                     {p.licenseUrl ? (
-                      <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer license" className="link-underline text-pine-700">
+                      <a href={p.licenseUrl} target="_blank" rel="noopener noreferrer license" className="link-underline text-lamp">
                         {p.license}
                       </a>
                     ) : (
@@ -40,7 +40,7 @@ export default async function PhotoCreditsPage({ params }: LocaleParams) {
                     )}
                   </p>
                   <p className="text-muted">{p.modified === "Resized" ? t.resized : t.cropped}</p>
-                  <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-3 inline-block text-pine-700">
+                  <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-3 inline-block text-lamp">
                     {t.source} <span aria-hidden="true">↗</span>
                   </a>
                 </div>

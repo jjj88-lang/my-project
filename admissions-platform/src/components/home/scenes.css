@@ -1,0 +1,765 @@
+/*
+ * The homepage scenes, built from the "Blue Hour" study: one photograph held behind a title card,
+ * a sheet that rises over it, and a held scene that plays the three founders as the page scrolls.
+ * Everything here is the finished, still layout first; motion is added only for visitors who allow it
+ * and browsers that can tie an animation to scrolling.
+ */
+
+/* ---- Hero: one held photograph, the title along the bottom ---- */
+.home-hero {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: max(calc(100svh - var(--ribbon, 0px)), 620px);
+  margin-top: calc(-1 * var(--bar));
+  padding: calc(var(--bar) + 24px) var(--pad) 0;
+  overflow: clip;
+  isolation: isolate;
+}
+/* Held in place while the next sheet rises over it. In rem, so a larger default text size turns it off. */
+@media (min-height: 43.75rem) {
+  .home-hero {
+    position: sticky;
+    top: 0;
+    height: calc(100svh - var(--ribbon, 0px));
+  }
+}
+.home-hero__pic {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  transform-origin: 64% 34%;
+}
+.home-hero__pic img {
+  object-fit: cover;
+  filter: brightness(0.6) contrast(1.1) saturate(0.7);
+}
+/* The dusk: darker at the top for the menu, darkest where the words sit. */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(9 12 17 / 0.62) 0%, rgb(9 12 17 / 0) 24%),
+    linear-gradient(180deg, rgb(9 12 17 / 0) 30%, rgb(9 12 17 / 0.72) 68%, var(--color-paper) 100%),
+    rgb(13 27 56 / 0.34);
+}
+.home-hero__words {
+  display: grid;
+  gap: clamp(20px, 3.4vh, 40px);
+  padding-bottom: clamp(20px, 3.6vh, 40px);
+}
+.home-titlebox {
+  container-type: inline-size;
+}
+.home-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4.4rem, 21vw, 15rem);
+  /* "WE JUST WENT" is about 4.3em wide: fill the column, but never outgrow a short window */
+  font-size: min(22.6cqw, 23svh);
+  line-height: 0.82;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+}
+.home-title__row {
+  display: block;
+  white-space: nowrap;
+  overflow: clip;
+  /* room for the tall caps so the mask never shaves them */
+  padding-top: 0.06em;
+  margin-top: -0.06em;
+}
+.home-title__then {
+  display: block;
+  white-space: nowrap;
+  margin-top: 0.16em;
+  color: var(--color-lamp);
+  font-size: 0.31em;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.012em;
+}
+.home-offer {
+  display: grid;
+  gap: 20px;
+  max-width: 34rem;
+}
+.home-offer > p {
+  color: rgb(239 233 221 / 0.9);
+  text-wrap: pretty;
+}
+.home-offer__act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.home-note {
+  max-width: 17rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.home-credit {
+  max-width: 34rem;
+  padding-bottom: 14px;
+  color: rgb(239 233 221 / 0.72);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+/* Phones: hang the words from the top, low on the screen. When the web fonts arrive and the
+   paragraph re-wraps, only the lines under it move, not the title. */
+@media (max-width: 899px) {
+  .home-hero {
+    justify-content: flex-start;
+  }
+  .home-hero__words {
+    margin-top: max(8px, calc(100svh - var(--ribbon, 0px) - 45rem));
+  }
+}
+@media (min-width: 900px) {
+  .home-hero__words {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    align-items: end;
+    column-gap: clamp(28px, 3.4vw, 56px);
+  }
+  .home-offer {
+    padding-bottom: 0.6rem;
+  }
+  .home-credit {
+    align-self: flex-end;
+    text-align: right;
+  }
+}
+
+/* ---- Everything after the hero rises over the held photograph ---- */
+.home-sheet {
+  position: relative;
+  z-index: 2;
+  background: var(--color-paper);
+}
+
+/* ---- The slate: three facts on one line, like the board held up before a take ---- */
+.home-slate {
+  display: grid;
+  padding: 0 var(--pad);
+  border-bottom: 1px solid var(--color-line);
+}
+.home-slate > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-line);
+}
+.home-slate > div:first-child {
+  border-top: 0;
+}
+.home-slate dt {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.home-slate dd {
+  font-weight: 650;
+}
+@media (min-width: 760px) {
+  .home-slate {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-slate > div {
+    justify-content: flex-start;
+    padding: 20px clamp(16px, 2.4vw, 40px);
+    border-top: 0;
+    border-left: 1px solid var(--color-line);
+  }
+  .home-slate > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---- The route: three places, one after another ---- */
+.home-route__head {
+  display: grid;
+  gap: 22px;
+  padding: clamp(72px, 12vh, 150px) var(--pad) clamp(40px, 7vh, 80px);
+}
+.home-route__head h2,
+.home-admits ul {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.008em;
+}
+.home-route__head h2 {
+  max-width: 11em;
+  font-size: clamp(3.4rem, 9.6vw, 9rem);
+  text-wrap: balance;
+}
+.home-route__head p {
+  max-width: 36rem;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .home-route__head {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(32px, 5vw, 88px);
+  }
+}
+
+.home-cast {
+  display: none;
+}
+.home-beats {
+  display: grid;
+  gap: clamp(64px, 10vh, 110px);
+  padding: 0 var(--pad) clamp(64px, 10vh, 120px);
+}
+.home-beat {
+  display: grid;
+  gap: 22px;
+}
+.home-beat__place {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.6rem, 17vw, 12rem);
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.home-beat__from {
+  display: block;
+  margin-bottom: 0.5em;
+  color: var(--color-lamp);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home-beat__pic {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-card);
+}
+.home-beat__pic img {
+  object-fit: cover;
+  filter: saturate(0.82) contrast(1.04);
+}
+.home-beat__who {
+  display: grid;
+  gap: 8px;
+  max-width: 26rem;
+}
+.home-beat__who h3 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.home-beat__score {
+  color: var(--color-lamp);
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 9vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: 0.005em;
+}
+.home-beat__score span {
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.home-beat__line {
+  color: rgb(239 233 221 / 0.86);
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  text-wrap: pretty;
+}
+
+/* ---- Admitted list ---- */
+.home-admits {
+  display: grid;
+  gap: 26px;
+  padding: clamp(64px, 11vh, 130px) var(--pad);
+  border-top: 1px solid var(--color-line);
+}
+.home-admits h2 {
+  color: var(--color-lamp);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.home-admits ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.08em 0.42em;
+  font-size: clamp(2.6rem, 7.4vw, 7.2rem);
+}
+.home-admits li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.42em;
+  color: rgb(239 233 221 / 0.28);
+  font-weight: 300;
+}
+.home-admits p {
+  max-width: 34rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+/* =====================================================================
+   Motion. The page above is the finished state. Everything below only
+   plays when the visitor has not asked for reduced motion.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening: the picture settles, the title card rises word by word. */
+  .home-hero__pic img {
+    animation: home-settle 1600ms var(--ease-out-expo) both;
+  }
+  .home-title__then,
+  .home-offer {
+    animation: home-fade 900ms ease both;
+  }
+  .home-title__then {
+    animation-delay: 520ms;
+  }
+  /* The booking button is never kept waiting: it is fully there within about half a second. */
+  .home-offer {
+    animation-duration: 420ms;
+    animation-delay: 120ms;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* While the next sheet rises, the camera pushes in on the tower and the words lift away. */
+    .home-hero__pic {
+      animation: home-push linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+    .home-hero__words {
+      animation: home-lift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 70svh;
+    }
+
+    /* The held scene: the stage stays put for three screens while the three places play. */
+    .home-route__track {
+      height: 400svh;
+      view-timeline: --home-route block;
+    }
+    .home-route__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+    }
+    .home-beats {
+      position: absolute;
+      inset: 0;
+      display: block;
+      padding: 0;
+    }
+    .home-beat {
+      position: absolute;
+      inset: 0;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: minmax(0, 1fr) auto auto;
+      align-items: end;
+      gap: 14px 18px;
+      /* clear of the bar across the top and the three name cues under it */
+      padding: calc(var(--bar) + 58px) var(--pad) clamp(22px, 4vh, 44px);
+    }
+    .home-beat__pic {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      align-self: stretch;
+      justify-self: start;
+      width: auto;
+      height: 100%;
+      max-height: 40svh;
+    }
+    .home-beat__score {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: end;
+      text-align: right;
+    }
+    .home-beat--words .home-beat__score {
+      grid-column: 1 / -1;
+      align-self: center;
+      justify-self: start;
+      font-size: min(46vw, 30svh);
+      text-align: left;
+    }
+    .home-beat__who {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .home-beat__place {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      font-size: clamp(3.6rem, 19vw, 9rem);
+    }
+    .home-beat__from {
+      margin-bottom: 0.35em;
+    }
+    .home-cast {
+      position: absolute;
+      top: calc(var(--bar) + 14px);
+      right: var(--pad);
+      z-index: 2;
+      display: flex;
+      gap: 18px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .home-cast li {
+      padding-bottom: 6px;
+      border-bottom: 1px solid transparent;
+      color: rgb(239 233 221 / 0.42);
+      animation: home-cue linear both;
+      animation-timeline: --home-route;
+    }
+    .home-beat__place {
+      animation: home-place linear both;
+      animation-timeline: --home-route;
+    }
+    .home-beat__pic {
+      animation: home-wipe linear both;
+      animation-timeline: --home-route;
+    }
+    .home-beat__who,
+    .home-beat__score {
+      animation: home-who linear both;
+      animation-timeline: --home-route;
+    }
+    /* First place is already on screen when the scene starts; the last one stays. */
+    .home-beat:first-child .home-beat__place {
+      animation-name: home-place-first;
+    }
+    .home-beat:first-child .home-beat__pic {
+      animation-name: home-wipe-first;
+    }
+    .home-beat:first-child .home-beat__who,
+    .home-beat:first-child .home-beat__score {
+      animation-name: home-who-first;
+    }
+    .home-beat:last-child .home-beat__place {
+      animation-name: home-place-last;
+    }
+    .home-beat:last-child .home-beat__pic {
+      animation-name: home-wipe-last;
+    }
+    .home-beat:last-child .home-beat__who,
+    .home-beat:last-child .home-beat__score {
+      animation-name: home-who-last;
+    }
+    .home-beat:nth-child(1) > *,
+    .home-cast li:nth-child(1) {
+      animation-range: contain 0% contain 33.4%;
+    }
+    .home-beat:nth-child(2) > *,
+    .home-cast li:nth-child(2) {
+      animation-range: contain 33.3% contain 66.7%;
+    }
+    .home-beat:nth-child(3) > *,
+    .home-cast li:nth-child(3) {
+      animation-range: contain 66.6% contain 100%;
+    }
+    .home-cast li:first-child {
+      animation-name: home-cue-first;
+    }
+    .home-cast li:last-child {
+      animation-name: home-cue-last;
+    }
+
+    @media (min-width: 900px) {
+      .home-beat {
+        grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto auto;
+        column-gap: clamp(32px, 5vw, 96px);
+        row-gap: 18px;
+        padding-top: calc(var(--bar) + 60px);
+      }
+      .home-beat__pic {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        justify-self: end;
+        max-height: none;
+      }
+      .home-beat__score {
+        grid-column: 1;
+        grid-row: 1;
+        text-align: left;
+        font-size: clamp(5rem, 8.4vw, 8.5rem);
+      }
+      .home-beat--words .home-beat__score {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        align-self: end;
+        justify-self: end;
+        font-size: min(30vw, 46svh);
+        line-height: 0.76;
+      }
+      .home-beat__who {
+        grid-column: 1;
+        grid-row: 2;
+        padding-bottom: 10px;
+      }
+      .home-beat__place {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        font-size: min(13.2vw, 27svh);
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+@keyframes home-settle {
+  from {
+    transform: scale(1.07);
+    opacity: 0.2;
+  }
+}
+@keyframes home-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes home-push {
+  to {
+    transform: scale(1.22);
+  }
+}
+@keyframes home-lift {
+  to {
+    transform: translateY(-14svh);
+    opacity: 0;
+  }
+}
+
+/* A place name slides up through the bottom edge, holds, then leaves through the top. */
+@keyframes home-place {
+  0% {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+  22%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30%);
+    opacity: 0;
+  }
+}
+@keyframes home-place-first {
+  0%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30%);
+    opacity: 0;
+  }
+}
+@keyframes home-place-last {
+  0% {
+    transform: translateY(40%);
+    opacity: 0;
+  }
+  22%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+/* The portrait is uncovered from its lower edge and covered again from the top. */
+@keyframes home-wipe {
+  0% {
+    clip-path: inset(100% 0 0 0);
+  }
+  24%,
+  78% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes home-wipe-first {
+  0%,
+  78% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes home-wipe-last {
+  0% {
+    clip-path: inset(100% 0 0 0);
+  }
+  24%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes home-who {
+  0%,
+  8% {
+    transform: translateY(18px);
+    opacity: 0;
+    visibility: hidden;
+  }
+  26%,
+  78% {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  96%,
+  100% {
+    transform: translateY(-18px);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes home-who-first {
+  0%,
+  78% {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  96%,
+  100% {
+    transform: translateY(-18px);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes home-who-last {
+  0%,
+  8% {
+    transform: translateY(18px);
+    opacity: 0;
+    visibility: hidden;
+  }
+  26%,
+  100% {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@keyframes home-cue {
+  0%,
+  100% {
+    color: rgb(239 233 221 / 0.42);
+    border-color: transparent;
+  }
+  12%,
+  88% {
+    color: #efe9dd;
+    border-color: #f1b869;
+  }
+}
+@keyframes home-cue-first {
+  0%,
+  88% {
+    color: #efe9dd;
+    border-color: #f1b869;
+  }
+  100% {
+    color: rgb(239 233 221 / 0.42);
+    border-color: transparent;
+  }
+}
+@keyframes home-cue-last {
+  0% {
+    color: rgb(239 233 221 / 0.42);
+    border-color: transparent;
+  }
+  12%,
+  100% {
+    color: #efe9dd;
+    border-color: #f1b869;
+  }
+}
+
+/* ---- Chinese and Korean: full-width glyphs and no capitals, so the title card is cut to their measure ---- */
+html:lang(zh-Hans) .home-title,
+html:lang(ko) .home-title {
+  font-size: min(11.6cqw, 13svh);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html:lang(zh-Hans) .home-title__row,
+html:lang(ko) .home-title__row {
+  white-space: normal;
+}
+html:lang(zh-Hans) .home-title__then,
+html:lang(ko) .home-title__then {
+  white-space: normal;
+  margin-top: 0.3em;
+  font-size: 0.42em;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+html:lang(zh-Hans) .home-route__head h2,
+html:lang(ko) .home-route__head h2 {
+  font-size: clamp(2.2rem, 5.6vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html:lang(zh-Hans) .home-beat__place,
+html:lang(ko) .home-beat__place {
+  font-size: clamp(2.6rem, 9.4vw, 8rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html:lang(zh-Hans) .home-beat__score,
+html:lang(ko) .home-beat__score,
+html:lang(zh-Hans) .home-admits ul,
+html:lang(ko) .home-admits ul {
+  /* figures and college names stay in the Latin face, so they keep its weight */
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html:lang(zh-Hans) .home-beat__place,
+    html:lang(ko) .home-beat__place {
+      font-size: clamp(2.6rem, 12vw, 5rem);
+    }
+    @media (min-width: 900px) {
+      html:lang(zh-Hans) .home-beat__place,
+      html:lang(ko) .home-beat__place {
+        font-size: min(9.4vw, 21svh);
+      }
+    }
+  }
+}

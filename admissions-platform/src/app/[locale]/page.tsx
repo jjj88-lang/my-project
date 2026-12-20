@@ -1,21 +1,22 @@
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/home/Hero";
 import {
-  AdmitsStrip,
+  AdmitsSection,
   CostSection,
   DifferentSection,
   FaqSection,
-  FinalCta,
   FirstSessionSection,
-  FoundersSection,
   JourneySection,
   MapSection,
   ParentsSection,
   PricingSection,
   ProofSection,
+  RouteSection,
   ServicesSection,
+  Slate,
   WhySection,
 } from "@/components/home/sections";
+import { FinalCta } from "@/components/site/FinalCta";
 import { brand } from "@/brand.config";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -39,20 +40,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, "\\u003c") }} />
       <Hero {...p} />
-      <AdmitsStrip {...p} />
-      <WhySection {...p} />
-      <FirstSessionSection {...p} />
-      <FoundersSection {...p} />
-      <ServicesSection {...p} />
-      <JourneySection {...p} />
-      <MapSection {...p} />
-      <CostSection {...p} />
-      <DifferentSection {...p} />
-      <PricingSection {...p} />
-      <ParentsSection {...p} />
-      <ProofSection {...p} />
-      <FaqSection {...p} />
-      <FinalCta {...p} />
+      {/* Everything after the opening is one sheet that rises over the held photograph. */}
+      <div className="home-sheet">
+        <Slate {...p} />
+        <RouteSection {...p} />
+        <AdmitsSection {...p} />
+        <ProofSection {...p} />
+        <FirstSessionSection {...p} />
+        <PricingSection {...p} />
+        <WhySection {...p} />
+        <ServicesSection {...p} />
+        <JourneySection {...p} />
+        <MapSection {...p} />
+        <CostSection {...p} />
+        <DifferentSection {...p} />
+        <ParentsSection {...p} />
+        <FaqSection {...p} />
+        <FinalCta {...p} />
+      </div>
     </>
   );
 }

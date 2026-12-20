@@ -26,13 +26,13 @@ export default async function LoginPage({ params, searchParams }: Params) {
       footer={
         <p>
           {t.noAccount}{" "}
-          <Link href={href(locale, `/signup${invite && sp.invite ? `?invite=${encodeURIComponent(sp.invite)}` : ""}`)} className="font-medium text-pine-700 underline underline-offset-2">
+          <Link href={href(locale, `/signup${invite && sp.invite ? `?invite=${encodeURIComponent(sp.invite)}` : ""}`)} className="font-medium text-lamp underline underline-offset-2">
             {t.createAccount}
           </Link>
         </p>
       }
     >
-      {sp.reset ? <p className="mb-5 rounded-xl border border-leaf/30 bg-leaf/10 px-4 py-3 text-sm">{t.resetOk}</p> : null}
+      {sp.reset ? <p className="mb-5 rounded-card border border-leaf/30 bg-leaf/10 px-4 py-3 text-sm">{t.resetOk}</p> : null}
       {invite ? <InviteNotice invite={invite} t={t} /> : null}
       <ActionForm action={signIn} errors={dict.app.errors} hidden={{ locale, ...(invite && sp.invite ? { invite: sp.invite } : {}) }} className="space-y-5">
         <Field label={t.email} name="email" type="email" autoComplete="username" required maxLength={254} defaultValue={invite?.email} />

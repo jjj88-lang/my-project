@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FinalCta } from "@/components/home/sections";
+import { FinalCta } from "@/components/site/FinalCta";
 import { ContactLines } from "@/components/site/ContactMenu";
 import { FounderPortrait } from "@/components/site/FounderPortrait";
-import { ButtonLink, Check, Eyebrow, Section, fmt } from "@/components/ui/primitives";
+import { ButtonLink, Rise, Section, fmt } from "@/components/ui/primitives";
 import { brand } from "@/brand.config";
 import { founderBySlug, founders } from "@/data/founders";
 import { href, locales } from "@/i18n/config";
@@ -53,74 +53,88 @@ export default async function FounderPage({ params }: Params) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(person)} />
-      <div className="border-b border-line bg-paper-2">
-        <div className="container-x grid items-center gap-10 pb-14 pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:pb-20 md:pt-16">
-          <FounderPortrait founder={f} pendingLabel={t.photoPending} preload sizes="(min-width: 768px) 40vw, 90vw" className="max-w-sm" />
+      {/* Set like one beat of the homepage scene, at full size: score, name, portrait, and the place along the bottom. */}
+      <div className="container-x -mt-[var(--bar)] pb-12 pt-[calc(var(--bar)+2.5rem)] sm:pb-16 sm:pt-[calc(var(--bar)+4rem)]">
+        <Link href={href(locale, "/founders")} className="link-underline inline-block py-2 text-sm font-semibold">
+          {t.allFounders}
+        </Link>
+        <div className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:items-end">
           <div>
-            <Link href={href(locale, "/founders")} className="text-sm font-semibold text-muted hover:text-ink">
-              ← {t.allFounders}
-            </Link>
-            <div className="mt-7">
-              <Eyebrow className="text-pine-700">{p.role}</Eyebrow>
-            </div>
-            <h1 className="display mt-4 text-5xl sm:text-7xl">{f.name}</h1>
-            <p className="mt-5 max-w-[44ch] text-xl leading-relaxed text-muted">{p.headline}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <ButtonLink href={href(locale, `/book?mentor=${f.slug}`)} variant="accent" size="lg" arrow>
+            {f.photo ? (
+              <p className="display t-figure num text-lamp">
+                <span className="text-[0.42em] tracking-[0.05em]">{f.score.label}</span> {f.score.value}
+              </p>
+            ) : null}
+            <h1 className={`display t-title ${f.photo ? "mt-5" : ""}`}>
+              <Rise text={f.name} />
+            </h1>
+            <p className="mt-5 text-muted">{p.role}</p>
+            <p className="mt-5 max-w-[44ch] text-xl leading-relaxed text-ink/90">{p.headline}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <ButtonLink href={href(locale, `/book?mentor=${f.slug}`)} variant="accent" size="lg">
                 {fmt(t.bookWith, { name: f.firstName })}
               </ButtonLink>
               <ContactLines person={{ name: f.name, ...f.contact }} callLabel={dict.site.contact.call} emailLabel={dict.site.contact.email} />
             </div>
           </div>
+          <FounderPortrait founder={f} preload sizes="(min-width: 768px) 30vw, 90vw" className="w-full max-w-sm md:justify-self-end" />
         </div>
+        <p className="mt-12 sm:mt-16">
+          <span className="kicker block">{t.from}</span>
+          <span className="display t-place mt-2 block">{p.origin}</span>
+        </p>
       </div>
 
       <Section>
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
-          <div className="prose-x reveal space-y-6 text-lg leading-relaxed text-ink/85">
+        <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="prose-x space-y-6 text-lg leading-relaxed">
             {p.bio.map((para) => (
               <p key={para.slice(0, 32)}>{para}</p>
             ))}
-            <h2 className="display !mt-12 text-3xl text-ink">{t.outside}</h2>
+            <h2>{t.outside}</h2>
             <p>{p.outside}</p>
           </div>
-          <aside className="reveal space-y-10">
-            <div className="rounded-card border border-line bg-card p-7">
-              <h2 className="text-lg font-semibold">{t.quickFacts}</h2>
-              <dl className="mt-4 divide-y divide-line border-t border-line">
+          <aside className="space-y-12">
+            <div>
+              <h2 className="kicker">{t.quickFacts}</h2>
+              <dl className="mt-3 border-t border-line">
                 {rows.map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-[7rem_1fr] gap-4 py-3 text-[0.95rem]">
+                  <div key={k} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-line py-3">
                     <dt className="text-muted">{k}</dt>
-                    <dd className="font-medium">{v}</dd>
+                    <dd className="font-semibold">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <ul className="space-y-2.5 border-t border-line pt-5 text-[0.95rem]">
+              <ul>
                 {facts.map((fact) => (
-                  <li key={fact} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-sun" />
+                  <li key={fact} className="border-b border-line py-3 text-ink/90">
                     {fact}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="text-lg font-semibold">{t.admittedTo}</h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {f.admitted.map((c) => (
-                  <li key={c} className="rounded-full border border-line bg-paper-2 px-3.5 py-1.5 text-sm">
+              <h2 className="kicker">{t.admittedTo}</h2>
+              {/* Text only, set like the list on the homepage: we do not use university logos. */}
+              <ul className="display mt-3 flex flex-wrap gap-x-[0.4em] gap-y-1 text-4xl">
+                {f.admitted.map((c, i) => (
+                  <li key={c}>
                     {c}
+                    {i < f.admitted.length - 1 ? (
+                      <span aria-hidden="true" className="ml-[0.4em] font-light text-ink/30">
+                        /
+                      </span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs leading-relaxed text-muted">{t.admittedNote}</p>
+              <p className="mt-4 max-w-[52ch] text-xs leading-relaxed text-muted">{t.admittedNote}</p>
             </div>
             <div>
-              <h2 className="text-lg font-semibold">{t.helpsWith}</h2>
-              <ul className="mt-4 space-y-2.5">
+              <h2 className="kicker">{t.helpsWith}</h2>
+              <ul className="mt-3 border-t border-line">
                 {p.helps.map((h) => (
-                  <li key={h} className="flex gap-3">
-                    <Check className="mt-1 text-pine-700" />
+                  <li key={h} className="border-b border-line py-3">
                     {h}
                   </li>
                 ))}
@@ -128,7 +142,7 @@ export default async function FounderPage({ params }: Params) {
             </div>
           </aside>
         </div>
-        <p className="mt-16 max-w-[52ch] border-t border-line pt-6 text-sm leading-relaxed text-muted">{dict.site.common.independent}</p>
+        <p className="mt-16 max-w-[60ch] border-t border-line pt-6 text-sm leading-relaxed text-muted">{dict.site.common.independent}</p>
       </Section>
       <FinalCta locale={locale} dict={dict} />
     </>

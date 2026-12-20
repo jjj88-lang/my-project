@@ -30,16 +30,16 @@ export function MailIcon({ className = "size-4" }: { className?: string }) {
 /** One founder's phone number and email address as links. */
 export function ContactLines({ person, callLabel, emailLabel, className = "" }: { person: ContactPerson; callLabel: string; emailLabel: string; className?: string }) {
   return (
-    <div className={`flex flex-col gap-1.5 text-[0.95rem] ${className}`}>
-      <a href={`tel:${person.tel}`} className="inline-flex items-center gap-2 rounded hover:text-pine-600">
-        <PhoneIcon className="size-4 text-pine-600" />
+    <div className={`flex flex-col text-[0.95rem] ${className}`}>
+      <a href={`tel:${person.tel}`} className="inline-flex min-h-11 items-center gap-2.5 hover:text-lamp sm:min-h-8">
+        <PhoneIcon className="size-4 text-lamp" />
         <span className="sr-only">
           {callLabel} {person.name}:
         </span>
         <span className="num">{person.phone}</span>
       </a>
-      <a href={`mailto:${person.email}`} className="inline-flex items-center gap-2 break-all rounded hover:text-pine-600">
-        <MailIcon className="size-4 text-pine-600" />
+      <a href={`mailto:${person.email}`} className="inline-flex min-h-11 items-center gap-2.5 break-all hover:text-lamp sm:min-h-8">
+        <MailIcon className="size-4 text-lamp" />
         <span className="sr-only">
           {emailLabel} {person.name}:
         </span>
@@ -89,17 +89,17 @@ export function ContactMenu({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/15 bg-white px-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink/40"
+        className="press inline-flex min-h-10 items-center gap-2 rounded-card border border-ink/30 px-3.5 text-sm font-[650] text-ink hover:border-ink"
       >
-        <PhoneIcon className="size-4 text-pine-600" />
+        <PhoneIcon className="size-4 text-lamp" />
         {labels.open}
       </button>
       <div
         id={id}
         hidden={!open}
-        className="fade-up absolute right-0 top-[calc(100%+0.6rem)] z-50 w-[21rem] rounded-card bg-white p-5 text-ink shadow-[var(--shadow-lift)]"
+        className="fade-up absolute right-0 top-[calc(100%+0.6rem)] z-50 w-[21rem] origin-top-right rounded-card bg-card p-5 text-ink shadow-[var(--shadow-lift)]"
       >
-        <p className="display text-xl">{labels.title}</p>
+        <p className="display text-2xl">{labels.title}</p>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">{labels.body}</p>
         <ul className="mt-4 divide-y divide-line border-y border-line">
           {people.map((p) => (
@@ -110,10 +110,10 @@ export function ContactMenu({
           ))}
         </ul>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href={links.book} onClick={() => setOpen(false)} className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-sun px-4 text-sm font-semibold text-ink hover:bg-sun-600">
+          <Link href={links.book} onClick={() => setOpen(false)} className="press inline-flex min-h-10 flex-1 items-center justify-center rounded-card border border-ink bg-ink px-4 text-sm font-[650] text-paper hover:border-lamp hover:bg-lamp">
             {labels.book}
           </Link>
-          <Link href={links.contact} onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center justify-center rounded-full border border-ink/15 px-4 text-sm font-semibold hover:border-ink/40">
+          <Link href={links.contact} onClick={() => setOpen(false)} className="press inline-flex min-h-10 items-center justify-center rounded-card border border-ink/30 px-4 text-sm font-[650] hover:border-ink">
             {labels.form}
           </Link>
         </div>

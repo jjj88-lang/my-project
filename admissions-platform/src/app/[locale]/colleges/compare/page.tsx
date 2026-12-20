@@ -68,11 +68,11 @@ export default async function ComparePage({ params, searchParams }: Params) {
       <PageHero eyebrow={t.eyebrow} title={t.title} body={t.body} />
       <Section className="!pt-12">
         {/* A plain GET form: works without JavaScript and keeps the selection in the URL. */}
-        <form method="get" className="grid gap-4 rounded-2xl border border-line bg-card p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-end">
+        <form method="get" className="grid gap-4 rounded-card border border-line bg-card p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-end">
           {Array.from({ length: MAX }, (_, i) => (
             <label key={i} className="block">
               <span className="eyebrow text-muted">{fmt(t.pick, { n: i + 1 })}</span>
-              <select name="c" defaultValue={picked[i]?.slug ?? ""} className="mt-2 h-11 w-full rounded-full border border-line bg-paper px-4 text-[0.95rem]">
+              <select name="c" defaultValue={picked[i]?.slug ?? ""} className="mt-2 h-11 w-full rounded-card border border-line bg-paper px-4 text-[0.95rem]">
                 <option value="">{t.none}</option>
                 {sorted.map((c) => (
                   <option key={c.slug} value={c.slug}>
@@ -82,13 +82,13 @@ export default async function ComparePage({ params, searchParams }: Params) {
               </select>
             </label>
           ))}
-          <button type="submit" className="min-h-11 rounded-full bg-pine-600 px-6 font-medium text-white hover:bg-pine-700">
+          <button type="submit" className="min-h-11 rounded-card bg-ink px-6 font-medium text-paper hover:bg-lamp">
             {t.update}
           </button>
         </form>
 
         {picked.length < 2 ? (
-          <p className="mt-10 rounded-2xl border border-dashed border-line p-10 text-center text-muted">{t.empty}</p>
+          <p className="mt-10 rounded-card border border-dashed border-line p-10 text-center text-muted">{t.empty}</p>
         ) : (
           <div className="relative mt-10 overflow-x-auto">
             <table className="w-full min-w-[42rem] border-collapse text-left text-[0.95rem]">
@@ -109,7 +109,7 @@ export default async function ComparePage({ params, searchParams }: Params) {
               {sections.map((s) => (
                 <tbody key={s.title}>
                   <tr>
-                    <th scope="colgroup" colSpan={picked.length + 1} className="eyebrow border-b border-ink/25 pb-2 pt-8 text-pine-700">
+                    <th scope="colgroup" colSpan={picked.length + 1} className="eyebrow border-b border-ink/25 pb-2 pt-8 text-lamp">
                       {s.title}
                     </th>
                   </tr>
@@ -133,7 +133,7 @@ export default async function ComparePage({ params, searchParams }: Params) {
         )}
         <p className="mt-8 text-sm leading-relaxed text-muted">
           {fmt(d.sourcesBody, { admYear: dataLabels.admissionsYear ?? "", costYear: dataLabels.costAcademicYear ?? "", retrieved: dataLabels.retrieved })}{" "}
-          <Link href={href(locale, "/data-methodology")} className="link-underline font-medium text-pine-700">
+          <Link href={href(locale, "/data-methodology")} className="link-underline font-medium text-lamp">
             {d.methodology}
           </Link>
         </p>

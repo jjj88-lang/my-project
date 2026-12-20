@@ -27,10 +27,13 @@ export const brand = {
     kakaoChannel: "",
     wechatId: "",
   },
+  /** Blue Hour: night, bone and lamp. The same values as the tokens in src/app/globals.css, for places CSS cannot reach (the browser bar, share images). */
   theme: {
-    paper: "#ffffff",
-    pine: "#1b4d3e",
-    sun: "#f7b731",
+    paper: "#090c11",
+    ink: "#efe9dd",
+    muted: "#a9b0b8",
+    lamp: "#f1b869",
+    line: "#262d37",
   },
 } as const;
 

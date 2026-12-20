@@ -23,7 +23,7 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
       <div>
         <div role="group" aria-label={gradeLabel} className="flex flex-wrap gap-2">
           {GRADES.map((g) => (
-            <button key={g} type="button" aria-pressed={grade === g} onClick={() => setGrade(g)} className={`min-h-10 rounded-full border px-5 text-sm font-medium ${grade === g ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`}>
+            <button key={g} type="button" aria-pressed={grade === g} onClick={() => setGrade(g)} className={`min-h-10 rounded-card border px-5 text-sm font-medium ${grade === g ? "border-lamp bg-ink text-paper" : "border-line bg-card hover:border-ink/50"}`}>
               {grades[g]}
             </button>
           ))}
@@ -34,8 +34,8 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
           if (!list.length) return null;
           return (
             <fieldset key={cat} className="mt-8">
-              <legend className="eyebrow text-pine-700">{t.cats[cat]}</legend>
-              <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-card">
+              <legend className="eyebrow text-lamp">{t.cats[cat]}</legend>
+              <ul className="mt-3 divide-y divide-line rounded-card border border-line bg-card">
                 {list.map((i) => (
                   <li key={i.id}>
                     <label className="flex cursor-pointer gap-4 p-5">
@@ -53,9 +53,9 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
         })}
       </div>
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="on-dark rounded-2xl bg-forest p-7 text-paper">
-          <p className="eyebrow text-mist">{grades[grade]}</p>
-          <p className="display mt-2 text-5xl" aria-live="polite">
+        <div className="rounded-card border border-line bg-card p-6 text-ink sm:p-8">
+          <p className="eyebrow text-muted">{grades[grade]}</p>
+          <p className="display num mt-3 text-6xl text-lamp" aria-live="polite">
             {t.progress.replace("{done}", String(count)).replace("{total}", String(total))}
           </p>
           <ul className="mt-6 space-y-3">
@@ -67,25 +67,25 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
                 <li key={cat}>
                   <div className="flex justify-between text-sm">
                     <span>{t.cats[cat]}</span>
-                    <span className="num text-mist">
+                    <span className="num text-muted">
                       {n}/{list.length}
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1.5 rounded-full bg-white/10" aria-hidden="true">
-                    <div className="h-1.5 rounded-full bg-sun transition-[width] duration-300" style={{ width: `${(n / list.length) * 100}%` }} />
+                  <div className="mt-2 h-[3px] bg-ink/15" aria-hidden="true">
+                    <div className="h-[3px] bg-lamp transition-[width] duration-300 ease-out motion-reduce:transition-none" style={{ width: `${(n / list.length) * 100}%` }} />
                   </div>
                 </li>
               );
             })}
           </ul>
         </div>
-        <div className="mt-6 rounded-2xl border border-line bg-card p-7">
+        <div className="mt-6 rounded-card border border-line bg-card p-7">
           <h2 className="text-lg font-semibold">{t.nextTitle}</h2>
           {next.length ? (
             <ol className="mt-4 space-y-4">
               {next.map((i, n) => (
                 <li key={i.id} className="flex gap-3">
-                  <span className="num text-sm text-pine-700">{String(n + 1).padStart(2, "0")}</span>
+                  <span className="num text-sm text-lamp">{String(n + 1).padStart(2, "0")}</span>
                   <span>
                     <span className="block">{i.text}</span>
                     <span className="mt-0.5 block text-sm text-muted">{i.why}</span>

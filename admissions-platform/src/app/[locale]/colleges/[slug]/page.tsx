@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { FinalCta } from "@/components/home/sections";
-import { ButtonLink, Eyebrow, Section, SectionHead, Tag, fmt } from "@/components/ui/primitives";
+import { FinalCta } from "@/components/site/FinalCta";
+import { ButtonLink, Rise, Section, SectionHead, Tag, buttonClass, fmt } from "@/components/ui/primitives";
+import { photoCredit } from "@/components/site/HeroPhoto";
 import { collegeBySlug, colleges, dataLabels, fmtInt, fmtPct, fmtUsd } from "@/lib/colleges";
 import { photoFor } from "@/lib/photos";
 import { href, locales } from "@/i18n/config";
@@ -37,8 +38,8 @@ function RangeBar({ label, lo, hi, min, max }: { label: string; lo: number; hi: 
           {lo}–{hi}
         </span>
       </div>
-      <div className="relative mt-2 h-2 rounded-full bg-ink/10" role="img" aria-label={`${label}: ${lo}–${hi} (${min}–${max})`}>
-        <span className="absolute inset-y-0 rounded-full bg-pine-600" style={{ left: `${left}%`, width: `${width}%` }} />
+      <div className="relative mt-2 h-2 rounded-card bg-ink/10" role="img" aria-label={`${label}: ${lo}–${hi} (${min}–${max})`}>
+        <span className="absolute inset-y-0 rounded-card bg-ink" style={{ left: `${left}%`, width: `${width}%` }} />
       </div>
       <div className="num mt-1 flex justify-between text-[0.7rem] text-muted">
         <span>{min}</span>
@@ -54,8 +55,8 @@ function Bars({ rows, max, format }: { rows: { label: string; value: number | nu
       {rows.map((r) => (
         <li key={r.label} className="grid grid-cols-[minmax(0,11rem)_1fr_auto] items-center gap-3 text-[0.95rem]">
           <span className="text-ink/85">{r.label}</span>
-          <span className="h-2.5 rounded bg-ink/[0.07]" aria-hidden="true">
-            {r.value !== null ? <span className="block h-2.5 rounded bg-pine-600" style={{ width: `${Math.max(1.5, (r.value / max) * 100)}%` }} /> : null}
+          <span className="h-2 bg-ink/15" aria-hidden="true">
+            {r.value !== null ? <span className="block h-2 bg-ink" style={{ width: `${Math.max(1.5, (r.value / max) * 100)}%` }} /> : null}
           </span>
           <span className="num min-w-16 text-right">{r.value !== null ? format(r.value) : "—"}</span>
         </li>
@@ -66,9 +67,9 @@ function Bars({ rows, max, format }: { rows: { label: string; value: number | nu
 
 function Fact({ label, value, note, np }: { label: string; value: string | null; note?: string; np: string }) {
   return (
-    <div className="border-t border-ink/15 py-4">
-      <dt className="text-muted">{label}</dt>
-      <dd className={value ? "num mt-1 text-2xl" : "mt-1 text-muted"}>{value ?? np}</dd>
+    <div className="border-t border-line py-4">
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className={value ? "display num mt-2 text-3xl sm:text-4xl" : "mt-1 text-muted"}>{value ?? np}</dd>
       {note ? <dd className="mt-1 text-xs leading-relaxed text-muted">{note}</dd> : null}
     </div>
   );
@@ -108,79 +109,77 @@ export default async function CollegePage({ params }: Params) {
     ...(c.websiteUrl ? { url: c.websiteUrl } : {}),
   };
   const ext = (url: string, label: ReactNode) => (
-    <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 bg-white px-5 text-[0.95rem] font-semibold hover:border-ink/40">
+    <a href={url} target="_blank" rel="noopener noreferrer" className={buttonClass(photo ? "ghost-dark" : "ghost", "md", "gap-2")}>
       {label}
-      <span aria-hidden="true">↗</span>
+      <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
+      </svg>
     </a>
   );
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
-      <div className="relative overflow-hidden border-b border-line bg-paper-2">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 size-[34rem] rounded-full bg-sage blur-3xl" />
-        <div className="container-x relative pb-12 pt-10 sm:pb-16 sm:pt-14">
-          <div className={photo ? "grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14" : ""}>
-            <div>
-              <Link href={href(locale, "/colleges")} className="text-sm font-semibold text-muted hover:text-ink">
-                ← {d.back}
-              </Link>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {c.groups.includes("ivy") ? <Tag tone="pine">{d.tags.ivy}</Tag> : null}
-                <Tag>{d.tags[c.control]}</Tag>
-                <Tag>{d.tags[c.kind]}</Tag>
-              </div>
-              <h1 className="display mt-5 max-w-4xl text-[2.5rem] sm:text-6xl">{c.name}</h1>
-              <p className="mt-4 text-lg text-muted">
-                {c.city}, {c.state}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {c.websiteUrl ? ext(c.websiteUrl, d.official) : null}
-                {c.netPriceCalculatorUrl ? ext(c.netPriceCalculatorUrl, d.npc) : null}
-                <ButtonLink href={href(locale, `/colleges/compare?c=${c.slug}`)} variant="primary">
-                  {d.compare}
-                </ButtonLink>
-              </div>
+      {/* The college's name as a title card over its photograph, held dark; the six key figures on a slate beneath. */}
+      <div className={`relative isolate -mt-[var(--bar)] overflow-clip ${photo ? "flex min-h-[min(80svh,46rem)] flex-col justify-end" : ""}`}>
+        {photo ? (
+          <>
+            <div className="absolute inset-0 -z-20">
+              <Image src={photo.file} alt="" fill preload sizes="100vw" className="still settle object-cover" style={{ objectPosition: photo.focus }} />
             </div>
-            {photo ? (
-              <figure>
-                <div className="relative aspect-[3/2] overflow-hidden rounded-panel bg-sage shadow-[var(--shadow-lift)]">
-                  <Image
-                    src={photo.file}
-                    alt={fmt(dict.home.why.photoCaption, { subject: photo.subject, college: c.name })}
-                    fill
-                    preload
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="object-cover"
-                    style={{ objectPosition: photo.focus }}
-                  />
-                </div>
-                <figcaption className="mt-2.5 flex flex-wrap justify-between gap-x-4 text-xs text-muted">
-                  <span>{photo.subject}</span>
-                  <Link href={href(locale, "/photo-credits")} className="link-underline">
-                    {fmt(dict.home.hero.credit, { author: photo.author, license: photo.license })}
-                  </Link>
-                </figcaption>
-              </figure>
-            ) : null}
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(9_12_17/0.62)_0%,rgb(9_12_17/0)_26%),linear-gradient(180deg,rgb(9_12_17/0)_22%,rgb(9_12_17/0.8)_68%,#090c11_100%),linear-gradient(rgb(13_27_56/0.32),rgb(13_27_56/0.32))]" />
+          </>
+        ) : null}
+        <div className={`container-x pb-10 ${photo ? "pt-[calc(var(--bar)+7rem)]" : "pt-[calc(var(--bar)+3rem)]"}`}>
+          <Link href={href(locale, "/colleges")} className="link-underline inline-block py-2 text-sm font-semibold">
+            {d.back}
+          </Link>
+          <h1 className="display t-title mt-4 max-w-[12em]">
+            <Rise text={c.name} />
+          </h1>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p className="text-lg text-ink/90">
+              {c.city}, {c.state}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {c.groups.includes("ivy") ? <Tag tone="accent">{d.tags.ivy}</Tag> : null}
+              <Tag>{d.tags[c.control]}</Tag>
+              <Tag>{d.tags[c.kind]}</Tag>
+            </div>
           </div>
-          <dl className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-            {key.map(([label, value, year]) => (
-              <div key={label} className="rounded-2xl border border-line bg-white p-4">
-                <dt className="text-xs font-semibold text-muted">{label}</dt>
-                <dd className={value ? "display num mt-2 text-2xl sm:text-[1.7rem]" : "mt-2 text-muted"}>{value ?? np}</dd>
-                {year ? <dd className="num mt-1 text-[0.7rem] text-muted">{year}</dd> : null}
-              </div>
-            ))}
-          </dl>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {c.websiteUrl ? ext(c.websiteUrl, d.official) : null}
+            {c.netPriceCalculatorUrl ? ext(c.netPriceCalculatorUrl, d.npc) : null}
+            <ButtonLink href={href(locale, `/colleges/compare?c=${c.slug}`)} variant={photo ? "ghost-dark" : "ghost"}>
+              {d.compare}
+            </ButtonLink>
+          </div>
+          {photo ? (
+            <p className="mt-8 max-w-[72ch] text-[0.6875rem] leading-snug text-ink/70">
+              {photoCredit(photo, dict).line}{" "}
+              <Link href={href(locale, "/photo-credits")} className="underline underline-offset-2 hover:text-ink">
+                {dict.site.footer.photoCredits}
+              </Link>
+            </p>
+          ) : null}
         </div>
       </div>
+      <dl className="container-x grid grid-cols-2 border-y border-line md:grid-cols-3 lg:grid-cols-6">
+        {key.map(([label, value, year]) => (
+          <div key={label} className="border-line py-5 pr-4 max-lg:[&:nth-child(n+3)]:border-t md:max-lg:[&:nth-child(3)]:border-t-0 lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
+            <dt className="text-xs font-semibold text-muted">{label}</dt>
+            <dd className={value ? "display num mt-2 text-4xl" : "mt-2 text-muted"}>{value ?? np}</dd>
+            {year ? <dd className="num mt-1.5 text-xs text-muted">{year}</dd> : null}
+          </div>
+        ))}
+      </dl>
 
       <Section labelledBy="c-adm">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
           <div>
             <SectionHead
               id="c-adm"
+              size="sub"
               title={d.admissionsTitle}
               body={a.applied && a.admitted ? fmt(d.admissionsBody, { year: admYear, name: c.shortName, applied: fmtInt(a.applied) ?? "", admitted: fmtInt(a.admitted) ?? "" }) : undefined}
             />
@@ -201,8 +200,8 @@ export default async function CollegePage({ params }: Params) {
             </div>
           </div>
           <div className="reveal space-y-8">
-            <div className="rounded-2xl border border-line bg-card p-7">
-              <h3 className="text-lg font-semibold">{d.scoresTitle}</h3>
+            <div className="rounded-card border border-line bg-card p-6 sm:p-8">
+              <h3 className="text-xl font-[650]">{d.scoresTitle}</h3>
               <p className="mt-1 text-sm text-muted">{d.scoresBody}</p>
               {hasScores ? (
                 <div className="mt-6 space-y-6">
@@ -211,14 +210,14 @@ export default async function CollegePage({ params }: Params) {
                   {a.act25 !== null && a.act75 !== null ? <RangeBar label={d.act} lo={a.act25} hi={a.act75} min={1} max={36} /> : null}
                 </div>
               ) : (
-                <p className="mt-6 rounded-lg bg-paper-2 p-4 text-sm">
+                <p className="mt-6 rounded-card bg-paper-2 p-4 text-sm">
                   <strong className="font-medium">{np}.</strong> {d.scoresMissing}
                 </p>
               )}
               <p className="num mt-5 text-[0.7rem] text-muted">Fall {admYear}</p>
             </div>
-            <div className="rounded-2xl border border-line bg-paper-2 p-7">
-              <h3 className="text-lg font-semibold">{d.policyTitle}</h3>
+            <div className="border-t border-line pt-5">
+              <h3 className="kicker">{d.policyTitle}</h3>
               {policy ? <p className="mt-2">{fmt(policy, { year: admYear })}</p> : null}
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 <Tag tone="accent">{dict.site.common.notVerified}</Tag> {d.policyNote}
@@ -229,9 +228,9 @@ export default async function CollegePage({ params }: Params) {
       </Section>
 
       <Section tone="paper-2" labelledBy="c-cost">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
           <div>
-            <SectionHead id="c-cost" title={d.costTitle} body={d.costBody} />
+            <SectionHead id="c-cost" size="sub" title={d.costTitle} body={d.costBody} />
             <dl className="reveal mt-8">
               {samePrice ? (
                 <Fact label={d.tuition} value={fmtUsd(c.cost.tuitionOutOfState)} np={np} />
@@ -246,14 +245,14 @@ export default async function CollegePage({ params }: Params) {
             </dl>
           </div>
           <div className="reveal">
-            <div className="rounded-2xl border border-line bg-card p-7">
-              <h3 className="text-lg font-semibold">{d.byIncomeTitle}</h3>
+            <div className="rounded-card border border-line bg-card p-6 sm:p-8">
+              <h3 className="text-xl font-[650]">{d.byIncomeTitle}</h3>
               <p className="mt-1 text-sm text-muted">{d.byIncomeBody}</p>
               <div className="mt-6">{incomeRows.length ? <Bars rows={incomeRows} max={incomeMax} format={(v) => `$${Math.round(v).toLocaleString("en-US")}`} /> : <p className="text-muted">{np}</p>}</div>
               <p className="mt-6 text-sm leading-relaxed text-muted">{d.npcBody}</p>
               {c.netPriceCalculatorUrl ? (
-                <a href={c.netPriceCalculatorUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-2 inline-block font-medium text-pine-700">
-                  {d.npc} ↗
+                <a href={c.netPriceCalculatorUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-2 inline-block py-2 font-semibold">
+                  {d.npc}
                 </a>
               ) : null}
             </div>
@@ -267,9 +266,9 @@ export default async function CollegePage({ params }: Params) {
       </Section>
 
       <Section labelledBy="c-out">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
           <div>
-            <SectionHead id="c-out" title={d.outcomesTitle} />
+            <SectionHead id="c-out" size="sub" title={d.outcomesTitle} />
             <dl className="reveal mt-8">
               <Fact label={d.grad} value={fmtPct(c.outcomes.gradRate, 0)} note={d.gradNote} np={np} />
               <Fact label={d.retention} value={fmtPct(c.enrollment.retentionRate, 0)} np={np} />
@@ -277,15 +276,15 @@ export default async function CollegePage({ params }: Params) {
             </dl>
           </div>
           <div className="reveal">
-            <Eyebrow className="text-pine-700">{d.sizeTitle}</Eyebrow>
-            <dl className="mt-4 grid grid-cols-3 gap-x-6">
+            <p className="kicker">{d.sizeTitle}</p>
+            <dl className="mt-4 grid grid-cols-3 gap-x-4 sm:gap-x-6">
               <Fact label={d.undergrads} value={fmtInt(c.enrollment.undergraduate)} np={np} />
               <Fact label={d.grads} value={fmtInt(c.enrollment.graduate)} np={np} />
               <Fact label={d.ratio} value={c.enrollment.studentFacultyRatio !== null ? fmt(d.ratioValue, { n: c.enrollment.studentFacultyRatio }) : null} np={np} />
             </dl>
             {c.fieldsOfStudy.length ? (
               <div className="mt-8">
-                <h3 className="text-lg font-semibold">{d.fieldsTitle}</h3>
+                <h3 className="text-xl font-[650]">{d.fieldsTitle}</h3>
                 <p className="mt-1 text-sm text-muted">{d.fieldsBody}</p>
                 <div className="mt-5">
                   <Bars rows={c.fieldsOfStudy.map((f) => ({ label: f.label, value: f.share }))} max={Math.max(...c.fieldsOfStudy.map((f) => f.share))} format={(v) => `${(v * 100).toFixed(0)}%`} />
@@ -294,19 +293,19 @@ export default async function CollegePage({ params }: Params) {
             ) : null}
           </div>
         </div>
-        <div className="reveal mt-16 rounded-2xl border border-line bg-card p-7">
-          <h2 className="eyebrow text-pine-700">{d.sourcesTitle}</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
+        <div className="mt-16 border-t border-line pt-6">
+          <h2 className="kicker">{d.sourcesTitle}</h2>
+          <p className="mt-3 max-w-[72ch] text-sm leading-relaxed text-muted">
             {fmt(d.sourcesBody, { admYear, costYear: dataLabels.costAcademicYear ?? "", retrieved: dataLabels.retrieved })} IPEDS ID {c.unitid}.{" "}
             <a href={`https://collegescorecard.ed.gov/school/?${c.unitid}`} target="_blank" rel="noopener noreferrer" className="link-underline text-ink">
-              College Scorecard ↗
+              College Scorecard
             </a>{" "}
             ·{" "}
             <Link href={href(locale, "/data-methodology")} className="link-underline text-ink">
               {d.methodology}
             </Link>
           </p>
-          <p className="mt-3 text-xs leading-relaxed text-muted">{dict.site.common.independent}</p>
+          <p className="mt-3 max-w-[72ch] text-xs leading-relaxed text-muted">{dict.site.common.independent}</p>
         </div>
       </Section>
       <FinalCta locale={locale} dict={dict} title={fmt(d.ctaTitle, { name: c.shortName })} body={d.ctaBody} />

@@ -1,64 +1,66 @@
 @import "tailwindcss";
 
+/*
+ * Blue Hour. A film at dusk: a night-blue ground, bone-coloured type, one lamp-coloured accent,
+ * condensed title-card headlines and photographs held dark behind them.
+ * Rules for using these tokens are in docs/BRAND_GUIDELINES.md.
+ */
 @theme {
-  /* Surfaces: white first. */
-  --color-paper: #ffffff;
-  --color-paper-2: #f5f6f1;
-  --color-sage: #e9f0e6;
-  --color-card: #ffffff;
-  --color-line: #e0e5da;
+  /* Surfaces, darkest first. Depth comes from these steps and a hairline, not from drop shadows. */
+  --color-paper: #090c11; /* the page */
+  --color-paper-2: #0d1218; /* a second sheet, one shade up */
+  --color-card: #11161e; /* raised: cards, fields, menus */
+  --color-sage: #161c26; /* inset: a panel inside a card or band */
+  --color-line: #262d37; /* hairline */
 
-  /* Text. */
-  --color-ink: #111a15;
-  --color-muted: #55605a;
+  /* Text. Bone is also the solid plate of a page's one main action. */
+  --color-ink: #efe9dd;
+  --color-muted: #a9b0b8;
 
-  /* Brand: evergreen, with a trail-blaze amber accent. */
-  --color-pine-50: #eef5f0;
-  --color-pine-100: #d9e9df;
-  --color-pine-600: #1b4d3e;
-  --color-pine-700: #143c30;
-  --color-sun: #f7b731;
-  --color-sun-600: #e9a516;
-  --color-sun-100: #fdf0cc;
+  /* The one accent: figures, small labels, the hover of a plate. Never a background for running text. */
+  --color-lamp: #f1b869;
+  --color-lamp-600: #e2a34d;
 
-  /* Deep evergreen, for the few dark accents (a featured card, a callout). */
-  --color-forest: #0f2f25;
-  --color-forest-2: #153a2e;
-  --color-forest-3: #1b4d3e;
-  --color-line-dark: #2a5646;
-  --color-mist: #cfdcd4;
+  /* States. */
+  --color-leaf: #8fd3a8;
+  --color-alert: #ff9f90;
 
-  --color-leaf: #23754d;
-  --color-gold: #946200;
+  --font-display: var(--font-sofia), "Arial Narrow", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --font-display: var(--font-bricolage), var(--font-dm), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-sans: var(--font-dm), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-  /* Motion. One strong ease-out for things that enter or respond; ease-in-out for things that move across the screen. */
+  /* Motion. A strong ease-out for anything that arrives or answers; ease-in-out for things that cross the screen. */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  --container: 1200px;
+  --container: 1560px;
 
-  /* Radii: one for cards and controls that sit inside a section, one for photographs and large panels. */
-  --radius-card: 1.25rem;
-  --radius-panel: 1.75rem;
+  /* Corners are cut, not rounded: a control or card takes 2px, a photograph none. */
+  --radius-card: 2px;
+  --radius-panel: 0px;
 
-  /* Elevation is declared once. Each shadow carries its own hairline, so a raised surface takes a shadow and no border. */
-  --shadow-soft: 0 0 0 1px rgba(17, 26, 21, 0.07), 0 1px 2px rgba(17, 26, 21, 0.04), 0 12px 28px -18px rgba(17, 26, 21, 0.18);
-  --shadow-lift: 0 0 0 1px rgba(17, 26, 21, 0.07), 0 2px 4px rgba(17, 26, 21, 0.04), 0 24px 48px -28px rgba(17, 26, 21, 0.3);
+  /* Elevation is a hairline of bone; a floating layer (menu, dialog) adds one deep shadow. */
+  --shadow-soft: 0 0 0 1px rgb(239 233 221 / 0.1);
+  --shadow-lift: 0 0 0 1px rgb(239 233 221 / 0.14), 0 28px 60px -28px rgb(0 0 0 / 0.8);
 }
 
-/* CJK: Latin glyphs still come from the brand fonts; Chinese and Korean fall through to
-   high-quality system fonts, so nothing is fetched from Google or any third party. */
+:root {
+  /* Page gutter: the same measure the homepage title card is set to. */
+  --pad: clamp(20px, 4.4vw, 64px);
+  /* Height of the bar across the top, so a held photograph can run up behind it. */
+  --bar: 4.5rem;
+  color-scheme: dark;
+}
+
+/* Chinese and Korean: Latin letters and figures still come from the brand faces; Hangul and Hanzi come from a
+   display face of their own for headlines (see src/app/[locale]/cjk-fonts.ts) and from system fonts for running text. */
 html:lang(zh-Hans) {
-  --font-sans: var(--font-dm), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
-  --font-display: var(--font-bricolage), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-sans: var(--font-hanken), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-display: var(--font-sofia), "Trailmark Display SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
 }
 html:lang(ko) {
-  --font-sans: var(--font-dm), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
-  --font-display: var(--font-bricolage), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --font-sans: var(--font-hanken), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --font-display: var(--font-sofia), "Trailmark Display KR", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
 }
 
 @layer base {
@@ -66,14 +68,18 @@ html:lang(ko) {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-padding-top: 6rem;
+    background: var(--color-paper);
+    scrollbar-color: #3a424e var(--color-paper);
   }
   body {
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-size: 1.0625rem;
+    line-height: 1.55;
     text-rendering: optimizeLegibility;
+    caret-color: var(--color-lamp);
+    accent-color: var(--color-lamp);
   }
   /* Browsers give fieldsets a minimum width of their content, which lets a scrolling strip inside one push the whole page sideways. */
   fieldset { min-width: 0; }
@@ -81,16 +87,17 @@ html:lang(ko) {
   .grid > * { min-width: 0; }
   h1, h2, h3 { text-wrap: balance; }
   p, li, dd { text-wrap: pretty; }
-  ::selection { background: var(--color-sun); color: var(--color-ink); }
-  /* Placeholder text is still text: 4.8:1 on white. */
-  ::placeholder { color: #6a746f; opacity: 1; }
+  ::selection { background: var(--color-lamp); color: var(--color-paper); }
+  /* Placeholder text is still text: 5.6:1 on a field. */
+  ::placeholder { color: #8d949d; opacity: 1; }
 
   :focus-visible {
-    outline: 2px solid var(--color-pine-600);
+    outline: 2px solid var(--color-lamp);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 2px;
   }
-  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-sun); }
+  /* On a plate of bone the ring turns to night. */
+  .on-light :focus-visible, .on-light:focus-visible { outline-color: var(--color-paper); }
 
   /* Korean and Chinese break more naturally with these rules. */
   html:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
@@ -102,70 +109,70 @@ html:lang(ko) {
     width: 100%;
     max-width: var(--container);
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--pad);
   }
-  @media (min-width: 640px) { .container-x { padding-inline: 2rem; } }
 
-  /* Headlines: a heavy grotesque, set tight. */
+  /* Headlines: condensed capitals set tight, like a title card. */
   .display {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.026em;
-    line-height: 1.07;
-    font-variation-settings: "opsz" 48;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.006em;
   }
-  html:lang(zh-Hans) .display { font-weight: 700; letter-spacing: 0; line-height: 1.22; }
-  html:lang(ko) .display { font-weight: 800; letter-spacing: -0.03em; line-height: 1.24; }
 
   /* Small label above tables, figures and form groups. Sentence case: a quiet label, not a shout. */
   .eyebrow {
     font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.005em;
+    letter-spacing: 0.01em;
     line-height: 1.35;
   }
   html:lang(zh-Hans) .eyebrow, html:lang(ko) .eyebrow { letter-spacing: 0; }
 
-  /* Kicker: a painted trail blaze, then a short label. Used where the label says something the heading
-     does not (a page's name, a founder's role, who a section is for), not above every heading. */
+  /* Kicker: a short lamp-coloured line. Used only where it says something the heading does not
+     (a page's name, a founder's city, who a section is for). */
   .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.92rem;
+    color: var(--color-lamp);
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: -0.005em;
-  }
-  .kicker::before {
-    content: "";
-    width: 0.5rem;
-    height: 1.05rem;
-    border-radius: 2px;
-    background: var(--color-sun);
-    flex: none;
+    line-height: 1.3;
   }
 
-  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .num { font-variant-numeric: tabular-nums; }
 
+  /* Text link: bone, underlined in lamp; the whole word turns lamp under a pointer. */
   .link-underline {
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-    transition: text-decoration-color 0.2s var(--ease-out);
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--color-lamp);
+    transition: color 0.2s ease;
   }
-  .link-underline:hover { text-decoration-color: currentColor; }
+  @media (hover: hover) and (pointer: fine) {
+    .link-underline:hover { color: var(--color-lamp); }
+  }
+
+  /* Menu link: a hairline draws in from the left under a pointer. */
+  .nav-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.32s var(--ease-out-expo), color 0.2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover { background-size: 100% 1px; }
+  }
+  .nav-link[aria-current="page"] { background-size: 100% 1px; background-image: linear-gradient(var(--color-lamp), var(--color-lamp)); }
 
   .prose-x { max-width: 68ch; }
   .prose-x > * + * { margin-top: 1.1em; }
-  .prose-x h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; font-size: 1.7rem; line-height: 1.15; margin-top: 2.2em; }
-  .prose-x h3 { font-weight: 600; font-size: 1.1rem; margin-top: 1.8em; }
-  .prose-x p, .prose-x li { line-height: 1.7; color: #2a332e; }
+  .prose-x h2 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 2.5rem; line-height: 0.95; margin-top: 1.5em; }
+  .prose-x h3 { font-weight: 650; font-size: 1.15rem; margin-top: 1.8em; }
+  .prose-x p, .prose-x li { line-height: 1.7; color: rgb(239 233 221 / 0.86); }
   .prose-x ul { list-style: disc; padding-left: 1.2em; }
   .prose-x ol { list-style: decimal; padding-left: 1.2em; }
   .prose-x li + li { margin-top: 0.4em; }
-  .prose-x a { color: var(--color-pine-600); text-decoration: underline; text-underline-offset: 0.2em; }
-  html:lang(zh-Hans) .prose-x h2, html:lang(ko) .prose-x h2 { letter-spacing: 0; font-size: 1.55rem; }
+  .prose-x li::marker { color: var(--color-lamp); }
+  .prose-x a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-lamp); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  html:lang(zh-Hans) .prose-x h2, html:lang(ko) .prose-x h2 { font-size: 1.7rem; line-height: 1.25; }
 
   /* Cards. */
   .card-x {
@@ -173,60 +180,165 @@ html:lang(ko) {
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
   }
-  /* Hover lift, for pointers only: on touch screens a hover state sticks after the tap. */
-  .lift { transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.2s var(--ease-out); }
+  /* A card that is a link: its hairline warms to lamp under a pointer. The card itself never moves,
+     so it cannot slide out from under the pointer. */
+  .lift { transition: border-color 0.2s ease, background-color 0.2s ease; }
   @media (hover: hover) and (pointer: fine) {
-    .lift:hover { transform: translateY(-3px); border-color: transparent; box-shadow: var(--shadow-lift); }
+    .lift:hover { border-color: var(--color-lamp); }
   }
-  .lift:active { transform: translateY(-1px) scale(0.995); }
 
   /* Anything pressable answers the press. */
-  .press { transition: transform 0.16s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
+  .press { transition: transform 0.16s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
   .press:active { transform: scale(0.97); }
 
   /* A dotted trail, used to join steps. */
-  .trail-v { background-image: linear-gradient(to bottom, var(--color-pine-600) 45%, transparent 0); background-size: 2px 10px; background-repeat: repeat-y; width: 2px; }
-  .trail-h { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-ink) 28%, transparent) 45%, transparent 0); background-size: 10px 2px; background-repeat: repeat-x; height: 2px; }
+  .trail-v { background-image: linear-gradient(to bottom, var(--color-lamp) 45%, transparent 0); background-size: 1px 10px; background-repeat: repeat-y; width: 1px; }
+  .trail-h { background-image: linear-gradient(to right, color-mix(in srgb, var(--color-ink) 34%, transparent) 45%, transparent 0); background-size: 10px 1px; background-repeat: repeat-x; height: 1px; }
+
+  /* A photograph held dark, the way every campus picture on the site is shown. */
+  .still { filter: brightness(0.62) contrast(1.08) saturate(0.72); }
+  /* A portrait keeps its light; only the colour is calmed so two different photographs sit together. */
+  .portrait { filter: saturate(0.82) contrast(1.04); }
 }
 
-/* Chinese and Korean headings. Unlayered on purpose, so these win over the size utilities:
-   the glyphs are wider and heavier than the Latin display face, and a Chinese headline
-   should break at punctuation rather than in the middle of a word. */
-/* Line height is set here too: the Tailwind size utilities (text-5xl, text-6xl) carry a line height of 1,
-   which crowds two-line headlines, and Chinese and Korean most of all. */
-.display { line-height: 1.06; }
-html:lang(zh-Hans) .display { line-height: 1.26; word-break: keep-all; overflow-wrap: anywhere; }
-html:lang(ko) .display { line-height: 1.28; }
-html:lang(zh-Hans) h1.display, html:lang(ko) h1.display { font-size: clamp(2rem, 4.6vw, 3.4rem); }
-html:lang(zh-Hans) .hero-title, html:lang(ko) .hero-title { font-size: clamp(2.1rem, 4.8vw, 3.6rem); }
-html:lang(zh-Hans) h2.display, html:lang(ko) h2.display { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+/*
+ * Headline sizes. Unlayered on purpose, so these win over the size utilities.
+ * A condensed face needs to be set about one and a half times larger than a normal one to carry the same weight,
+ * so inside .display every size step is re-cut. Chinese and Korean glyphs are full width, so their steps stay near the originals.
+ */
+.display {
+  line-height: 0.9;
+  --text-lg: 1.5rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: 2.625rem;
+  --text-4xl: 3.375rem;
+  --text-5xl: 4.375rem;
+  --text-6xl: 5.625rem;
+  --text-7xl: 7rem;
+  --text-8xl: 9rem;
+}
+html:lang(zh-Hans) .display, html:lang(ko) .display {
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.14;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  --text-lg: 1.25rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 1.9375rem;
+  --text-4xl: 2.375rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.625rem;
+  --text-7xl: 4.25rem;
+  --text-8xl: 5.5rem;
+}
+html:lang(zh-Hans) .display { font-weight: 400; }
+html:lang(ko) .display { font-weight: 400; }
+/* Text a visitor typed (a name, an essay title) can hold characters the cut-down display faces lack, so inside
+   the signed-in pages Korean and Chinese headlines use the system face throughout instead of mixing two. */
+html:lang(zh-Hans) .plain-cjk { --font-display: var(--font-sofia), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+html:lang(ko) .plain-cjk { --font-display: var(--font-sofia), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
+html:lang(zh-Hans) .plain-cjk .display, html:lang(ko) .plain-cjk .display { font-weight: 800; }
 
-/* Scroll reveal. Content is visible by default; motion is opt-in for users who allow it
-   and only once JavaScript has marked the document as ready. */
+/* The three fixed roles. Page title, section title, and the big figure. */
+.t-title { font-size: clamp(3.5rem, 10.4vw, 9.25rem); line-height: 0.86; }
+.t-section { font-size: clamp(2.875rem, 7vw, 6.25rem); line-height: 0.88; }
+.t-figure { font-size: clamp(3.75rem, 9vw, 7.5rem); line-height: 0.8; letter-spacing: 0.004em; }
+/* A founder's city, set as large as the page allows: the place they applied from is the story. */
+.t-place { font-size: clamp(3.5rem, 13.2vw, 12rem); line-height: 0.84; letter-spacing: -0.01em; }
+html:lang(zh-Hans) .t-title, html:lang(ko) .t-title { font-size: clamp(2.5rem, 6.6vw, 5.5rem); line-height: 1.1; }
+html:lang(zh-Hans) .t-section, html:lang(ko) .t-section { font-size: clamp(2rem, 4.6vw, 3.75rem); line-height: 1.14; }
+html:lang(zh-Hans) .t-place, html:lang(ko) .t-place { font-size: clamp(2.75rem, 8.4vw, 7rem); line-height: 1.08; letter-spacing: 0; }
+
+/* Each word of a title sits behind its own mask so it can rise into place; a section title rises as one block.
+   The mask reaches a little past the letters so tall capitals, accents and descenders are never shaved. */
+.rise-word { display: inline-block; clip-path: inset(-0.12em -0.3em -0.18em -0.3em); }
+.rise-word > span { display: inline-block; }
+.rise-in { display: block; clip-path: inset(-0.12em -1em -0.18em -1em); }
+.rise-in > span { display: block; }
+
+/*
+ * Motion. Everything above is the finished state; a visitor who asked for reduced motion, or whose
+ * browser has no scroll-driven animations, gets exactly that. Nothing below hides content by default.
+ */
 @media (prefers-reduced-motion: no-preference) {
-  html.js .reveal {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
+  /* A page title arrives like a title card: each word rises from the line below. */
+  .rise-word > span {
+    animation: rise 0.95s var(--ease-out-expo) both;
+    animation-delay: calc(90ms + var(--n, 0) * 65ms);
   }
-  html.js .reveal.is-in { opacity: 1; transform: none; }
+  /* A held photograph settles as the page opens. */
+  .settle { animation: settle 1.6s var(--ease-out-expo) both; }
 
-  @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .fade-up { animation: fade-up 0.28s var(--ease-out) both; }
-
-  @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.09); } }
-  .kenburns { animation: kenburns 9s ease-out both; }
+  /* Menus and panels. */
+  .fade-up { animation: fade-up 0.24s var(--ease-out) both; }
 
   @keyframes ping-soft { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.6); opacity: 0; } }
   .ping-soft { animation: ping-soft 2.2s var(--ease-out) infinite; transform-box: fill-box; transform-origin: center; }
+
+  @supports (animation-timeline: view()) {
+    /* The bar across the top is clear over the first screen and takes a ground once the page moves. */
+    .site-bar {
+      animation: bar-ground linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 140px;
+    }
+    /* A section title rises into its mask as it comes into view. */
+    .rise-in > span {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    /* A held photograph drifts inside its frame while it crosses the screen. */
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes rise { from { transform: translateY(130%); } }
+@keyframes rise-in { from { transform: translateY(70%); opacity: 0; } }
+@keyframes settle { from { transform: scale(1.07); opacity: 0.2; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+@keyframes drift { from { transform: translateY(-4%) scale(1.1); } to { transform: translateY(4%) scale(1.1); } }
+@keyframes bar-ground {
+  from { background-color: rgb(9 12 17 / 0); border-color: rgb(38 45 55 / 0); backdrop-filter: blur(0); }
+  to { background-color: rgb(9 12 17 / 0.82); border-color: rgb(38 45 55 / 1); backdrop-filter: blur(14px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .press:active, .lift:active, .lift:hover { transform: none; }
+  .press:active { transform: none; }
 }
 
 @media print {
   header, footer, .no-print { display: none !important; }
-  body { background: #fff; }
+  html, body { background: #fff; color: #111; }
+}
+
+/* The phone menu fades up as it opens; it closes at once, because leaving should never wait. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-sheet[open] { animation: fade-up 0.22s var(--ease-out) both; }
+}
+
+/* The services menu on a wide screen: each name is a title-card line. On a phone the same buttons are chips. */
+@media (min-width: 1024px) {
+  .tab-title {
+    font-family: var(--font-display);
+    font-size: 3.25rem;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.006em;
+    text-transform: uppercase;
+  }
+  html:lang(zh-Hans) .tab-title, html:lang(ko) .tab-title {
+    font-size: 2.125rem;
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: 0;
+    text-transform: none;
+  }
 }

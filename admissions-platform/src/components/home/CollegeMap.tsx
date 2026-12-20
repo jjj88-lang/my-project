@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Arrow, buttonClass } from "@/components/ui/primitives";
+import { buttonClass, chipClass } from "@/components/ui/primitives";
 
 export interface MapCollege {
   slug: string;
@@ -94,21 +94,20 @@ export function CollegeMap({
   }, [colleges, selected, hovered]);
 
   if (!current) return null;
-  const chip = (on: boolean) =>
-    `press min-h-9 rounded-full border px-3.5 text-sm font-semibold ${on ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-white text-ink/75 hover:text-ink"}`;
+  const chip = (on: boolean) => chipClass(on, "!px-3.5");
 
   return (
-    <div className="reveal mt-12 grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-      <div className="flex flex-col rounded-panel bg-paper-2 p-4 sm:p-6">
+    <div className="mt-12 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+      <div className="flex flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div role="group" aria-label={labels.region} className="flex flex-wrap gap-1.5">
+          <div role="group" aria-label={labels.region} className="flex flex-wrap gap-2">
             {(Object.keys(labels.regions) as RegionKey[]).map((r) => (
               <button key={r} type="button" aria-pressed={region === r} onClick={() => setRegion(r)} className={chip(region === r)}>
                 {labels.regions[r]}
               </button>
             ))}
           </div>
-          <div role="group" aria-label={labels.filter} className="flex flex-wrap gap-1.5">
+          <div role="group" aria-label={labels.filter} className="flex flex-wrap gap-2">
             {(Object.keys(labels.filters) as FilterKey[]).map((f) => (
               <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={chip(filter === f)}>
                 {labels.filters[f]}
@@ -117,9 +116,9 @@ export function CollegeMap({
           </div>
         </div>
 
-        <div className="relative mt-4 flex flex-1 items-center overflow-hidden rounded-card bg-white">
+        <div className="relative mt-5 flex flex-1 items-center overflow-hidden border border-line bg-paper-2">
           <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={labels.map} className="block h-auto w-full select-none">
-            <g style={{ transform: `translate(${tx}px, ${ty}px) scale(${k})`, transition: "transform 0.6s cubic-bezier(0.77, 0, 0.175, 1)" }}>
+            <g className="transition-transform duration-[600ms] ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none" style={{ transform: `translate(${tx}px, ${ty}px) scale(${k})` }}>
               {children}
               {order.map((c) => {
                 const on = c.slug === selected;
@@ -134,9 +133,9 @@ export function CollegeMap({
                     className="cursor-pointer"
                     opacity={dim ? 0.22 : 1}
                   >
-                    {on ? <circle r={8 / k} fill="none" stroke="#e9a516" strokeWidth={2 / k} className="ping-soft" /> : null}
+                    {on ? <circle r={8 / k} fill="none" stroke="#f1b869" strokeWidth={2 / k} className="ping-soft" /> : null}
                     <circle r={14 / k} fill="transparent" />
-                    <circle r={(on ? 8 : c.slug === hovered ? 7 : 5.5) / k} fill={on ? "#f7b731" : "#1b4d3e"} stroke={on ? "#111a15" : "#ffffff"} strokeWidth={(on ? 2 : 1.5) / k} />
+                    <circle r={(on ? 8 : c.slug === hovered ? 7 : 5.5) / k} fill={on ? "#f1b869" : "#efe9dd"} stroke="#090c11" strokeWidth={(on ? 2 : 1.5) / k} />
                   </g>
                 );
               })}
@@ -147,8 +146,8 @@ export function CollegeMap({
                   textAnchor={label.x * k + tx > W - 130 ? "end" : label.x * k + tx < 130 ? "start" : "middle"}
                   fontSize={15 / k}
                   fontWeight={700}
-                  fill="#111a15"
-                  stroke="#ffffff"
+                  fill="#efe9dd"
+                  stroke="#090c11"
                   strokeWidth={4 / k}
                   paintOrder="stroke"
                   strokeLinejoin="round"
@@ -163,7 +162,7 @@ export function CollegeMap({
 
         <label className="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold">
           {labels.list}
-          <select value={current.slug} onChange={(e) => setSelected(e.target.value)} className="min-h-11 min-w-0 flex-1 rounded-full border border-ink/20 bg-white px-4 text-[0.95rem] font-normal">
+          <select value={current.slug} onChange={(e) => setSelected(e.target.value)} className="min-h-12 min-w-0 flex-1 rounded-card border border-ink/30 bg-card px-4 text-base font-normal text-ink outline-none transition-colors duration-150 hover:border-ink/50 focus-visible:border-ink">
             {[...colleges]
               .sort((a, b) => a.name.localeCompare(b.name))
               .map((c) => (
@@ -175,36 +174,35 @@ export function CollegeMap({
         </label>
       </div>
 
-      <article aria-live="polite" className="flex flex-col overflow-hidden rounded-panel border border-line bg-white">
-        <div className="relative aspect-[16/10] bg-sage">
+      <article aria-live="polite" className="flex flex-col">
+        <div className="relative aspect-[16/10] overflow-hidden bg-card">
           {current.photo ? (
-            <Image key={current.photo.src} src={current.photo.src} alt={current.photo.alt} fill sizes="(min-width: 1024px) 420px, 100vw" className="fade-up object-cover" style={{ objectPosition: current.photo.focus }} />
+            <Image key={current.photo.src} src={current.photo.src} alt={current.photo.alt} fill sizes="(min-width: 1024px) 420px, 100vw" className="still object-cover" style={{ objectPosition: current.photo.focus }} />
           ) : null}
-          <div className="absolute left-4 top-4 flex flex-wrap gap-1.5">
+          <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
             {current.tags.map((t) => (
-              <span key={t} className="rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-ink shadow-sm">
+              <span key={t} className="rounded-card bg-paper/85 px-2 py-1 text-xs font-semibold text-ink">
                 {t}
               </span>
             ))}
           </div>
         </div>
-        <div key={current.slug} className="fade-up flex flex-1 flex-col p-6 sm:p-7">
-          <h3 className="display text-2xl sm:text-3xl">{current.name}</h3>
+        <div key={current.slug} className="fade-up flex flex-1 flex-col pt-5">
+          <h3 className="display text-4xl">{current.name}</h3>
           <p className="mt-1 text-muted">{current.place}</p>
-          <dl className="mt-5 grid grid-cols-2 gap-2.5">
+          <dl className="mt-5 grid grid-cols-2 gap-x-8 border-t border-line">
             {current.stats.map((s) => (
-              <div key={s.label} className="rounded-xl bg-paper-2 p-3.5">
+              <div key={s.label} className="border-b border-line py-3">
                 <dt className="text-xs text-muted">{s.label}</dt>
-                <dd className="num mt-1 text-lg font-semibold">{s.value}</dd>
+                <dd className="display num mt-1.5 text-3xl">{s.value}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-auto pt-6">
-            <Link href={current.href} className={buttonClass("primary", "md", "w-full")}>
+            <Link href={current.href} className={buttonClass("ghost", "md", "w-full")}>
               {labels.profile}
-              <Arrow className="transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5" />
             </Link>
-            {current.photo ? <p className="mt-3 text-center text-xs text-muted">{current.photo.credit}</p> : null}
+            {current.photo ? <p className="mt-3 text-[0.6875rem] leading-snug text-muted">{current.photo.credit}</p> : null}
           </div>
         </div>
       </article>

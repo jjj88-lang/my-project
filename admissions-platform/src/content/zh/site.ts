@@ -35,6 +35,7 @@ export const site: DeepPartial<Dictionary["site"]> = {
   },
   common: {
     learnMore: "了解更多",
+    photoTreated: "图片经过调暗和裁剪。",
     seeAll: "查看全部",
     readMore: "阅读全文",
     back: "返回",
@@ -88,7 +89,7 @@ export const site: DeepPartial<Dictionary["site"]> = {
     by: "摄影：{author}",
     license: "许可协议",
     resized: "改动：调整了尺寸。",
-    cropped: "改动：裁剪并调整了尺寸。",
+    cropped: "改动：裁剪、调整尺寸并调暗。",
     source: "维基共享资源上的原图",
     note: "展示某所大学的校园照片，并不表示该校与我们有任何关联。摄影者和照片中的大学均未认可 Trailmark Admissions。如果许可协议要求以相同方式共享改编作品，我们调整尺寸后的版本也按同一协议提供。",
   },

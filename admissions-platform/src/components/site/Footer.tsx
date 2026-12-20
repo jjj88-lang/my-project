@@ -8,6 +8,10 @@ import { Logo } from "./Logo";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { NewsletterForm } from "./NewsletterForm";
 
+/**
+ * Every page ends on the three people: their names, numbers and addresses first, then the
+ * site map, then the standing disclaimers.
+ */
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const n = dict.site.nav;
   const f = dict.site.footer;
@@ -41,6 +45,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         ["/methodology", n.methodology],
         ["/contact", n.contact],
         ["/book", n.bookShort],
+        ["/login", n.signIn],
       ],
     },
     {
@@ -60,29 +65,44 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   ] as const;
 
   return (
-    <footer className="border-t border-line bg-paper-2 text-ink">
-      <div className="container-x py-14 sm:py-18">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">
-          <div>
-            <Logo />
-            <p className="mt-4 max-w-xs text-muted">{f.tagline}</p>
-            <div className="mt-8 max-w-sm">
-              <h2 className="display text-xl">{f.newsletterTitle}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{f.newsletterBody}</p>
-              <NewsletterForm
-                locale={locale}
-                labels={{ placeholder: f.newsletterPlaceholder, cta: f.newsletterCta, consent: f.newsletterConsent, ok: f.newsletterOk, error: dict.site.common.errorGeneric, sending: dict.site.common.sending, rate: dict.site.common.errorRate, invalid: dict.app.errors.email }}
-              />
-            </div>
+    <footer className="border-t border-line bg-paper text-ink">
+      <div className="container-x pb-10 pt-16 sm:pt-24">
+        <section aria-labelledby="footer-contact">
+          <div className="grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+            <h2 id="footer-contact" className="display text-5xl sm:text-6xl">
+              {c.title}
+            </h2>
+            <p className="max-w-[44ch] text-muted">{c.body}</p>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <ul className="mt-10 grid border-t border-line sm:grid-cols-3">
+            {founders.map((p) => (
+              <li key={p.slug} className="border-b border-line py-6 sm:border-b-0 sm:border-l sm:py-7 sm:pl-[clamp(1rem,2.4vw,2.5rem)] sm:first:border-l-0 sm:first:pl-0">
+                <p className="display text-3xl">{p.name}</p>
+                <ContactLines person={{ name: p.name, ...p.contact }} callLabel={c.call} emailLabel={c.email} className="mt-3 text-ink/90" />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mt-4 grid gap-x-16 gap-y-12 border-t border-line pt-12 sm:mt-0 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div className="max-w-sm">
+            <Logo />
+            <p className="mt-4 text-muted">{f.tagline}</p>
+            <h2 className="mt-9 font-[650]">{f.newsletterTitle}</h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{f.newsletterBody}</p>
+            <NewsletterForm
+              locale={locale}
+              labels={{ placeholder: f.newsletterPlaceholder, cta: f.newsletterCta, consent: f.newsletterConsent, ok: f.newsletterOk, error: dict.site.common.errorGeneric, sending: dict.site.common.sending, rate: dict.site.common.errorRate, invalid: dict.app.errors.email }}
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
             {cols.map((col) => (
               <nav key={col.title} aria-label={col.title}>
-                <h2 className="text-sm font-semibold text-ink">{col.title}</h2>
-                <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+                <h2 className="kicker">{col.title}</h2>
+                <ul className="mt-3 text-[0.9375rem]">
                   {col.links.map(([path, label]) => (
                     <li key={path}>
-                      <Link href={href(locale, path)} className="text-muted hover:text-ink">
+                      <Link href={href(locale, path)} className="flex min-h-10 items-center text-muted transition-colors duration-150 hover:text-ink sm:min-h-8">
                         {label}
                       </Link>
                     </li>
@@ -93,33 +113,18 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
         </div>
 
-        <section aria-labelledby="footer-contact" className="mt-12 rounded-card border border-line bg-white p-6 sm:p-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="footer-contact" className="display text-2xl">
-              {c.title}
-            </h2>
-            <p className="text-sm text-muted">{c.body}</p>
+        <div className="mt-14 grid gap-x-16 gap-y-3 border-t border-line pt-8 text-sm leading-relaxed text-muted lg:grid-cols-2">
+          <p className="max-w-[60ch]">{dict.site.common.independent}</p>
+          <div className="max-w-[60ch] space-y-3">
+            <p>{dict.site.common.noGuarantee}</p>
+            {translationStatus[locale] === "machine-draft" ? <p>{f.translationNotice}</p> : null}
           </div>
-          <ul className="mt-6 grid gap-6 sm:grid-cols-3">
-            {founders.map((p) => (
-              <li key={p.slug}>
-                <p className="font-semibold">{p.name}</p>
-                <ContactLines person={{ name: p.name, ...p.contact }} callLabel={c.call} emailLabel={c.email} className="mt-2 text-ink/85" />
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <div className="mt-10 text-sm leading-relaxed text-muted">
-          <p className="max-w-[52ch]">{dict.site.common.independent}</p>
-          <p className="mt-3 max-w-[52ch]">{dict.site.common.noGuarantee}</p>
-          {translationStatus[locale] === "machine-draft" ? <p className="mt-3 max-w-[52ch]">{f.translationNotice}</p> : null}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-            <p>
-              © {new Date().getFullYear()} {brand.legalName}. {f.rights}
-            </p>
-            <LocaleSwitcher current={locale} label={n.language} />
-          </div>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
+          <p>
+            © {new Date().getFullYear()} {brand.legalName}. {f.rights}
+          </p>
+          <LocaleSwitcher current={locale} label={n.language} />
         </div>
       </div>
     </footer>

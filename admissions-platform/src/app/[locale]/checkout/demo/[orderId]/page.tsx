@@ -28,7 +28,7 @@ export default async function DemoPaymentPage({ params }: { params: Promise<{ lo
   const item = (dict.pricing.items as Record<string, { name: string } | undefined>)[order.packageSlug]?.name ?? order.packageSlug;
   return (
     <AuthShell title={t.demoTitle} body={t.demoBody}>
-      <dl className="rounded-2xl border border-line bg-card p-5 text-sm">
+      <dl className="rounded-card border border-line bg-card p-5 text-sm">
         <div className="flex justify-between gap-4">
           <dt className="text-muted">{t.summary}</dt>
           <dd className="text-right font-medium">{item}</dd>

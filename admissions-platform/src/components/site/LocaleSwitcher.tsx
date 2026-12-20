@@ -13,8 +13,8 @@ import { localeMeta, locales, switchLocalePath, type Locale } from "@/i18n/confi
  */
 export function LocaleSwitcher({ current, label, tone = "light" }: { current: Locale; label: string; tone?: "dark" | "light" }) {
   const pathname = usePathname() || `/${current}`;
-  const idle = tone === "dark" ? "text-mist hover:text-white" : "text-muted hover:text-ink";
-  const active = tone === "dark" ? "text-white" : "text-ink";
+  const idle = tone === "dark" ? "text-muted hover:text-ink" : "text-muted hover:text-ink";
+  const active = tone === "dark" ? "text-ink" : "text-ink";
   // The current language is marked with weight and an underline, not colour alone.
   return (
     <nav aria-label={label} className="flex items-center gap-1 text-sm">
@@ -29,7 +29,7 @@ export function LocaleSwitcher({ current, label, tone = "light" }: { current: Lo
             onClick={() => {
               document.cookie = `locale=${l}; path=/; max-age=31536000; samesite=lax`;
             }}
-            className={`rounded px-1 py-1 ${l === current ? `${active} font-semibold underline decoration-sun decoration-2 underline-offset-4` : idle}`}
+            className={`inline-flex min-h-9 items-center px-1 ${l === current ? `${active} font-semibold underline decoration-lamp decoration-1 underline-offset-[6px]` : idle}`}
           >
             {localeMeta[l].short}
           </a>

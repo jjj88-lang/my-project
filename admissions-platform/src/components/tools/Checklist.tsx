@@ -23,7 +23,7 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
     setEntries((prev) => [...prev, { id, name: name.trim(), url, deadline: "", notes: "", done: [] }]);
   };
   const patch = (id: string, change: Partial<Entry>) => setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, ...change } : e)));
-  const field = "h-11 rounded-full border border-line bg-card px-4 text-[0.95rem]";
+  const field = "h-11 rounded-card border border-line bg-card px-4 text-[0.95rem]";
 
   return (
     <div>
@@ -59,7 +59,7 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
           </label>
           <div className="mt-2 flex gap-2">
             <input id="custom-college" value={custom} onChange={(e) => setCustom(e.target.value)} maxLength={80} className={`${field} min-w-0 flex-1`} />
-            <button type="submit" className="min-h-11 rounded-full bg-pine-600 px-5 text-sm font-medium text-white hover:bg-pine-700">
+            <button type="submit" className="min-h-11 rounded-card bg-ink px-5 text-sm font-medium text-paper hover:bg-lamp">
               {t.add}
             </button>
           </div>
@@ -67,11 +67,11 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
       </div>
 
       {entries.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-dashed border-line p-10 text-center text-muted">{t.empty}</p>
+        <p className="mt-8 rounded-card border border-dashed border-line p-10 text-center text-muted">{t.empty}</p>
       ) : (
         <ul className="mt-8 grid gap-6 lg:grid-cols-2">
           {entries.map((e) => (
-            <li key={e.id} className="rounded-2xl border border-line bg-card p-6">
+            <li key={e.id} className="rounded-card border border-line bg-card p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h2 className="text-xl font-medium">{e.name}</h2>
@@ -81,15 +81,15 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
                   ×
                 </button>
               </div>
-              <div className="mt-3 h-1.5 rounded-full bg-ink/10" aria-hidden="true">
-                <div className="h-1.5 rounded-full bg-pine-600 transition-[width] duration-300" style={{ width: `${(e.done.length / keys.length) * 100}%` }} />
+              <div className="mt-3 h-1.5 rounded-card bg-ink/10" aria-hidden="true">
+                <div className="h-1.5 rounded-card bg-ink transition-[width] duration-300" style={{ width: `${(e.done.length / keys.length) * 100}%` }} />
               </div>
               <label className="mt-5 block text-sm">
                 <span className="text-muted">{t.deadline}</span>
-                <input type="date" value={e.deadline} onChange={(ev) => patch(e.id, { deadline: ev.target.value })} className="mt-1 block h-10 w-full rounded-lg border border-line bg-paper px-3" />
+                <input type="date" value={e.deadline} onChange={(ev) => patch(e.id, { deadline: ev.target.value })} className="mt-1 block h-10 w-full rounded-card border border-line bg-paper px-3" />
               </label>
               {e.url ? (
-                <a href={e.url} target="_blank" rel="noopener noreferrer" className="link-underline mt-2 inline-block text-sm font-medium text-pine-700">
+                <a href={e.url} target="_blank" rel="noopener noreferrer" className="link-underline mt-2 inline-block text-sm font-medium text-lamp">
                   {t.officialSite} ↗
                 </a>
               ) : null}
@@ -110,7 +110,7 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
               </ul>
               <label className="mt-5 block text-sm">
                 <span className="text-muted">{t.notes}</span>
-                <textarea value={e.notes} onChange={(ev) => patch(e.id, { notes: ev.target.value })} rows={2} maxLength={500} className="mt-1 block w-full rounded-lg border border-line bg-paper p-3" />
+                <textarea value={e.notes} onChange={(ev) => patch(e.id, { notes: ev.target.value })} rows={2} maxLength={500} className="mt-1 block w-full rounded-card border border-line bg-paper p-3" />
               </label>
             </li>
           ))}

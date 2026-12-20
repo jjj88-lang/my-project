@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FinalCta } from "@/components/home/sections";
+import { FinalCta } from "@/components/site/FinalCta";
 import { Check, Eyebrow, Section, Tag, fmt } from "@/components/ui/primitives";
 import { brand } from "@/brand.config";
 import { en } from "@/content/en";
@@ -71,7 +71,7 @@ export default async function ArticlePage({ params }: Params) {
                   <ul className="mt-5 space-y-2.5 text-lg">
                     {s.list.map((li) => (
                       <li key={li} className="flex gap-3">
-                        <Check className="mt-1.5 text-pine-700" />
+                        <Check className="mt-1.5 text-lamp" />
                         {li}
                       </li>
                     ))}
@@ -84,8 +84,8 @@ export default async function ArticlePage({ params }: Params) {
             </p>
           </article>
           <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-2xl border border-line bg-card p-7">
-              <Eyebrow className="text-pine-700">{t.page.takeaways}</Eyebrow>
+            <div className="rounded-card border border-line bg-card p-7">
+              <Eyebrow className="text-lamp">{t.page.takeaways}</Eyebrow>
               <ul className="mt-4 space-y-3">
                 {a.takeaways.map((k) => (
                   <li key={k} className="border-t border-line pt-3 leading-relaxed first:border-0 first:pt-0">
@@ -94,8 +94,8 @@ export default async function ArticlePage({ params }: Params) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-line bg-paper-2 p-7">
-              <Eyebrow className="text-pine-700">{t.page.sources}</Eyebrow>
+            <div className="rounded-card border border-line bg-paper-2 p-7">
+              <Eyebrow className="text-lamp">{t.page.sources}</Eyebrow>
               <ul className="mt-4 space-y-2.5">
                 {a.sources.map((s) => (
                   <li key={s.url}>
@@ -115,7 +115,7 @@ export default async function ArticlePage({ params }: Params) {
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {more.map((m) => (
             <li key={m.slug}>
-              <Link href={href(locale, `/resources/${m.slug}`)} className="block h-full rounded-2xl border border-line bg-card p-6 transition-colors hover:bg-paper">
+              <Link href={href(locale, `/resources/${m.slug}`)} className="block h-full rounded-card border border-line bg-card p-6 transition-colors hover:bg-paper">
                 <Tag>{t.page.categories[m.category]}</Tag>
                 <h3 className="mt-4 text-xl font-medium">{m.title}</h3>
                 <p className="mt-2 text-muted">{m.description}</p>

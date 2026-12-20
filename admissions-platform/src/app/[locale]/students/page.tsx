@@ -1,4 +1,4 @@
-import { FinalCta } from "@/components/home/sections";
+import { FinalCta } from "@/components/site/FinalCta";
 import { Blocks } from "@/components/site/Blocks";
 import { ButtonLink, PageHero } from "@/components/ui/primitives";
 import { href } from "@/i18n/config";

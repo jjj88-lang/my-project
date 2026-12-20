@@ -1,5 +1,5 @@
 import { BookingForm } from "@/components/booking/BookingForm";
-import { ButtonLink, Check, PageHero, Section } from "@/components/ui/primitives";
+import { ButtonLink, PageHero, Section } from "@/components/ui/primitives";
 import { brand } from "@/brand.config";
 import { href, localeMeta } from "@/i18n/config";
 import { loadLocale, pageMeta } from "@/lib/page";
@@ -27,12 +27,12 @@ export default async function BookPage({ params, searchParams }: Params) {
     <>
       <PageHero eyebrow={t.eyebrow} title={kind === "session" ? t.sessionTitle : t.title} body={kind === "session" ? t.sessionBody : t.body} />
       {brand.stage === "preview" ? (
-        <div role="note" className="border-b border-pine-600/30 bg-pine-600/10">
-          <p className="container-x py-3 text-sm text-pine-700">{t.demoNotice}</p>
+        <div role="note" className="border-t border-line">
+          <p className="container-x py-4 text-sm text-lamp">{t.demoNotice}</p>
         </div>
       ) : null}
       <Section className="!pt-14">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-20">
+        <div className="grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
           {mentors.length ? (
             <BookingForm
               mentors={mentors}
@@ -47,27 +47,24 @@ export default async function BookPage({ params, searchParams }: Params) {
               privacyLabel={dict.site.footer.privacy}
             />
           ) : (
-            <div className="rounded-2xl border border-dashed border-line p-10">
+            <div className="rounded-card border border-dashed border-line p-10">
               <h2 className="display text-3xl">{t.noSlots}</h2>
               <p className="mt-3 text-muted">{t.noSlotsBody}</p>
-              <ButtonLink href={href(locale, "/contact")} className="mt-6" arrow>
+              <ButtonLink href={href(locale, "/contact")} className="mt-6">
                 {t.noSlotsCta}
               </ButtonLink>
             </div>
           )}
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-2xl border border-line bg-card p-7">
-              <h2 className="text-lg font-semibold">{intro.name}</h2>
-              <p className="mt-1 text-muted">{intro.tagline}</p>
-              <ul className="mt-5 space-y-2.5 text-[0.95rem]">
-                {intro.includes.map((line) => (
-                  <li key={line} className="flex gap-3">
-                    <Check className="mt-1 text-pine-700" />
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <h2 className="display text-4xl">{intro.name}</h2>
+            <p className="mt-3 text-muted">{intro.tagline}</p>
+            <ul className="mt-6 border-t border-line text-[0.9375rem]">
+              {intro.includes.map((line) => (
+                <li key={line} className="border-b border-line py-3">
+                  {line}
+                </li>
+              ))}
+            </ul>
             <p className="mt-5 text-xs leading-relaxed text-muted">{dict.site.common.noGuarantee}</p>
           </aside>
         </div>

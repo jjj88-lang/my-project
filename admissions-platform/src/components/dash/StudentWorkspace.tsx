@@ -39,8 +39,8 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
                 active.map((e) => (
                   <div key={e.id}>
                     <p className="font-medium">{items[e.packageSlug]?.name ?? e.packageSlug}</p>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line" role="img" aria-label={fmt(t.student.sessionsUsed, { used: e.sessionsUsed, total: e.sessionsTotal })}>
-                      <div className="h-full rounded-full bg-pine-600" style={{ width: `${e.sessionsTotal ? Math.round((e.sessionsUsed / e.sessionsTotal) * 100) : 0}%` }} />
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-card bg-line" role="img" aria-label={fmt(t.student.sessionsUsed, { used: e.sessionsUsed, total: e.sessionsTotal })}>
+                      <div className="h-full rounded-card bg-ink" style={{ width: `${e.sessionsTotal ? Math.round((e.sessionsUsed / e.sessionsTotal) * 100) : 0}%` }} />
                     </div>
                     <p className="num mt-1.5 text-xs text-muted">{fmt(t.student.sessionsUsed, { used: e.sessionsUsed, total: e.sessionsTotal })}</p>
                   </div>
@@ -49,7 +49,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
                 <p>
                   {t.student.noEnrollment}{" "}
                   {data.rel.self || data.rel.parent ? (
-                    <Link href={href(locale, "/pricing")} className="font-medium text-pine-700 underline underline-offset-2">
+                    <Link href={href(locale, "/pricing")} className="font-medium text-lamp underline underline-offset-2">
                       {t.student.browse}
                     </Link>
                   ) : null}
@@ -96,12 +96,12 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
                     {data.allow("tasks:toggle") ? (
                       <form action={toggleTask} className="pt-0.5">
                         <input type="hidden" name="taskId" value={task.id} />
-                        <button aria-label={`${isDone ? t.tasks.markOpen : t.tasks.markDone}: ${task.title}`} className={`grid size-6 place-items-center rounded-md border text-xs ${isDone ? "border-leaf bg-leaf text-white" : "border-ink/40 bg-card hover:border-ink"}`}>
+                        <button aria-label={`${isDone ? t.tasks.markOpen : t.tasks.markDone}: ${task.title}`} className={`grid size-6 place-items-center rounded-card border text-xs ${isDone ? "border-leaf bg-leaf text-ink" : "border-ink/40 bg-card hover:border-ink"}`}>
                           <span aria-hidden="true">{isDone ? "✓" : ""}</span>
                         </button>
                       </form>
                     ) : (
-                      <span aria-hidden="true" className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border text-xs ${isDone ? "border-leaf bg-leaf text-white" : "border-line"}`}>
+                      <span aria-hidden="true" className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-card border text-xs ${isDone ? "border-leaf bg-leaf text-ink" : "border-line"}`}>
                         {isDone ? "✓" : ""}
                       </span>
                     )}
@@ -362,7 +362,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
           {data.notes.length ? (
             <ul className="space-y-5">
               {data.notes.map((n) => (
-                <li key={n.id} className="border-l-2 border-pine-600 pl-4">
+                <li key={n.id} className="border-l-2 border-lamp pl-4">
                   <p className="num text-xs text-muted">
                     {day(n.heldOn, dl)} · {n.mentorName}
                   </p>
@@ -447,7 +447,7 @@ export function StudentWorkspace({ data, viewer, locale, dict }: { data: Student
               {data.messages.map((m) => {
                 const mine = m.authorId === viewer.id;
                 return (
-                  <li key={m.id} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.95rem] ${mine ? "ml-auto bg-pine-600 text-white" : "border border-line bg-card"}`}>
+                  <li key={m.id} className={`max-w-[85%] rounded-card px-4 py-2.5 text-[0.95rem] ${mine ? "ml-auto bg-ink text-paper" : "border border-line bg-card"}`}>
                     <p className={`num text-xs ${mine ? "text-paper/70" : "text-muted"}`}>
                       {m.authorName} · {t.roles[m.authorRole as keyof typeof t.roles] ?? m.authorRole} · {moment(m.createdAt, viewer.timezone, dl)}
                     </p>

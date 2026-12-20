@@ -33,7 +33,7 @@ export function ActionForm({
 
   if (state.status === "ok" && success) {
     return (
-      <div ref={alertRef} tabIndex={-1} role="status" className="rounded-2xl border border-leaf/30 bg-leaf/10 p-6 text-ink outline-none">
+      <div ref={alertRef} tabIndex={-1} role="status" className="rounded-card border border-leaf/40 p-6 text-ink outline-none">
         {success}
       </div>
     );
@@ -46,7 +46,7 @@ export function ActionForm({
         <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
         {children}
         {state.status === "error" ? (
-          <div ref={alertRef} tabIndex={-1} role="alert" className="mt-5 rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700 outline-none">
+          <div ref={alertRef} tabIndex={-1} role="alert" className="mt-5 rounded-card border border-alert/60 px-4 py-3 text-sm text-alert outline-none">
             {errors[state.code ?? "generic"] ?? errors.generic}
           </div>
         ) : null}
@@ -70,7 +70,8 @@ export function keepValues(formAction: (formData: FormData) => void) {
   };
 }
 
-const control = "mt-1.5 block w-full rounded-xl border bg-card px-4 text-[0.95rem] outline-none transition-colors focus-visible:border-ink";
+// A field is a raised plate with a hairline; the hairline turns bone while it has focus, coral when the entry needs fixing.
+const control = "mt-2 block w-full rounded-card border bg-card px-4 text-base text-ink outline-none transition-colors duration-150 hover:border-ink/40 focus-visible:border-ink";
 
 export function Field({
   label,
@@ -94,10 +95,10 @@ export function Field({
   const code = state.fields?.[name];
   const error = code ? (errors[code] ?? errors.required) : undefined;
   const describedBy = [help ? `${name}-help` : null, error ? `${name}-error` : null].filter(Boolean).join(" ") || undefined;
-  const shared = { id: name, name, "aria-invalid": error ? true : undefined, "aria-describedby": describedBy, className: `${control} ${error ? "border-pine-600" : "border-line"} ${as === "textarea" ? "min-h-32 py-3" : "h-12"}` } as const;
+  const shared = { id: name, name, "aria-invalid": error ? true : undefined, "aria-describedby": describedBy, className: `${control} ${error ? "border-alert" : "border-line"} ${as === "textarea" ? "min-h-32 py-3" : "h-12"}` } as const;
   return (
     <div className={className}>
-      <label htmlFor={name} className="text-sm font-medium">
+      <label htmlFor={name} className="text-sm font-semibold">
         {label}
         {optional ? <span className="ml-1.5 font-normal text-muted">({optional})</span> : null}
       </label>
@@ -116,7 +117,7 @@ export function Field({
         </p>
       ) : null}
       {error ? (
-        <p id={`${name}-error`} className="mt-1.5 text-sm text-pine-700">
+        <p id={`${name}-error`} className="mt-1.5 text-sm text-alert">
           {error}
         </p>
       ) : null}
@@ -130,11 +131,11 @@ export function Checkbox({ name, children }: { name: string; children: ReactNode
   return (
     <div>
       <label className="flex cursor-pointer gap-3 text-sm leading-relaxed">
-        <input type="checkbox" name={name} aria-invalid={code ? true : undefined} aria-describedby={code ? `${name}-error` : undefined} className="mt-0.5 size-5 shrink-0 accent-[#c8451f]" />
+        <input type="checkbox" name={name} aria-invalid={code ? true : undefined} aria-describedby={code ? `${name}-error` : undefined} className="mt-0.5 size-5 shrink-0 accent-lamp" />
         <span>{children}</span>
       </label>
       {code ? (
-        <p id={`${name}-error`} className="mt-1.5 text-sm text-pine-700">
+        <p id={`${name}-error`} className="mt-1.5 text-sm text-alert">
           {errors[code] ?? errors.consent}
         </p>
       ) : null}
@@ -145,7 +146,7 @@ export function Checkbox({ name, children }: { name: string; children: ReactNode
 export function Submit({ children, pendingLabel, className = "" }: { children: ReactNode; pendingLabel: string; className?: string }) {
   const { pending } = useContext(Ctx);
   return (
-    <button type="submit" disabled={pending} className={`inline-flex min-h-12 items-center justify-center rounded-full bg-pine-600 px-7 font-medium text-white transition-colors hover:bg-pine-700 disabled:opacity-60 ${className}`}>
+    <button type="submit" disabled={pending} className={`press inline-flex min-h-12 items-center justify-center rounded-card border border-ink bg-ink px-7 font-[650] text-paper hover:border-lamp hover:bg-lamp disabled:pointer-events-none disabled:opacity-55 ${className}`}>
       {pending ? pendingLabel : children}
     </button>
   );

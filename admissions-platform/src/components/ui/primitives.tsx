@@ -1,25 +1,36 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ComponentProps, type ReactNode } from "react";
 
 type Variant = "primary" | "accent" | "dark" | "light" | "ghost" | "ghost-dark";
 type Size = "md" | "lg" | "sm";
 
+/**
+ * Buttons are plates with cut corners. A page has one solid plate, its main action: booking the first
+ * session on public pages (`accent`), the submit on a form (`primary`). Everything else is an outline.
+ */
 const base =
-  "group/btn press inline-flex items-center justify-center gap-2 rounded-full font-semibold disabled:opacity-60 disabled:pointer-events-none whitespace-nowrap";
+  "group/btn press inline-flex items-center justify-center gap-2 rounded-card border font-[650] leading-tight disabled:opacity-55 disabled:pointer-events-none whitespace-nowrap";
+const plate = "border-ink bg-ink text-paper hover:border-lamp hover:bg-lamp";
 const variants: Record<Variant, string> = {
-  primary: "bg-pine-600 text-white hover:bg-pine-700",
-  /** The one action we most want a visitor to take: booking the complimentary first session. */
-  accent: "bg-sun text-ink hover:bg-sun-600",
-  dark: "bg-ink text-white hover:bg-forest",
-  light: "bg-white text-ink hover:bg-paper-2",
-  ghost: "border border-ink/15 bg-white text-ink hover:border-ink/40",
-  "ghost-dark": "border border-white/35 text-white hover:border-white hover:bg-white/10",
+  primary: plate,
+  accent: plate,
+  dark: plate,
+  /** On a plate of bone (a featured card): the button turns to night. */
+  light: "border-paper bg-paper text-ink hover:bg-card",
+  ghost: "border-ink/30 text-ink hover:border-ink",
+  /** Over a photograph. */
+  "ghost-dark": "border-ink/55 bg-paper/35 text-ink hover:border-ink hover:bg-ink hover:text-paper",
 };
 const sizes: Record<Size, string> = {
-  sm: "min-h-9 px-4 text-sm",
-  md: "min-h-11 px-5 text-[0.95rem]",
-  lg: "min-h-13 px-7 text-base",
+  sm: "min-h-10 px-4 text-sm",
+  md: "min-h-12 px-5 text-[0.9375rem]",
+  lg: "min-h-[3.375rem] px-7 text-base",
 };
+
+/** A choice among a few: the chosen one is a plate of bone, the others outlines. 44px tall, for thumbs. */
+export function chipClass(on: boolean, extra = "") {
+  return `press inline-flex min-h-11 items-center justify-center rounded-card border px-4 text-sm font-[650] leading-tight ${on ? "border-ink bg-ink text-paper" : "border-ink/25 text-ink/80 hover:border-ink hover:text-ink"} ${extra}`;
+}
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra = "") {
   return `${base} ${variants[variant]} ${sizes[size]} ${extra}`;
@@ -29,14 +40,15 @@ export function ButtonLink({
   variant = "primary",
   size = "md",
   className = "",
-  arrow = false,
+  // Kept so call sites read the same; a plate does not carry an arrow.
+  arrow: _arrow = false,
   children,
   ...props
 }: ComponentProps<typeof Link> & { variant?: Variant; size?: Size; arrow?: boolean }) {
+  void _arrow;
   return (
     <Link className={buttonClass(variant, size, className)} {...props}>
       {children}
-      {arrow ? <Arrow className="transition-transform duration-200 group-hover/btn:translate-x-0.5" /> : null}
     </Link>
   );
 }
@@ -57,7 +69,7 @@ export function Button({
 
 export function Arrow({ className = "" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 8h10M9 4l4 4-4 4" />
     </svg>
   );
@@ -65,18 +77,38 @@ export function Arrow({ className = "" }: { className?: string }) {
 
 export function Check({ className = "" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M3 8.5l3.2 3.2L13 5" />
     </svg>
   );
 }
 
-/** Kicker: a small painted trail blaze followed by a short label. Use it only where the label adds something the heading does not. */
+/** A short lamp-coloured line. Use it only where it says something the heading beside it does not. */
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <p className={`kicker ${className}`}>{children}</p>;
 }
 
-/** Section wrapper with consistent vertical rhythm. `tone` switches the surface. */
+/**
+ * A headline whose words rise into place when the page opens, each behind its own mask, like a title card.
+ * The sentence stays one run of text for screen readers and for search.
+ */
+export function Rise({ text, from = 0 }: { text: string; from?: number }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((w, i) => (
+        <Fragment key={i}>
+          <span className="rise-word" style={{ "--n": from + i } as CSSProperties}>
+            <span>{w}</span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+/** Section wrapper with consistent vertical rhythm, opened by a hairline. `tone` lifts the ground a shade. */
 export function Section({
   children,
   tone = "paper",
@@ -91,24 +123,29 @@ export function Section({
   labelledBy?: string;
 }) {
   const tones = {
-    paper: "bg-paper text-ink",
-    "paper-2": "bg-paper-2 text-ink",
-    sage: "bg-sage text-ink",
-    card: "bg-card text-ink",
+    paper: "bg-paper",
+    "paper-2": "bg-paper-2",
+    sage: "bg-paper-2",
+    card: "bg-paper",
   } as const;
   return (
-    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} py-18 sm:py-24 ${className}`}>
+    <section id={id} aria-labelledby={labelledBy} className={`${tones[tone]} border-t border-line py-20 text-ink sm:py-28 ${className}`}>
       <div className="container-x">{children}</div>
     </section>
   );
 }
 
+/**
+ * A section's title and, optionally, a paragraph. `split` sets them side by side across the full width,
+ * title left and paragraph low on the right; `size="sub"` is for a title that sits in a narrow column.
+ */
 export function SectionHead({
-  eyebrow,
   title,
   body,
   id,
   align = "left",
+  split = false,
+  size = "section",
   className = "",
 }: {
   eyebrow?: string;
@@ -116,25 +153,45 @@ export function SectionHead({
   body?: ReactNode;
   id?: string;
   align?: "left" | "center";
+  split?: boolean;
+  size?: "section" | "sub";
   className?: string;
 }) {
+  const heading = (
+    <h2 id={id} className={`display ${size === "section" ? "t-section" : "text-5xl"} max-w-[13em]`}>
+      <span className="rise-in">
+        <span>{title}</span>
+      </span>
+    </h2>
+  );
+  const text = body ? <p className={`max-w-[52ch] text-lg leading-relaxed text-muted ${align === "center" ? "mx-auto" : ""}`}>{body}</p> : null;
+  if (split) {
+    return (
+      <div className={`grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end ${className}`}>
+        {heading}
+        {text}
+      </div>
+    );
+  }
   return (
-    <div className={`reveal max-w-3xl ${align === "center" ? "mx-auto text-center" : ""} ${className}`}>
-      {eyebrow ? <Eyebrow className="text-pine-700">{eyebrow}</Eyebrow> : null}
-      <h2 id={id} className={`display text-[2.1rem] sm:text-5xl ${eyebrow ? "mt-4" : ""}`}>
-        {title}
-      </h2>
-      {body ? <p className={`mt-5 max-w-[52ch] text-lg leading-relaxed text-muted ${align === "center" ? "mx-auto" : ""}`}>{body}</p> : null}
+    <div className={`${align === "center" ? "mx-auto text-center" : ""} ${className}`}>
+      {heading}
+      {text ? <div className="mt-6">{text}</div> : null}
     </div>
   );
 }
 
+/** A campus photograph for a page header: the picture, and the line that names and credits it. */
+export interface HeroMedia {
+  image: ReactNode;
+  credit: string;
+}
+
 /**
- * Header used by interior pages: light, with an optional campus photograph on the right.
- * `media` is rendered inside a rounded frame; pass a next/image with `fill`.
+ * Header used by interior pages. The title is set like the homepage title card; with a photograph, the
+ * picture is held dark behind it and runs up under the bar across the top.
  */
 export function PageHero({
-  eyebrow,
   title,
   body,
   children,
@@ -144,18 +201,25 @@ export function PageHero({
   title: ReactNode;
   body?: ReactNode;
   children?: ReactNode;
-  media?: ReactNode;
+  media?: HeroMedia;
 }) {
   return (
-    <div className="border-b border-line bg-paper-2">
-      <div className={`container-x py-14 sm:py-20 ${media ? "grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14" : ""}`}>
-        <div>
-          {eyebrow ? <Eyebrow className="text-pine-700">{eyebrow}</Eyebrow> : null}
-          <h1 className={`display max-w-4xl text-[2.5rem] sm:text-6xl ${eyebrow ? "mt-5" : ""}`}>{title}</h1>
-          {body ? <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted">{body}</p> : null}
-          {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
-        </div>
-        {media ? <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-sage">{media}</div> : null}
+    <div className={`relative isolate -mt-[var(--bar)] overflow-clip ${media ? "flex min-h-[min(76svh,42rem)] flex-col justify-end" : ""}`}>
+      {media ? (
+        <>
+          <div className="absolute inset-0 -z-20">{media.image}</div>
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(9_12_17/0.62)_0%,rgb(9_12_17/0)_26%),linear-gradient(180deg,rgb(9_12_17/0)_24%,rgb(9_12_17/0.78)_70%,#090c11_100%),linear-gradient(rgb(13_27_56/0.32),rgb(13_27_56/0.32))]" />
+        </>
+      ) : null}
+      <div className={`container-x pb-12 sm:pb-16 ${media ? "pt-[calc(var(--bar)+6rem)]" : "pt-[calc(var(--bar)+3.5rem)] sm:pt-[calc(var(--bar)+5.5rem)]"}`}>
+        <h1 className="display t-title max-w-[11em]">{typeof title === "string" ? <Rise text={title} /> : title}</h1>
+        {body || children ? (
+          <div className="mt-8 grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+            {body ? <p className="max-w-[52ch] text-lg leading-relaxed text-ink/85">{body}</p> : <span />}
+            {children ? <div className="flex flex-wrap gap-3 lg:justify-end">{children}</div> : null}
+          </div>
+        ) : null}
+        {media ? <p className="mt-8 max-w-[72ch] text-[0.6875rem] leading-snug text-ink/70">{media.credit}</p> : null}
       </div>
     </div>
   );
@@ -163,13 +227,14 @@ export function PageHero({
 
 export function Tag({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "accent" | "leaf" | "dark" | "pine" }) {
   const tones = {
-    neutral: "border-line bg-paper-2 text-ink/80",
-    accent: "border-sun-600/50 bg-sun-100 text-ink",
-    pine: "border-pine-600/20 bg-pine-50 text-pine-700",
-    leaf: "border-leaf/30 bg-leaf/10 text-leaf",
-    dark: "border-white/25 bg-white/10 text-white",
+    neutral: "border-line text-muted",
+    accent: "border-lamp/50 text-lamp",
+    pine: "border-lamp/50 text-lamp",
+    leaf: "border-leaf/40 text-leaf",
+    /** On a plate of bone. */
+    dark: "border-paper/35 text-paper",
   } as const;
-  return <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${tones[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-card border px-2 py-0.5 text-xs font-semibold ${tones[tone]}`}>{children}</span>;
 }
 
 /** Replace {tokens} in a dictionary string. */

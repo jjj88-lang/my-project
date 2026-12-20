@@ -1,0 +1,75 @@
+/*
+ * The close: a held photograph, a title card and the one action. It ends the homepage and most other pages.
+ */
+.site-close {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 40px;
+  min-height: min(86svh, 760px);
+  padding: 120px var(--pad) 10px;
+  overflow: clip;
+  isolation: isolate;
+}
+.site-close__pic {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.site-close__pic img {
+  object-fit: cover;
+  filter: brightness(0.56) contrast(1.08) saturate(0.66);
+}
+.site-close::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--color-paper) 0%, rgb(9 12 17 / 0) 26%),
+    linear-gradient(180deg, rgb(9 12 17 / 0) 28%, rgb(9 12 17 / 0.8) 78%, var(--color-paper) 100%),
+    rgb(13 27 56 / 0.3);
+}
+.site-close__words {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+.site-close h2 {
+  max-width: 9em;
+  font-size: clamp(3.6rem, 11vw, 10.5rem);
+  text-wrap: balance;
+}
+.site-close__words p {
+  max-width: 32rem;
+  color: rgb(239 233 221 / 0.9);
+}
+
+.site-close h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.008em;
+}
+html:lang(zh-Hans) .site-close h2,
+html:lang(ko) .site-close h2 {
+  max-width: 14em;
+  font-size: clamp(2.4rem, 6.4vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.site-close__act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.site-close__small {
+  max-width: 46rem;
+  color: rgb(239 233 221 / 0.72);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  padding-bottom: 14px;
+}

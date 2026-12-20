@@ -2,6 +2,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import type { Dictionary } from "@/content/en";
 import type { MentorSlots } from "@/server/booking";
+import { chipClass } from "@/components/ui/primitives";
 
 type T = Dictionary["app"]["book"];
 const noop = () => () => {};
@@ -88,7 +89,7 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
     const m = list.length ? list[new Date(s as string).getUTCDate() % list.length] : null;
     onPick?.(s && m ? { slot: s, mentorId: m.mentorId, mentorName: m.name, timezone: tz } : null);
   };
-  const chip = (on: boolean) => `min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${on ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`;
+  const chip = (on: boolean) => chipClass(on);
 
   if (mentors.length === 0) return null;
   return (
@@ -98,7 +99,7 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
       <input type="hidden" name="timezone" value={tz} />
       {allowMentorChoice && mentors.length > 1 ? (
         <fieldset>
-          <legend className="eyebrow text-pine-700">{t.step1}</legend>
+          <legend className="kicker">{t.step1}</legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {[{ mentorId: "any", name: t.anyMentor }, ...mentors].map((m) => (
               <button
@@ -119,7 +120,7 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
       ) : null}
 
       <fieldset className="mt-8">
-        <legend className="eyebrow text-pine-700">{t.step2}</legend>
+        <legend className="kicker">{t.step2}</legend>
         <label className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
           {t.timezone}
           <select
@@ -128,7 +129,7 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
               setTzChoice(e.target.value);
               pick(null);
             }}
-            className="h-9 max-w-full rounded-full border border-line bg-card px-3 text-ink"
+            className="h-11 max-w-full rounded-card border border-ink/30 bg-card px-3 text-ink outline-none transition-colors duration-150 hover:border-ink/50 focus-visible:border-ink"
           >
             {zoneList.map((z) => (
               <option key={z} value={z}>
@@ -150,10 +151,10 @@ export function SlotPicker({ mentors, t, dateLocale, initialMentor = "any", allo
                   setDay(d);
                   pick(null);
                 }}
-                className={`flex min-w-[4.5rem] shrink-0 flex-col items-center rounded-2xl border px-3 py-2.5 transition-colors ${on ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`}
+                className={`press flex min-w-[4.75rem] shrink-0 flex-col items-center rounded-card border px-3 py-2.5 ${on ? "border-ink bg-ink text-paper" : "border-ink/25 text-ink/85 hover:border-ink hover:text-ink"}`}
               >
                 <span className="text-xs opacity-75">{dayFmt.format(first)}</span>
-                <span className="mt-0.5 text-sm font-medium">{dateFmt.format(first)}</span>
+                <span className="mt-0.5 text-sm font-[650]">{dateFmt.format(first)}</span>
               </button>
             );
           })}

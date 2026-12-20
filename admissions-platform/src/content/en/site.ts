@@ -32,6 +32,7 @@ export const site = {
   },
   common: {
     learnMore: "Learn more",
+    photoTreated: "Shown darkened and cropped.",
     seeAll: "See all",
     readMore: "Read more",
     back: "Back",
@@ -85,7 +86,7 @@ export const site = {
     by: "Photo by {author}",
     license: "Licence",
     resized: "Changes: resized.",
-    cropped: "Changes: cropped and resized.",
+    cropped: "Changes: cropped, resized and darkened.",
     source: "Original on Wikimedia Commons",
     note: "A photograph of a campus does not mean that college has any connection with us. The photographers and the colleges shown do not endorse Trailmark Admissions. Where a licence asks that adaptations be shared alike, our resized copies are offered under that same licence.",
   },

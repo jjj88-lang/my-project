@@ -27,7 +27,7 @@ export default async function ContactPage({ params }: LocaleParams) {
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {founders.map((f) => (
             <li key={f.slug} className="card-x flex items-center gap-4 p-5">
-              <FounderPortrait founder={f} pendingLabel="" sizes="80px" className="!aspect-square w-20 shrink-0 !rounded-2xl [&_span]:!mt-0 [&_span]:!text-2xl" />
+              <FounderPortrait founder={f} pendingLabel="" sizes="80px" className="!aspect-square w-20 shrink-0 !rounded-card [&_span]:!mt-0 [&_span]:!text-2xl" />
               <div className="min-w-0">
                 <p className="font-semibold">{f.name}</p>
                 <p className="text-sm text-muted">{dict.founders.people[f.slug].languages}</p>

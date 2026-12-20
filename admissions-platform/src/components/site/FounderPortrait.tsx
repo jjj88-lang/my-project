@@ -2,41 +2,34 @@ import Image from "next/image";
 import type { FounderRecord } from "@/data/founders";
 
 /**
- * A founder photo, or — until an approved photo exists — a typographic
- * monogram. We never substitute stock or generated portraits.
+ * A founder's photograph. Until a founder supplies one, the frame holds their published score in
+ * title-card type instead: never a placeholder face, and never a stock or generated portrait.
  */
 export function FounderPortrait({
   founder,
-  pendingLabel,
   sizes = "(min-width: 1024px) 380px, (min-width: 640px) 45vw, 90vw",
   preload = false,
   className = "",
 }: {
   founder: FounderRecord;
-  pendingLabel: string;
+  /** Kept for call sites; the frame no longer prints a "photo coming soon" line. */
+  pendingLabel?: string;
   sizes?: string;
   preload?: boolean;
   className?: string;
 }) {
   return (
-    <div className={`relative aspect-[4/5] overflow-hidden rounded-panel bg-sage ${className}`}>
+    <div className={`relative aspect-[4/5] overflow-hidden bg-card [container-type:inline-size] ${className}`}>
       {founder.photo ? (
-        <Image
-          src={founder.photo}
-          alt={founder.name}
-          fill
-          sizes={sizes}
-          preload={preload}
-          className="object-cover transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03]"
-          style={{ objectPosition: founder.photoPosition }}
-        />
+        <Image src={founder.photo} alt={founder.name} fill sizes={sizes} preload={preload} className="portrait object-cover" style={{ objectPosition: founder.photoPosition }} />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-sage text-pine-700">
-          <span aria-hidden="true" className="display text-8xl !leading-none">
-            {founder.initials}
-          </span>
-          <span className="mt-5 text-sm font-semibold text-pine-700">{pendingLabel}</span>
+        <div className="flex h-full w-full flex-col justify-end p-[7cqw]">
           <span className="sr-only">{founder.name}</span>
+          {/* Sized from the frame, so it holds from a thumbnail to a full portrait. */}
+          <span aria-hidden="true" className="font-[family-name:var(--font-display)] font-extrabold uppercase leading-[0.8] text-lamp">
+            <span className="block text-[15cqw]">{founder.score.label}</span>
+            <span className="mt-[2cqw] block text-[42cqw]">{founder.score.value}</span>
+          </span>
         </div>
       )}
     </div>

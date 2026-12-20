@@ -42,11 +42,11 @@ export default async function ManageBookingPage({ params, searchParams }: Params
       <Section className="!pt-14">
         <div className="max-w-3xl">
           {sp.error ? (
-            <p role="alert" className="mb-6 rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700">
+            <p role="alert" className="mb-6 rounded-card border border-ink/40 bg-ink/[0.07] px-4 py-3 text-sm text-lamp">
               {errors[sp.error] ?? errors.generic}
             </p>
           ) : null}
-          <div className="rounded-2xl border border-line bg-card p-7">
+          <div className="rounded-card border border-line bg-card p-7">
             <Tag tone={b.status === "confirmed" ? "leaf" : "neutral"}>{t.status[b.status]}</Tag>
             <dl className="mt-5 grid gap-5 sm:grid-cols-2">
               <div>
@@ -63,7 +63,7 @@ export default async function ManageBookingPage({ params, searchParams }: Params
             </dl>
             {b.status === "confirmed" ? (
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href={`/api/bookings/${token}/ics`} className="inline-flex min-h-11 items-center rounded-full bg-pine-600 px-5 font-medium text-white hover:bg-pine-700">
+                <a href={`/api/bookings/${token}/ics`} className="inline-flex min-h-11 items-center rounded-card bg-ink px-5 font-medium text-paper hover:bg-lamp">
                   {t.addToCalendar}
                 </a>
               </div>
@@ -87,7 +87,7 @@ export default async function ManageBookingPage({ params, searchParams }: Params
                 <form action={cancelBookingAction} className="mt-5">
                   <input type="hidden" name="token" value={token} />
                   <input type="hidden" name="locale" value={locale} />
-                  <button type="submit" className="inline-flex min-h-11 items-center rounded-full border border-pine-600 px-5 font-medium text-pine-700 hover:bg-pine-600/10">
+                  <button type="submit" className="inline-flex min-h-11 items-center rounded-card border border-lamp px-5 font-medium text-lamp hover:bg-ink/[0.07]">
                     {t.cancelConfirm}
                   </button>
                 </form>

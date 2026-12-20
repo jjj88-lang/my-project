@@ -44,11 +44,11 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
   return (
     <div className="bg-paper-2">
       <div className="container-x py-14 sm:py-20">
-        <p className="eyebrow text-pine-700">{t.metaTitle}</p>
+        <p className="eyebrow text-lamp">{t.metaTitle}</p>
         <h1 className="display mt-3 text-5xl sm:text-6xl">{t.title}</h1>
-        {!pricingStatus.approved || mode !== "stripe-live" ? <p className="mt-5 max-w-2xl rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700">{t.proposed}</p> : null}
+        {!pricingStatus.approved || mode !== "stripe-live" ? <p className="mt-5 max-w-2xl rounded-card border border-ink/40 bg-ink/[0.07] px-4 py-3 text-sm text-lamp">{t.proposed}</p> : null}
         {sp.cancelled ? (
-          <p role="status" className="mt-4 max-w-2xl rounded-xl border border-line bg-card px-4 py-3 text-sm">
+          <p role="status" className="mt-4 max-w-2xl rounded-card border border-line bg-card px-4 py-3 text-sm">
             <strong className="font-semibold">{t.cancelledTitle}</strong> {t.cancelledBody}
           </p>
         ) : null}
@@ -78,7 +78,7 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
                 </ButtonLink>
               </div>
             ) : blocked ? (
-              <p role="alert" className="mt-5 rounded-xl border border-pine-600/40 bg-pine-600/10 px-4 py-3 text-sm text-pine-700">
+              <p role="alert" className="mt-5 rounded-card border border-ink/40 bg-ink/[0.07] px-4 py-3 text-sm text-lamp">
                 {blocked}
               </p>
             ) : (
@@ -130,7 +130,7 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
             <ul className="mt-5 space-y-2 text-sm">
               {item.includes.map((line) => (
                 <li key={line} className="flex gap-2.5">
-                  <Check className="mt-1 text-pine-700" />
+                  <Check className="mt-1 text-lamp" />
                   <span>{line}</span>
                 </li>
               ))}

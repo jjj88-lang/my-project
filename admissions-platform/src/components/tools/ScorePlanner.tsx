@@ -17,7 +17,7 @@ export function ScorePlanner({ t, rows, year }: { t: T; rows: SlimCollege[]; yea
   const chosen = picked.map((s) => rows.find((r) => r.slug === s)).filter((r): r is SlimCollege => Boolean(r));
   const rangeOf = (r: SlimCollege) => (test === "sat" ? (r.satLo !== null && r.satHi !== null ? { lo: r.satLo, hi: r.satHi } : null) : r.act25 !== null && r.act75 !== null ? { lo: r.act25, hi: r.act75 } : null);
   const ranges = chosen.map(rangeOf).filter((x): x is { lo: number; hi: number } => x !== null);
-  const field = "h-11 rounded-full border border-line bg-card px-4 text-[0.95rem]";
+  const field = "h-11 rounded-card border border-line bg-card px-4 text-[0.95rem]";
   const pos = (v: number) => ((v - limits.min) / (limits.max - limits.min)) * 100;
 
   return (
@@ -62,9 +62,9 @@ export function ScorePlanner({ t, rows, year }: { t: T; rows: SlimCollege[]; yea
       </div>
 
       {chosen.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-dashed border-line p-10 text-center text-muted">{t.empty}</p>
+        <p className="mt-8 rounded-card border border-dashed border-line p-10 text-center text-muted">{t.empty}</p>
       ) : (
-        <ul className="mt-8 divide-y divide-line rounded-2xl border border-line bg-card">
+        <ul className="mt-8 divide-y divide-line rounded-card border border-line bg-card">
           {chosen.map((r) => {
             const range = rangeOf(r);
             const status = !range || !valid ? null : score < range.lo ? "below" : score > range.hi ? "above" : "within";
@@ -79,8 +79,8 @@ export function ScorePlanner({ t, rows, year }: { t: T; rows: SlimCollege[]; yea
                         {range.lo}–{range.hi}
                       </span>
                     </div>
-                    <div className="relative mt-2 h-2 rounded-full bg-ink/10" aria-hidden="true">
-                      <span className="absolute inset-y-0 rounded-full bg-pine-600/80" style={{ left: `${pos(range.lo)}%`, width: `${Math.max(1.5, pos(range.hi) - pos(range.lo))}%` }} />
+                    <div className="relative mt-2 h-2 rounded-card bg-ink/10" aria-hidden="true">
+                      <span className="absolute inset-y-0 rounded-card bg-ink/80" style={{ left: `${pos(range.lo)}%`, width: `${Math.max(1.5, pos(range.hi) - pos(range.lo))}%` }} />
                       {valid ? <span className="absolute -top-1.5 h-5 w-1 -translate-x-1/2 rounded bg-ink ring-2 ring-card" style={{ left: `${pos(score)}%` }} /> : null}
                     </div>
                   </div>
@@ -102,7 +102,7 @@ export function ScorePlanner({ t, rows, year }: { t: T; rows: SlimCollege[]; yea
       )}
 
       {ranges.length > 0 ? (
-        <div className="mt-6 rounded-2xl border border-line bg-paper-2 p-6" aria-live="polite">
+        <div className="mt-6 rounded-card border border-line bg-paper-2 p-6" aria-live="polite">
           <h2 className="text-lg font-semibold">{t.targetTitle}</h2>
           <p className="mt-2">
             {t.targetBody.replace("{lo}", String(Math.max(...ranges.map((x) => x.lo)))).replace("{hi}", String(Math.max(...ranges.map((x) => x.hi))))}

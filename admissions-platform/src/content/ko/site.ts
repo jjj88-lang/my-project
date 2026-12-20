@@ -35,6 +35,7 @@ export const site: DeepPartial<Dictionary["site"]> = {
   },
   common: {
     learnMore: "자세히 보기",
+    photoTreated: "어둡게 보정하고 잘라서 실었습니다.",
     seeAll: "전체 보기",
     readMore: "더 읽기",
     back: "뒤로",
@@ -88,7 +89,7 @@ export const site: DeepPartial<Dictionary["site"]> = {
     by: "사진: {author}",
     license: "라이선스",
     resized: "변경 사항: 크기 조정.",
-    cropped: "변경 사항: 자르기 및 크기 조정.",
+    cropped: "변경 사항: 자르기, 크기 조정, 어둡게 보정.",
     source: "위키미디어 공용의 원본",
     note: "어느 대학의 캠퍼스 사진을 싣는다고 해서 그 대학이 저희와 관련이 있다는 뜻은 아닙니다. 사진을 찍은 분들과 사진 속 대학은 Trailmark Admissions를 보증하지 않습니다. 라이선스가 2차 저작물의 동일 조건 공유를 요구하는 경우, 크기를 조정한 사본도 같은 라이선스로 제공합니다.",
   },

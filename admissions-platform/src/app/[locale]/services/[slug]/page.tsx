@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FinalCta } from "@/components/home/sections";
+import { FinalCta } from "@/components/site/FinalCta";
 import { PackageCard } from "@/components/site/PackageCard";
 import { FaqJsonLd, FaqList } from "@/components/ui/Faq";
-import { ButtonLink, Check, Eyebrow, PageHero, Section, SectionHead } from "@/components/ui/primitives";
+import { ButtonLink, PageHero, Section, SectionHead } from "@/components/ui/primitives";
 import { brand } from "@/brand.config";
 import { serviceMeta } from "@/content/en/services";
 import { founderBySlug } from "@/data/founders";
@@ -48,48 +48,47 @@ export default async function ServicePage({ params }: Params) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
       <FaqJsonLd items={s.faq} />
-      <PageHero eyebrow={t.page.groups[meta.group].title} title={s.name} body={s.tagline}>
-        <ButtonLink href={href(locale, "/book")} arrow>
+      <PageHero title={s.name} body={s.tagline}>
+        <ButtonLink href={href(locale, "/book")} variant="accent" size="lg">
           {dict.site.nav.book}
         </ButtonLink>
-        <ButtonLink href="#packages" variant="ghost">
+        <ButtonLink href="#packages" variant="ghost" size="lg">
           {t.page.packages}
         </ButtonLink>
       </PageHero>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
-          <div className="reveal">
-            <p className="text-2xl leading-relaxed">{s.summary}</p>
-            <h2 className="eyebrow mt-12 text-pine-700">{t.page.includes}</h2>
-            <ul className="mt-5 space-y-3 text-lg">
+        <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div>
+            <p className="max-w-[40ch] text-2xl leading-relaxed">{s.summary}</p>
+            <h2 className="kicker mt-12">{t.page.includes}</h2>
+            <ul className="mt-3 border-t border-line text-lg">
               {s.includes.map((line) => (
-                <li key={line} className="flex gap-3">
-                  <Check className="mt-1.5 text-pine-700" />
+                <li key={line} className="border-b border-line py-3.5">
                   {line}
                 </li>
               ))}
             </ul>
           </div>
-          <aside className="reveal space-y-8">
-            <div className="rounded-2xl border border-line bg-card p-7">
-              <h2 className="eyebrow text-pine-700">{t.page.forWho}</h2>
-              <ul className="mt-4 space-y-3">
+          <aside className="space-y-12">
+            <div>
+              <h2 className="kicker">{t.page.forWho}</h2>
+              <ul className="mt-3 border-t border-line">
                 {s.forWho.map((line) => (
-                  <li key={line} className="border-t border-line pt-3 first:border-0 first:pt-0">
+                  <li key={line} className="border-b border-line py-3.5">
                     {line}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-line bg-card p-7">
-              <h2 className="eyebrow text-pine-700">{t.page.mentors}</h2>
-              <ul className="mt-4 space-y-3">
+            <div>
+              <h2 className="kicker">{t.page.mentors}</h2>
+              <ul className="mt-3 border-t border-line">
                 {mentors.map((m) => (
-                  <li key={m.slug}>
-                    <Link href={href(locale, `/founders/${m.slug}`)} className="group flex items-baseline justify-between gap-4">
-                      <span className="link-underline font-medium">{m.name}</span>
-                      <span className="num text-xs text-muted">
+                  <li key={m.slug} className="border-b border-line">
+                    <Link href={href(locale, `/founders/${m.slug}`)} className="group flex min-h-14 items-baseline justify-between gap-4 py-3">
+                      <span className="display text-3xl transition-colors duration-200 group-hover:text-lamp">{m.name}</span>
+                      <span className="num text-sm font-semibold text-lamp">
                         {m.score.label} {m.score.value}
                       </span>
                     </Link>
@@ -102,63 +101,63 @@ export default async function ServicePage({ params }: Params) {
       </Section>
 
       <Section tone="paper-2" labelledBy="svc-process">
-        <SectionHead id="svc-process" eyebrow={t.page.process} title={s.tagline} />
-        <ol className="mt-12 grid gap-8 md:grid-cols-3">
+        <SectionHead id="svc-process" title={s.tagline} />
+        {/* The steps happen in this order, so each carries its number as a figure. */}
+        <ol className="mt-14 grid gap-x-12 md:grid-cols-3">
           {s.process.map((step, i) => (
-            <li key={step.title} className="reveal border-t border-ink/20 pt-6">
-              <Eyebrow className="text-pine-700">{String(i + 1).padStart(2, "0")}</Eyebrow>
-              <h3 className="mt-3 text-xl font-medium">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
+            <li key={step.title} className="border-t border-line pb-9 pt-5">
+              <span aria-hidden="true" className="display num block text-5xl text-lamp">
+                {i + 1}
+              </span>
+              <h3 className="mt-4 text-xl font-[650]">{step.title}</h3>
+              <p className="mt-2 max-w-[44ch] leading-relaxed text-muted">{step.body}</p>
             </li>
           ))}
         </ol>
-        <div className="mt-16 grid gap-10 lg:grid-cols-2">
-          <div className="reveal">
-            <h2 className="eyebrow text-pine-700">{t.page.outcomes}</h2>
-            <ul className="mt-5 space-y-3 text-lg">
+        <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-2">
+          <div>
+            <h2 className="kicker">{t.page.outcomes}</h2>
+            <ul className="mt-3 border-t border-line text-lg">
               {s.outcomes.map((line) => (
-                <li key={line} className="flex gap-3">
-                  <Check className="mt-1.5 text-pine-700" />
+                <li key={line} className="border-b border-line py-3.5">
                   {line}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="reveal rounded-2xl border border-line bg-card p-7">
-            <h2 className="eyebrow text-pine-700">{t.page.boundary}</h2>
-            <p className="mt-4 text-lg leading-relaxed">{s.boundary}</p>
-            <p className="mt-4 text-sm text-muted">{dict.site.common.noGuarantee}</p>
+          <div>
+            <h2 className="kicker">{t.page.boundary}</h2>
+            <p className="mt-3 max-w-[52ch] border-t border-line pt-4 text-lg leading-relaxed">{s.boundary}</p>
+            <p className="mt-4 max-w-[52ch] text-sm text-muted">{dict.site.common.noGuarantee}</p>
           </div>
         </div>
       </Section>
 
-      <Section id="packages" labelledBy="svc-packages">
-        <SectionHead id="svc-packages" title={t.page.packages} body={t.page.packagesBody} />
-        <div className={`mt-12 grid gap-6 ${pkgs.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""}`}>
+      <Section id="packages" labelledBy="svc-packages" className="!pb-10">
+        <SectionHead id="svc-packages" title={t.page.packages} body={t.page.packagesBody} split />
+        <div className="mt-12 border-b border-line">
           {pkgs.map((pkg) => (
-            <PackageCard key={pkg.slug} pkg={pkg} locale={locale} dict={dict} wide={pkgs.length === 1} />
+            <PackageCard key={pkg.slug} pkg={pkg} locale={locale} dict={dict} />
           ))}
         </div>
       </Section>
 
       <Section tone="paper-2" labelledBy="svc-faq">
-        <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
-            <SectionHead id="svc-faq" title={t.page.faq} />
-            <h2 className="eyebrow mt-12 text-muted">{t.page.related}</h2>
-            <ul className="mt-4 space-y-2">
+            <SectionHead id="svc-faq" title={t.page.faq} size="sub" />
+            <h2 className="kicker mt-12">{t.page.related}</h2>
+            <ul className="mt-2">
               {related.map((r) => (
                 <li key={r}>
-                  <Link href={href(locale, `/services/${r}`)} className="link-underline font-medium">
+                  <Link href={href(locale, `/services/${r}`)} className="link-underline inline-block py-2 font-semibold">
                     {t.items[r as keyof typeof t.items].name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="reveal">
-            <FaqList items={s.faq} />
-          </div>
+          <FaqList items={s.faq} />
         </div>
       </Section>
       <FinalCta locale={locale} dict={dict} title={t.page.notSure} body={t.page.notSureBody} />

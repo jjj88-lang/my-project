@@ -1,20 +1,20 @@
 import "../globals.css";
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import { Hanken_Grotesk, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { brand } from "@/brand.config";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
-import { RevealObserver } from "@/components/site/RevealObserver";
 import { SystemStrings } from "@/components/site/SystemStrings";
 import { hasLocale, hreflangAlternates, localeMeta, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 // Fonts are downloaded at build time and served from our own origin, so nothing
 // is requested from Google (or any third party) when a visitor loads the site.
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm", display: "swap" });
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap", axes: ["opsz"] });
+// Two families: a condensed face for title-card headlines, a grotesque for everything else.
+const sofia = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], variable: "--font-sofia", display: "swap" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -56,15 +56,21 @@ export default async function RootLayout({ children, params }: { children: React
   const dict = await getDictionary(locale);
 
   return (
-    <html lang={localeMeta[locale].htmlLang} className={`${dmSans.variable} ${bricolage.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Marks the document as script-capable so scroll reveals can start hidden without hiding content from no-JS visitors. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    // --ribbon tells a full-screen opening how much of the first screen the preview ribbon takes.
+    <html lang={localeMeta[locale].htmlLang} className={`${sofia.variable} ${hanken.variable}`} style={brand.stage === "preview" ? ({ "--ribbon": "1.75rem" } as CSSProperties) : undefined}>
+      {/* Korean and Chinese headlines have a display face of their own, cut down to the characters the site uses
+          (scripts/build-display-fonts.mjs). Only those two languages load it. */}
+      {locale === "ko" || locale === "zh" ? (
+        <head>
+          <link rel="preload" as="font" type="font/woff2" href={`/fonts/display-${locale}-core.woff2`} crossOrigin="anonymous" />
+          <link rel="stylesheet" href={`/fonts/display-${locale}.css`} />
+        </head>
+      ) : null}
       <body className="flex min-h-dvh flex-col">
         {brand.stage === "preview" ? (
-          <div className="no-print bg-sage px-4 py-1.5 text-center text-xs text-ink/80">
-            <strong className="font-semibold">{dict.site.preview.ribbon}.</strong> <span>{dict.site.preview.detail}</span>
+          <div className="no-print flex h-7 items-center justify-center overflow-hidden whitespace-nowrap border-b border-line bg-card px-4 text-xs text-muted">
+            <strong className="font-semibold text-ink/90">{dict.site.preview.ribbon}.</strong>
+            <span className="ml-1.5 hidden truncate md:inline">{dict.site.preview.detail}</span>
           </div>
         ) : null}
         <Header locale={locale} dict={dict} />
@@ -72,7 +78,6 @@ export default async function RootLayout({ children, params }: { children: React
           <SystemStrings value={{ notFound: dict.app.notFound, failure: dict.app.failure }}>{children}</SystemStrings>
         </main>
         <Footer locale={locale} dict={dict} />
-        <RevealObserver />
       </body>
     </html>
   );

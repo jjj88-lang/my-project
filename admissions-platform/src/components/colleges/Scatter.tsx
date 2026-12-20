@@ -4,7 +4,8 @@ import { useState } from "react";
 import { pct, usd, type ExplorerLabels, type SlimCollege } from "./types";
 
 // Two categorical series, validated for colour-vision separation on the paper surface.
-const SERIES = { private: "#c8451f", public: "#2f5fa8" } as const;
+// Two hues checked against the raised surface for contrast and for colour-blind separation (amber and blue stay apart under every simulation).
+const SERIES = { private: "#cd8e37", public: "#5b97e3" } as const;
 const W = 720;
 const H = 420;
 const M = { top: 16, right: 20, bottom: 48, left: 68 };
@@ -23,9 +24,9 @@ export function Scatter({ rows, t, basePath }: { rows: SlimCollege[]; t: Explore
   const hit = pts.find((p) => p.slug === active);
 
   return (
-    <figure className="rounded-2xl border border-line bg-card p-5 sm:p-7">
+    <figure className="rounded-card border border-line bg-card p-5 sm:p-7">
       <figcaption>
-        <h2 className="text-lg font-semibold">{t.chartTitle}</h2>
+        <h2 className="text-xl font-[650]">{t.chartTitle}</h2>
         <p className="mt-1 max-w-2xl text-sm text-muted">{t.chartBody}</p>
         <ul className="mt-4 flex gap-5 text-sm">
           {(["private", "public"] as const).map((k) => (
@@ -40,7 +41,7 @@ export function Scatter({ rows, t, basePath }: { rows: SlimCollege[]; t: Explore
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="group" aria-label={t.chartTitle}>
           {yTicks.map((v) => (
             <g key={`y${v}`}>
-              <line x1={M.left} x2={W - M.right} y1={y(v)} y2={y(v)} stroke="#14161b" strokeOpacity={v === 0 ? 0.35 : 0.08} />
+              <line x1={M.left} x2={W - M.right} y1={y(v)} y2={y(v)} stroke="#efe9dd" strokeOpacity={v === 0 ? 0.4 : 0.1} />
               <text x={M.left - 10} y={y(v) + 4} textAnchor="end" className="fill-muted text-[11px]">
                 ${v / 1000}k
               </text>
@@ -75,7 +76,7 @@ export function Scatter({ rows, t, basePath }: { rows: SlimCollege[]; t: Explore
                 cy={y(p.net)}
                 r={active === p.slug ? 7 : 5}
                 fill={SERIES[p.control]}
-                stroke={active === p.slug ? "#14161b" : "#fdfcf9"}
+                stroke={active === p.slug ? "#efe9dd" : "#11161e"}
                 strokeWidth={2}
                 className="transition-[r] duration-150"
               />
@@ -85,7 +86,7 @@ export function Scatter({ rows, t, basePath }: { rows: SlimCollege[]; t: Explore
         {hit ? (
           <div
             role="status"
-            className="pointer-events-none absolute z-10 w-max max-w-[15rem] -translate-x-1/2 -translate-y-full rounded-lg border border-line bg-white px-3 py-2 text-sm shadow-lg"
+            className="pointer-events-none absolute z-10 w-max max-w-[15rem] -translate-x-1/2 -translate-y-full rounded-card bg-sage px-3 py-2 text-sm shadow-[var(--shadow-lift)]"
             style={{ left: `${Math.min(84, Math.max(16, (x(hit.rate) / W) * 100))}%`, top: `calc(${(y(hit.net) / H) * 100}% - 12px)` }}
           >
             <p className="flex items-center gap-2 font-medium">

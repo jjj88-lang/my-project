@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import type { KeyboardEvent } from "react";
+import { buttonClass, chipClass } from "@/components/ui/primitives";
 
 export interface CostRow {
   slug: string;
@@ -54,13 +55,13 @@ export function CostExplorer({
   };
 
   return (
-    <div className="reveal mt-10 rounded-panel border border-line bg-white p-5 sm:p-8">
-      <p id={`${id}-label`} className="text-sm font-semibold text-muted">
+    <div className="mt-12">
+      <p id={`${id}-label`} className="kicker">
         {labels.income}
       </p>
       {/* Wrapping chips on narrow screens, so the chosen range is never cut off; one segmented control once all five fit on a line. */}
       <div className="mt-3">
-        <div role="radiogroup" aria-labelledby={`${id}-label`} onKeyDown={onKey} className="flex flex-wrap gap-1.5 lg:inline-flex lg:rounded-full lg:bg-paper-2 lg:p-1.5">
+        <div role="radiogroup" aria-labelledby={`${id}-label`} onKeyDown={onKey} className="flex flex-wrap gap-2">
           {brackets.map((b, i) => (
             <button
               key={b.key}
@@ -70,7 +71,7 @@ export function CostExplorer({
               aria-checked={i === active}
               tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`press min-h-10 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${i === active ? "bg-pine-600 text-white" : "bg-paper-2 text-ink/75 hover:text-ink lg:bg-transparent lg:hover:bg-white"}`}
+              className={chipClass(i === active, "whitespace-nowrap")}
             >
               {b.label}
             </button>
@@ -80,31 +81,31 @@ export function CostExplorer({
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="inline-block h-3 w-6 rounded-full bg-pine-600" />
+          <span aria-hidden="true" className="inline-block h-3 w-6 bg-ink" />
           {labels.net}
         </span>
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className="inline-block h-3 w-6 rounded-full bg-pine-100" />
+          <span aria-hidden="true" className="inline-block h-3 w-6 bg-ink/20" />
           {labels.sticker}
         </span>
       </div>
 
-      <ol className="mt-4" aria-live="polite">
+      <ol className="mt-4 border-b border-line" aria-live="polite">
         {shown.map((r) => {
           const net = r.byIncome[bracket];
           const netText = net === null || net === undefined ? labels.none : usd(net);
           const stickerText = r.sticker === null ? labels.none : usd(r.sticker);
           return (
-            <li key={r.slug} className="border-t border-line first:border-0">
+            <li key={r.slug} className="border-t border-line">
               <Link
                 href={r.href}
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 rounded-xl px-2 py-3 transition-colors hover:bg-paper-2 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)_auto]"
+                className="group grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-2 py-3 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto]"
               >
-                <span className="truncate font-semibold group-hover:text-pine-700">{r.name}</span>
+                <span className="truncate font-[650] transition-colors duration-150 group-hover:text-lamp">{r.name}</span>
                 <span className="relative order-3 col-span-2 block h-3 sm:order-none sm:col-span-1 sm:h-3.5">
-                  <span className="absolute inset-y-0 left-0 rounded-full bg-pine-100 transition-[width] duration-500 ease-out" style={{ width: `${r.sticker ? (r.sticker / max) * 100 : 0}%` }} />
+                  <span className="absolute inset-y-0 left-0 bg-ink/20 transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${r.sticker ? (r.sticker / max) * 100 : 0}%` }} />
                   <span
-                    className="absolute inset-y-0 left-0 rounded-full bg-pine-600 transition-[width] duration-500 ease-out"
+                    className="absolute inset-y-0 left-0 bg-ink transition-[width] duration-500 ease-out motion-reduce:transition-none"
                     style={{ width: `${net ? Math.max(1.5, (net / max) * 100) : 0}%` }}
                   />
                 </span>
@@ -126,7 +127,7 @@ export function CostExplorer({
       </ol>
 
       {rows.length > preview ? (
-        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="press mt-5 inline-flex min-h-11 items-center rounded-full border border-ink/15 px-5 text-[0.95rem] font-semibold hover:border-ink/40">
+        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className={buttonClass("ghost", "md", "mt-6")}>
           {all ? labels.showFewer : labels.showAll.replace("{n}", String(rows.length))}
         </button>
       ) : null}

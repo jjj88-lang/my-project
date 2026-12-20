@@ -1,99 +1,71 @@
 import type { Dictionary } from "@/content/en";
 import { formatPrice, pricingStatus, type PackageRecord } from "@/data/pricing";
 import { href, type Locale } from "@/i18n/config";
-import { ButtonLink, Check, Tag, fmt } from "@/components/ui/primitives";
+import { ButtonLink, Tag, fmt } from "@/components/ui/primitives";
 
 /**
- * One purchasable (or bookable) package with its full price and scope.
- *
- * In a grid, each card lays its five parts (name, price, what's included, who it suits, action) on the
- * parent's rows through `subgrid`, so prices and lists line up across a row of cards however long a name
- * or a tagline runs. `wide` is for a package that stands alone in its group: the same content in two columns.
+ * One purchasable (or bookable) package, set as a row of a price list: what it is and who it suits on the
+ * left, what is included in the middle, the price and the action on the right. Every row shares the same
+ * three columns, so the prices line up down the whole page.
  */
-export function PackageCard({ pkg, locale, dict, wide = false }: { pkg: PackageRecord; locale: Locale; dict: Dictionary; wide?: boolean }) {
+export function PackageCard({ pkg, locale, dict }: { pkg: PackageRecord; locale: Locale; dict: Dictionary; wide?: boolean }) {
   const t = dict.pricing;
   const item = t.items[pkg.slug as keyof typeof t.items];
   if (!item) return null;
-  const dark = Boolean(pkg.featured);
-  const sub = dark ? "text-mist" : "text-muted";
+  const free = pkg.billing === "free";
   const perSession = pkg.sessions > 1 && pkg.billing === "once" ? formatPrice(Math.round(pkg.priceCents / pkg.sessions / 100) * 100) : null;
-  const proposed = !pricingStatus.approved && pkg.billing !== "free";
-
-  const head = (
-    <div>
-      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-        <h3 className="text-lg font-semibold leading-snug">{item.name}</h3>
-        {pkg.featured ? <Tag tone="dark">{t.labels.popular}</Tag> : null}
-      </div>
-      <p className={`mt-1.5 ${sub}`}>{item.tagline}</p>
-    </div>
-  );
-  const price = (
-    <div className="pt-7">
-      <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span className="display text-5xl">{pkg.billing === "free" ? t.labels.free : formatPrice(pkg.priceCents)}</span>
-        {pkg.billing === "month" ? <span className={`self-end pb-1 text-sm ${sub}`}>{t.labels.perMonth}</span> : null}
-        {proposed ? (
-          <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${dark ? "border-white/30 text-white/90" : "border-pine-600/25 text-pine-700"}`}>{dict.site.common.proposed}</span>
-        ) : null}
-      </p>
-      <p className={`num mt-2.5 text-sm ${sub}`}>
-        {pkg.sessions === 1 ? t.labels.session : fmt(t.labels.sessions, { n: pkg.sessions })} · {fmt(t.labels.minutes, { n: pkg.minutesPerSession })}
-        {perSession ? ` · ${fmt(t.labels.perSession, { price: perSession })}` : ""}
-      </p>
-      {pkg.billing === "month" ? <p className={`mt-1 text-sm ${sub}`}>{t.labels.monthNote}</p> : null}
-    </div>
-  );
-  const includes = (
-    <ul className="space-y-2.5 text-[0.95rem]">
-      {item.includes.map((line) => (
-        <li key={line} className="flex gap-3">
-          <Check className={`mt-1 ${dark ? "text-sun" : "text-pine-700"}`} />
-          <span className={dark ? "text-paper/90" : "text-ink/85"}>{line}</span>
-        </li>
-      ))}
-    </ul>
-  );
-  const bestFor = (
-    <p className={`text-sm leading-relaxed ${sub}`}>
-      <span className={`font-semibold ${dark ? "text-paper" : "text-ink"}`}>{t.labels.bestFor}:</span> {item.bestFor}
-    </p>
-  );
-  const action = pkg.purchasable ? (
-    <ButtonLink href={href(locale, `/checkout/${pkg.slug}`)} variant={dark ? "light" : "primary"} className="w-full">
-      {t.labels.buy}
-    </ButtonLink>
-  ) : (
-    // Booking the complimentary first session is the one amber action.
-    <ButtonLink href={href(locale, "/book")} variant="accent" className="w-full" arrow>
-      {t.labels.book}
-    </ButtonLink>
-  );
-  const surface = `reveal scroll-mt-28 rounded-card border p-7 sm:p-8 ${dark ? "on-dark border-forest bg-forest text-paper" : "border-line bg-card"}`;
-
-  if (wide) {
-    return (
-      <article id={pkg.slug} className={`${surface} grid gap-x-12 gap-y-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
-        <div>
-          {head}
-          {price}
-        </div>
-        <div className="space-y-6 md:row-span-2">
-          {includes}
-          {bestFor}
-        </div>
-        <div className="md:col-start-1 md:row-start-2 md:max-w-xs md:self-end">{action}</div>
-      </article>
-    );
-  }
+  const proposed = !pricingStatus.approved && !free;
 
   return (
-    <article id={pkg.slug} className={`${surface} row-span-5 grid grid-rows-subgrid gap-y-0`}>
-      {head}
-      {price}
-      <div className="pt-7">{includes}</div>
-      <div className="pt-6">{bestFor}</div>
-      <div className="self-end pt-7">{action}</div>
+    <article id={pkg.slug} className="grid scroll-mt-28 gap-x-12 gap-y-7 border-t border-line py-9 lg:grid-cols-[minmax(0,4fr)_minmax(0,4.5fr)_minmax(0,3.5fr)] lg:py-11">
+      <div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h3 className="text-2xl font-[650] leading-snug">{item.name}</h3>
+          {pkg.featured ? <Tag tone="accent">{t.labels.popular}</Tag> : null}
+        </div>
+        <p className="mt-2 max-w-[40ch] text-lg leading-relaxed text-muted">{item.tagline}</p>
+        <p className="mt-5 max-w-[44ch] text-sm leading-relaxed text-muted">
+          <span className="font-semibold text-ink/85">{t.labels.bestFor}:</span> {item.bestFor}
+        </p>
+      </div>
+
+      {/* On a phone the price comes straight after the name; on a wide screen it is the right-hand column. */}
+      <ul className="order-3 self-start border-t border-line text-[0.9375rem] lg:order-2">
+        {item.includes.map((line) => (
+          <li key={line} className="border-b border-line py-2.5 leading-snug text-ink/90">
+            {line}
+          </li>
+        ))}
+      </ul>
+
+      <div className="order-2 lg:order-3 lg:text-right">
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:justify-end">
+          <span className={`display num text-7xl ${free ? "text-lamp" : ""}`}>{free ? t.labels.free : formatPrice(pkg.priceCents)}</span>
+          {pkg.billing === "month" ? <span className="text-sm text-muted">{t.labels.perMonth}</span> : null}
+        </p>
+        <p className="num mt-3 text-sm text-muted">
+          {pkg.sessions === 1 ? t.labels.session : fmt(t.labels.sessions, { n: pkg.sessions })} · {fmt(t.labels.minutes, { n: pkg.minutesPerSession })}
+          {perSession ? ` · ${fmt(t.labels.perSession, { price: perSession })}` : ""}
+        </p>
+        {pkg.billing === "month" ? <p className="mt-1 text-sm text-muted">{t.labels.monthNote}</p> : null}
+        {proposed ? (
+          <p className="mt-3">
+            <Tag>{dict.site.common.proposed}</Tag>
+          </p>
+        ) : null}
+        <div className="mt-6">
+          {pkg.purchasable ? (
+            <ButtonLink href={href(locale, `/checkout/${pkg.slug}`)} variant="ghost">
+              {t.labels.buy}
+            </ButtonLink>
+          ) : (
+            // Booking the complimentary first session is the page's one solid plate.
+            <ButtonLink href={href(locale, "/book")} variant="accent">
+              {t.labels.book}
+            </ButtonLink>
+          )}
+        </div>
+      </div>
     </article>
   );
 }

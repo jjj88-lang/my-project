@@ -32,14 +32,8 @@ export function Journey({ stages, oursLabel, cta, ctaHref }: { stages: readonly 
 
   const stage = stages[active];
   return (
-    <div className="reveal mt-14">
-      <div role="tablist" aria-orientation="horizontal" onKeyDown={onKey} className="relative grid grid-cols-4">
-        <div aria-hidden="true" className="trail-h absolute inset-x-0 top-[13px]" />
-        <div
-          aria-hidden="true"
-          className="absolute left-0 top-[12px] h-1 rounded-full bg-pine-600 transition-[width] duration-300 ease-out"
-          style={{ width: `${((active + 0.5) / stages.length) * 100}%` }}
-        />
+    <div className="mt-14">
+      <div role="tablist" aria-orientation="horizontal" onKeyDown={onKey} className="grid grid-cols-4 border-t border-line">
         {stages.map((s, i) => (
           <button
             key={s.key}
@@ -50,34 +44,31 @@ export function Journey({ stages, oursLabel, cta, ctaHref }: { stages: readonly 
             aria-controls={`${id}-panel`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className="group relative flex flex-col items-center gap-3 rounded-lg pb-2 text-center"
+            className={`display -mt-px min-h-14 border-t-2 pr-2 pt-3 text-left text-xl transition-colors duration-200 sm:text-3xl ${i === active ? "border-lamp text-ink" : "border-transparent text-ink/50 hover:text-ink"}`}
           >
-            <span
-              className={`relative z-10 h-7 w-4 rounded-[5px] border-2 transition-[background-color,border-color,transform] duration-200 ease-out group-active:scale-90 ${
-                i === active ? "border-sun-600 bg-sun" : i < active ? "border-pine-600 bg-pine-600" : "border-ink/25 bg-white group-hover:border-ink"
-              }`}
-            />
-            <span className={`text-sm sm:text-base ${i === active ? "font-semibold text-ink" : "text-muted group-hover:text-ink"}`}>{s.label}</span>
+            {s.label}
           </button>
         ))}
       </div>
 
-      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} tabIndex={0} className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} tabIndex={0} className="mt-12 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div key={stage.key} className="fade-up">
-          <h3 className="display text-3xl sm:text-4xl">{stage.focus}</h3>
-          <ol className="mt-7 border-t border-ink/10">
+          <h3 className="display text-5xl">{stage.focus}</h3>
+          <ol className="mt-8 border-t border-line">
             {stage.items.map((it, i) => (
-              <li key={it} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 border-b border-ink/10 py-4 text-[1.05rem] leading-snug">
-                <span aria-hidden="true" className="num font-semibold text-pine-700">{i + 1}</span>
+              <li key={it} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 border-b border-line py-4 leading-snug">
+                <span aria-hidden="true" className="num font-semibold text-lamp">
+                  {i + 1}
+                </span>
                 <span>{it}</span>
               </li>
             ))}
           </ol>
         </div>
-        <div key={`${stage.key}-ours`} className="on-dark fade-up self-start rounded-panel bg-forest p-7 text-white sm:p-9">
-          <p className="kicker text-sun">{oursLabel}</p>
-          <p className="mt-4 text-lg leading-relaxed">{stage.ours}</p>
-          <Link href={ctaHref} className={buttonClass("light", "md", "mt-7")}>
+        <div key={`${stage.key}-ours`} className="fade-up self-start border-t border-line pt-5 lg:mt-[4.6rem]">
+          <p className="kicker">{oursLabel}</p>
+          <p className="mt-3 max-w-[44ch] text-lg leading-relaxed">{stage.ours}</p>
+          <Link href={ctaHref} className={buttonClass("ghost", "md", "mt-7")}>
             {cta}
           </Link>
         </div>

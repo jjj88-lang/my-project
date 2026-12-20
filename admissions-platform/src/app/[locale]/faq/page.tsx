@@ -1,4 +1,4 @@
-import { FinalCta } from "@/components/home/sections";
+import { FinalCta } from "@/components/site/FinalCta";
 import { FaqJsonLd, FaqList } from "@/components/ui/Faq";
 import { ButtonLink, PageHero, Section } from "@/components/ui/primitives";
 import { href } from "@/i18n/config";
@@ -21,10 +21,10 @@ export default async function FaqPage({ params }: LocaleParams) {
         </ButtonLink>
       </PageHero>
       <Section>
-        <div className="space-y-16">
+        <div className="space-y-20">
           {t.groups.map((g) => (
-            <div key={g.title} className="grid gap-6 lg:grid-cols-[4fr_8fr] lg:gap-16">
-              <h2 className="display text-4xl">{g.title}</h2>
+            <div key={g.title} className="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+              <h2 className="display text-5xl">{g.title}</h2>
               <FaqList items={g.items} />
             </div>
           ))}

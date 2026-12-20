@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { Arrow, Check, buttonClass } from "@/components/ui/primitives";
+import { buttonClass } from "@/components/ui/primitives";
 
 export interface ServiceTab {
   slug: string;
@@ -37,50 +37,47 @@ export function ServiceTabs({ items, labels, bookHref }: { items: ServiceTab[]; 
   };
 
   return (
-    <div className="reveal mt-12 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
-      <div className="relative -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0 lg:overflow-visible">
-        <div role="tablist" aria-label={labels.tabs} aria-orientation="vertical" onKeyDown={onKey} className="flex gap-2 lg:flex-col lg:gap-1.5">
-          {items.map((s, i) => (
-            <button
-              key={s.slug}
-              id={`${id}-tab-${i}`}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              aria-controls={`${id}-panel`}
-              tabIndex={i === active ? 0 : -1}
-              onClick={() => setActive(i)}
-              className={`group press flex shrink-0 items-center justify-between gap-4 rounded-full px-5 py-3 text-left font-semibold lg:w-full lg:rounded-2xl lg:py-4 lg:text-lg ${
-                i === active ? "bg-pine-600 text-white" : "bg-paper-2 text-ink/80 hover:bg-sage hover:text-ink lg:bg-transparent"
-              }`}
-            >
-              <span className="whitespace-nowrap lg:whitespace-normal">{s.name}</span>
-              <Arrow className={`hidden transition-transform duration-200 ease-out lg:block ${i === active ? "text-sun" : "text-ink/30 group-hover:translate-x-0.5 group-hover:text-ink/60"}`} />
-            </button>
-          ))}
-        </div>
+    <div className="mt-12 grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      {/* Phones: a grid of chips with the answer straight below. Wide screens: the names as a column of title-card lines. */}
+      <div role="tablist" aria-label={labels.tabs} aria-orientation="vertical" onKeyDown={onKey} className="grid grid-cols-2 gap-2 self-start lg:block lg:border-t lg:border-line">
+        {items.map((s, i) => (
+          <button
+            key={s.slug}
+            id={`${id}-tab-${i}`}
+            type="button"
+            role="tab"
+            aria-selected={i === active}
+            aria-controls={`${id}-panel`}
+            tabIndex={i === active ? 0 : -1}
+            onClick={() => setActive(i)}
+            className={`tab-title press flex min-h-12 items-center rounded-card border px-3 py-2 text-left text-sm font-[650] leading-tight lg:min-h-0 lg:w-full lg:rounded-none lg:border-0 lg:border-b lg:border-line lg:bg-transparent lg:px-0 lg:py-3 ${
+              i === active ? "border-ink bg-ink text-paper lg:text-lamp" : "border-ink/25 text-ink/80 hover:border-ink hover:text-ink lg:text-ink/55"
+            }`}
+          >
+            {s.name}
+          </button>
+        ))}
       </div>
 
-      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} tabIndex={0} className="rounded-panel bg-paper-2 p-6 sm:p-9">
+      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} tabIndex={0} className="border-t border-line pt-7 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-3">
         <div key={item.slug} className="fade-up flex h-full flex-col">
-          <h3 className="display text-3xl sm:text-4xl">{item.name}</h3>
-          <p className="mt-3 text-lg leading-relaxed text-muted">{item.tagline}</p>
+          <h3 className="text-2xl font-[650] leading-snug">{item.name}</h3>
+          <p className="mt-3 max-w-[52ch] text-lg leading-relaxed text-muted">{item.tagline}</p>
 
-          <p className="eyebrow mt-8 text-muted">{labels.includes}</p>
-          <ul className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          <p className="kicker mt-9">{labels.includes}</p>
+          <ul className="mt-3 grid gap-x-10 border-t border-line sm:grid-cols-2">
             {item.includes.slice(0, 6).map((line) => (
-              <li key={line} className="flex gap-3 text-[0.97rem] leading-snug">
-                <Check className="mt-0.5 text-pine-600" />
+              <li key={line} className="border-b border-line py-3 text-[0.9375rem] leading-snug">
                 {line}
               </li>
             ))}
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="flex -space-x-2.5">
+            <span className="flex gap-1.5">
               {item.mentors.map((m) => (
-                <span key={m.name} className="relative inline-flex size-10 items-center justify-center overflow-hidden rounded-full border-2 border-paper-2 bg-pine-100 text-xs font-semibold text-pine-700">
-                  {m.photo ? <Image src={m.photo} alt="" fill sizes="40px" className="object-cover" style={{ objectPosition: m.position }} /> : <span aria-hidden="true">{m.initials}</span>}
+                <span key={m.name} className="relative inline-flex h-12 w-10 items-center justify-center overflow-hidden bg-card text-xs font-semibold text-lamp">
+                  {m.photo ? <Image src={m.photo} alt="" fill sizes="40px" className="portrait object-cover" style={{ objectPosition: m.position }} /> : <span aria-hidden="true">{m.initials}</span>}
                 </span>
               ))}
             </span>
@@ -89,12 +86,11 @@ export function ServiceTabs({ items, labels, bookHref }: { items: ServiceTab[]; 
             </p>
           </div>
 
-          <div className="mt-auto flex flex-wrap gap-3 pt-8">
-            <Link href={item.href} className={buttonClass("primary")}>
+          <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-9">
+            <Link href={item.href} className={buttonClass("ghost")}>
               {labels.details}
-              <Arrow className="transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5" />
             </Link>
-            <Link href={bookHref} className={buttonClass("ghost")}>
+            <Link href={bookHref} className="link-underline py-2 font-semibold">
               {labels.book}
             </Link>
           </div>

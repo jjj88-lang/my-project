@@ -61,7 +61,7 @@ export default async function EssayPage({ params }: { params: Promise<{ locale: 
           {essay.prompt}
         </blockquote>
       ) : null}
-      <p className="mt-5 rounded-xl border border-line bg-paper px-4 py-3 text-sm">{t.integrity}</p>
+      <p className="mt-5 rounded-card border border-line bg-paper px-4 py-3 text-sm">{t.integrity}</p>
 
       <div className="mt-5 flex flex-wrap gap-3">
         {canShare ? (
@@ -77,7 +77,7 @@ export default async function EssayPage({ params }: { params: Promise<{ locale: 
             <label className="sr-only" htmlFor="status">
               {t.setStatus}
             </label>
-            <select id="status" name="status" defaultValue={essay.status} className="h-9 rounded-full border border-line bg-card px-3 text-xs">
+            <select id="status" name="status" defaultValue={essay.status} className="h-9 rounded-card border border-line bg-card px-3 text-xs">
               {(["draft", "in_review", "final"] as const).map((s) => (
                 <option key={s} value={s}>
                   {t.status[s]}
@@ -110,14 +110,14 @@ export default async function EssayPage({ params }: { params: Promise<{ locale: 
             return (
               <Panel key={v.id} id={`v${v.version}`} title={fmt(t.version, { n: v.version })} meta={`${fmt(t.words, { n: v.wordCount })} · ${moment(v.createdAt, user.timezone, dl)}`}>
                 <details open={i === 0 && !canWrite}>
-                  <summary className="cursor-pointer text-sm font-medium text-pine-700">{t.draft}</summary>
+                  <summary className="cursor-pointer text-sm font-medium text-lamp">{t.draft}</summary>
                   <div className="mt-3 max-w-prose whitespace-pre-line font-serif text-[1.05rem] leading-relaxed">{v.content}</div>
                 </details>
                 <h3 className="eyebrow mt-5 text-muted">{t.feedback}</h3>
                 {notes.length ? (
                   <ul className="mt-2 space-y-3">
                     {notes.map((f) => (
-                      <li key={f.id} className="rounded-xl border border-line bg-card px-4 py-3">
+                      <li key={f.id} className="rounded-card border border-line bg-card px-4 py-3">
                         <p className="num text-xs text-muted">
                           {f.author} · {moment(f.createdAt, user.timezone, dl)}
                         </p>
