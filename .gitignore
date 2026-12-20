@@ -1,2 +1,4 @@
 tools/shots/
 dist-artifact/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
