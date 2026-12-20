@@ -57,7 +57,7 @@ export function HeroGallery({ slides, label, slideLabel, creditHref }: { slides:
             />
           ) : null,
         )}
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/80 via-black/55 to-transparent sm:h-2/5 sm:from-black/70 sm:via-black/25" />
         <figcaption className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1.5 p-4 text-white sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:p-6">
           <span aria-live="polite">
             <span className="display block text-xl sm:text-2xl">{current.name}</span>
