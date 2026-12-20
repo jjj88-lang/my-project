@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { href, type Locale } from "@/i18n/config";
-import { Arrow, ButtonLink, Check, Eyebrow, Section, SectionHead, Tag, fmt } from "@/components/ui/primitives";
+import { Arrow, ButtonLink, Check, Section, SectionHead, Tag, fmt } from "@/components/ui/primitives";
 import { FaqJsonLd, FaqList } from "@/components/ui/Faq";
 import { ContactLines } from "@/components/site/ContactMenu";
 import { FounderPortrait } from "@/components/site/FounderPortrait";
@@ -28,8 +28,8 @@ function PhotoTile({ photo, dict, className = "", sizes }: { photo: CampusPhoto;
   const college = collegeBySlug(photo.college);
   const caption = fmt(dict.home.why.photoCaption, { subject: photo.subject, college: college?.name ?? "" });
   return (
-    <figure className={`group relative overflow-hidden rounded-[1.75rem] bg-sage ${className}`}>
-      <Image src={photo.file} alt={caption} fill sizes={sizes} className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]" style={{ objectPosition: photo.focus }} />
+    <figure className={`relative overflow-hidden rounded-panel bg-sage ${className}`}>
+      <Image src={photo.file} alt={caption} fill sizes={sizes} className="object-cover" style={{ objectPosition: photo.focus }} />
       <figcaption className="absolute bottom-3 left-3 right-3 flex">
         <span className="rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm">{caption}</span>
       </figcaption>
@@ -37,33 +37,25 @@ function PhotoTile({ photo, dict, className = "", sizes }: { photo: CampusPhoto;
   );
 }
 
-/** The founders' own admissions results, as a slow ticker. Text only: we do not use university logos. */
+/** The founders' own admissions results, set as a line of type. Text only: we do not use university logos. */
 export function AdmitsStrip({ dict }: P) {
   const t = dict.home.admits;
   const names = [...new Set(founders.flatMap((f) => f.admitted))];
-  const row = (hidden: boolean) => (
-    <ul aria-hidden={hidden || undefined} className={`flex shrink-0 items-center ${hidden ? "motion-reduce:hidden" : "motion-reduce:flex-wrap motion-reduce:gap-y-3"}`}>
-      {names.map((n) => (
-        <li key={n} className="flex items-center whitespace-nowrap">
-          <span className="display px-6 text-2xl text-ink/80 sm:px-8 sm:text-3xl">{n}</span>
-          <span aria-hidden="true" className="h-5 w-2 rounded-[2px] bg-sun" />
-        </li>
-      ))}
-    </ul>
-  );
   return (
-    <section aria-label={t.label} className="border-y border-line bg-paper-2 py-8">
-      <div className="container-x">
-        <p className="text-sm font-semibold text-pine-700">{t.label}</p>
-      </div>
-      <div className="marquee mt-4 overflow-hidden">
-        <div className="marquee-track flex w-max motion-reduce:w-auto">
-          {row(false)}
-          {row(true)}
+    <section aria-label={t.label} className="border-y border-line bg-paper-2 py-9 sm:py-11">
+      <div className="container-x grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:items-center">
+        <div>
+          <p className="font-semibold leading-snug text-pine-700">{t.label}</p>
+          <p className="mt-2 text-xs leading-relaxed text-muted">{t.note}</p>
         </div>
-      </div>
-      <div className="container-x">
-        <p className="mt-4 text-xs text-muted">{t.note}</p>
+        <ul className="flex flex-wrap gap-x-7 gap-y-2.5 sm:gap-x-9">
+          {names.map((n) => (
+            <li key={n} className="flex items-center gap-2.5 whitespace-nowrap">
+              <span aria-hidden="true" className="h-4 w-1.5 rounded-[2px] bg-sun sm:h-5" />
+              <span className="display text-xl text-ink/85 sm:text-[1.65rem]">{n}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -78,67 +70,50 @@ export function WhySection({ locale, dict }: P) {
     year: String(dataLabels.admissionsYear ?? ""),
   };
   const photo = photoBySlug("cornell-2") ?? photoFor("cornell");
-  const tile = "reveal rounded-[1.75rem] p-6 sm:p-7";
+  const reasons: { title: string; meta?: string; body: string; link?: { href: string; label: string } }[] = [
+    { title: t.cycle.title, meta: t.cycle.stat, body: t.cycle.body },
+    { title: t.personal.title, body: t.personal.body },
+    { title: t.accountable.title, body: t.accountable.body },
+    { title: t.accessible.title, body: t.accessible.body, link: { href: href(locale, "/pricing"), label: t.accessible.cta } },
+    { title: `${t.languages.stat} ${t.languages.title}`, body: t.languages.body },
+  ];
   return (
     <Section labelledBy="home-why">
-      <SectionHead id="home-why" eyebrow={t.eyebrow} title={t.title} body={t.body} />
-      <div className="mt-12 grid gap-4 lg:grid-cols-12">
-        {photo ? <PhotoTile photo={photo} dict={dict} sizes="(min-width: 1024px) 700px, 100vw" className="reveal min-h-[18rem] lg:col-span-5 lg:row-span-2" /> : null}
+      {/* The photograph is second in the source, so on a phone the argument comes first; on a wide screen it moves to the left-hand column. */}
+      <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <SectionHead id="home-why" title={t.title} body={t.body} />
+          <ul className="mt-10 border-t border-ink/10">
+            {reasons.map((r, i) => (
+              <li key={r.title} className="reveal grid gap-x-8 gap-y-2 border-b border-ink/10 py-6 sm:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)]" style={delay(i * 50)}>
+                <div>
+                  <h3 className="display text-2xl">{r.title}</h3>
+                  {r.meta ? <p className="num mt-1 text-sm font-semibold text-pine-700">{r.meta}</p> : null}
+                </div>
+                <div>
+                  <p className="max-w-[52ch] leading-relaxed text-ink/80">{r.body}</p>
+                  {r.link ? (
+                    <Link href={r.link.href} className="group mt-3 inline-flex items-center gap-1.5 font-semibold text-pine-700 hover:text-pine-600">
+                      {r.link.label}
+                      <Arrow className="transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
+                    </Link>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <article className={`${tile} on-dark flex flex-col justify-between bg-forest text-white lg:col-span-4`} style={delay(60)}>
-          <p className="display text-5xl text-sun sm:text-6xl">{t.cycle.stat}</p>
-          <div className="mt-8">
-            <h3 className="text-lg font-semibold">{t.cycle.title}</h3>
-            <p className="mt-1.5 leading-relaxed text-mist">{t.cycle.body}</p>
+        <div className="reveal lg:order-first">
+          {photo ? <PhotoTile photo={photo} dict={dict} sizes="(min-width: 1024px) 480px, 100vw" className="aspect-[4/3] lg:aspect-[4/5]" /> : null}
+          <div className="mt-7 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-6">
+            <p className="display text-5xl text-pine-700 sm:text-6xl">{fmt(t.rate.stat, values)}</p>
+            <div>
+              <p className="leading-relaxed text-ink/85">{fmt(t.rate.body, values)}</p>
+              <p className="mt-2 text-xs text-muted">{t.rate.source}</p>
+            </div>
           </div>
-        </article>
-
-        <article className={`${tile} flex flex-col justify-between bg-sun text-ink lg:col-span-3`} style={delay(120)}>
-          <p className="display text-6xl sm:text-7xl">{t.first.stat}</p>
-          <div className="mt-8">
-            <h3 className="text-lg font-semibold">{t.first.title}</h3>
-            <p className="mt-1.5 leading-relaxed text-ink/80">{t.first.body}</p>
-            <Link href={href(locale, "/book")} className="mt-4 inline-flex items-center gap-1.5 font-semibold underline decoration-ink/40 underline-offset-4 hover:decoration-ink">
-              {t.first.cta}
-              <Arrow />
-            </Link>
-          </div>
-        </article>
-
-        <article className={`${tile} bg-sage lg:col-span-4`} style={delay(180)}>
-          <p className="display text-5xl text-pine-700 sm:text-6xl">{fmt(t.rate.stat, values)}</p>
-          <p className="mt-4 leading-relaxed text-ink/85">{fmt(t.rate.body, values)}</p>
-          <p className="mt-3 text-xs text-muted">{t.rate.source}</p>
-        </article>
-
-        <article className={`${tile} border border-line bg-white lg:col-span-3`} style={delay(240)}>
-          <p className="flex items-baseline gap-2">
-            <span className="display text-5xl text-pine-700 sm:text-6xl">{t.languages.stat}</span>
-            <span className="text-lg font-semibold">{t.languages.title}</span>
-          </p>
-          <p className="mt-4 leading-relaxed text-muted">{t.languages.body}</p>
-        </article>
-
-        {[t.personal, t.accountable].map((it, i) => (
-          <article key={it.title} className={`${tile} border border-line bg-white lg:col-span-4`} style={delay(i * 60)}>
-            <span className="inline-flex size-10 items-center justify-center rounded-full bg-pine-50 text-pine-700">
-              <Check className="size-5" />
-            </span>
-            <h3 className="mt-5 text-xl font-semibold">{it.title}</h3>
-            <p className="mt-2 leading-relaxed text-muted">{it.body}</p>
-          </article>
-        ))}
-        <article className={`${tile} border border-line bg-white lg:col-span-4`} style={delay(120)}>
-          <span className="inline-flex size-10 items-center justify-center rounded-full bg-pine-50 text-pine-700">
-            <Check className="size-5" />
-          </span>
-          <h3 className="mt-5 text-xl font-semibold">{t.accessible.title}</h3>
-          <p className="mt-2 leading-relaxed text-muted">{t.accessible.body}</p>
-          <Link href={href(locale, "/pricing")} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-pine-700 hover:text-pine-600">
-            {t.accessible.cta}
-            <Arrow />
-          </Link>
-        </article>
+        </div>
       </div>
     </Section>
   );
@@ -150,8 +125,8 @@ export function FirstSessionSection({ locale, dict }: P) {
     <Section tone="sage" labelledBy="home-first" id="first-session">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
         <div>
-          <SectionHead id="home-first" eyebrow={t.eyebrow} title={t.title} body={t.body} />
-          <div className="reveal mt-8 rounded-3xl border border-pine-600/15 bg-white/70 p-5">
+          <SectionHead id="home-first" title={t.title} body={t.body} />
+          <div className="reveal mt-8 rounded-card border border-pine-600/15 bg-white/70 p-5">
             <p className="font-semibold">{t.aside}</p>
             <ul className="mt-3 divide-y divide-pine-600/10">
               {founders.map((f) => (
@@ -205,7 +180,7 @@ export function FoundersSection({ locale, dict }: P) {
                     </p>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-pine-700">
                       {fmt(dict.founders.page.profileCta, { name: f.firstName })}
-                      <Arrow className="transition-transform group-hover:translate-x-1" />
+                      <Arrow className="transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
                     </span>
                   </div>
                 </Link>
@@ -263,7 +238,7 @@ export function JourneySection({ locale, dict }: P) {
   const t = dict.home.journey;
   return (
     <Section tone="paper-2" labelledBy="home-journey">
-      <SectionHead id="home-journey" eyebrow={t.eyebrow} title={t.title} body={t.body} />
+      <SectionHead id="home-journey" title={t.title} body={t.body} />
       <Island name="Journey" component={Journey} props={{ stages: t.stages, oursLabel: t.oursLabel, cta: t.cta, ctaHref: href(locale, "/tools/timeline") }} />
     </Section>
   );
@@ -362,7 +337,7 @@ export function CostSection({ locale, dict }: P) {
   }));
   return (
     <Section tone="paper-2" labelledBy="home-cost">
-      <SectionHead id="home-cost" eyebrow={t.eyebrow} title={t.title} body={t.body} />
+      <SectionHead id="home-cost" title={t.title} body={t.body} />
       <Island
         name="CostExplorer"
         component={CostExplorer}
@@ -372,7 +347,7 @@ export function CostSection({ locale, dict }: P) {
           labels: { income: t.incomeLabel, net: t.net, sticker: t.sticker, showAll: t.showAll, showFewer: t.showFewer, none: dict.site.common.notPublished },
         }}
       />
-      <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted">{fmt(t.note, { costYear: dataLabels.costAcademicYear ?? "" })}</p>
+      <p className="mt-4 max-w-[52ch] text-xs leading-relaxed text-muted">{fmt(t.note, { costYear: dataLabels.costAcademicYear ?? "" })}</p>
     </Section>
   );
 }
@@ -381,8 +356,8 @@ export function DifferentSection({ dict }: P) {
   const t = dict.home.different;
   return (
     <Section labelledBy="home-different">
-      <SectionHead id="home-different" eyebrow={t.eyebrow} title={t.title} body={t.body} />
-      <div className="reveal mt-12 overflow-hidden rounded-[1.75rem] border border-line bg-white">
+      <SectionHead id="home-different" title={t.title} body={t.body} />
+      <div className="reveal mt-12 overflow-hidden rounded-card border border-line bg-white">
         <table className="w-full border-collapse text-left">
           <caption className="sr-only">{t.title}</caption>
           <thead className="hidden md:table-header-group">
@@ -417,7 +392,7 @@ export function DifferentSection({ dict }: P) {
           </tbody>
         </table>
       </div>
-      <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted">{t.footnote}</p>
+      <p className="mt-5 max-w-[52ch] text-xs leading-relaxed text-muted">{t.footnote}</p>
     </Section>
   );
 }
@@ -430,7 +405,7 @@ export function PricingSection({ locale, dict }: P) {
   return (
     <Section tone="paper-2" labelledBy="home-pricing">
       <div className="flex flex-wrap items-end justify-between gap-8">
-        <SectionHead id="home-pricing" eyebrow={t.eyebrow} title={t.title} body={t.body} />
+        <SectionHead id="home-pricing" title={t.title} body={t.body} />
         <ButtonLink href={href(locale, "/pricing")} variant="ghost" arrow className="reveal">
           {t.cta}
         </ButtonLink>
@@ -444,15 +419,19 @@ export function PricingSection({ locale, dict }: P) {
           return (
             <article
               key={slug}
-              className={`reveal lift flex flex-col rounded-[1.75rem] border p-7 sm:p-8 ${featured ? "on-dark border-forest bg-forest text-white" : "border-line bg-white"}`}
+              className={`reveal lift row-span-4 grid grid-rows-subgrid gap-y-0 rounded-card border p-7 sm:p-8 ${featured ? "on-dark border-forest bg-forest text-white" : "border-line bg-white"}`}
               style={delay(i * 90)}
             >
-              <h3 className="text-lg font-semibold">{item.name}</h3>
-              <p className={`mt-1 ${featured ? "text-mist" : "text-muted"}`}>{item.tagline}</p>
-              <p className={`display mt-8 text-6xl ${featured ? "text-sun" : ""}`}>{formatPrice(pkg.priceCents)}</p>
-              <p className={`num mt-2 text-sm ${featured ? "text-mist" : "text-muted"}`}>
-                {pkg.sessions === 1 ? pt.labels.session : fmt(pt.labels.sessions, { n: pkg.sessions })} · {fmt(pt.labels.minutes, { n: pkg.minutesPerSession })}
-              </p>
+              <div>
+                <h3 className="text-lg font-semibold">{item.name}</h3>
+                <p className={`mt-1 ${featured ? "text-mist" : "text-muted"}`}>{item.tagline}</p>
+              </div>
+              <div className="mt-8">
+                <p className="display text-6xl">{formatPrice(pkg.priceCents)}</p>
+                <p className={`num mt-2 text-sm ${featured ? "text-mist" : "text-muted"}`}>
+                  {pkg.sessions === 1 ? pt.labels.session : fmt(pt.labels.sessions, { n: pkg.sessions })} · {fmt(pt.labels.minutes, { n: pkg.minutesPerSession })}
+                </p>
+              </div>
               <ul className="mt-7 space-y-3 text-[0.95rem]">
                 {item.includes.slice(0, 4).map((line) => (
                   <li key={line} className="flex gap-3">
@@ -461,7 +440,7 @@ export function PricingSection({ locale, dict }: P) {
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto pt-8">
+              <div className="self-end pt-8">
                 <ButtonLink href={href(locale, "/pricing")} variant={featured ? "light" : "ghost"} className="w-full">
                   {pt.labels.details}
                 </ButtonLink>
@@ -503,7 +482,7 @@ export function ParentsSection({ locale, dict }: P) {
 
         {/* Demonstration deliverable — invented content, clearly labelled. */}
         <figure className="reveal self-start lg:sticky lg:top-28">
-          <div className="rounded-[1.75rem] border border-line bg-white p-6 shadow-[var(--shadow-lift)] sm:p-8">
+          <div className="rounded-card bg-white p-6 shadow-[var(--shadow-lift)] sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Tag tone="accent">{dict.site.common.demoLabel}</Tag>
               <span className="num text-xs text-muted">{r.period}</span>
@@ -512,7 +491,7 @@ export function ParentsSection({ locale, dict }: P) {
             <p className="mt-1 text-sm text-muted">{r.student}</p>
             <dl className="mt-6 grid grid-cols-3 gap-3">
               {r.rows.map((row) => (
-                <div key={row.k} className="rounded-2xl bg-paper-2 p-3 sm:p-4">
+                <div key={row.k} className="rounded-xl bg-paper-2 p-3 sm:p-4">
                   <dt className="text-xs text-muted">{row.k}</dt>
                   <dd className="num mt-1 text-lg font-semibold sm:text-xl">{row.v}</dd>
                 </div>
@@ -560,20 +539,19 @@ export function ProofSection({ locale, dict }: P) {
     <Section tone="paper-2" labelledBy="home-proof">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
-          <SectionHead id="home-proof" eyebrow={t.eyebrow} title={t.title} body={t.body} />
+          <SectionHead id="home-proof" title={t.title} body={t.body} />
           <ButtonLink href={href(locale, "/methodology")} variant="ghost" arrow className="reveal mt-9">
             {t.cta}
           </ButtonLink>
         </div>
-        <ol className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid content-start gap-x-10 sm:grid-cols-2">
           {t.items.map((it, i) => (
-            <li key={it.title} className="reveal card-x p-6" style={delay(i * 70)}>
-              <span className="num inline-flex size-8 items-center justify-center rounded-full bg-sun text-sm font-semibold text-ink">{i + 1}</span>
-              <h3 className="display mt-4 text-2xl">{it.title}</h3>
+            <li key={it.title} className="reveal border-t border-ink/15 pb-9 pt-5" style={delay(i * 50)}>
+              <h3 className="display text-2xl">{it.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{it.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </Section>
   );
@@ -585,7 +563,7 @@ export function FaqSection({ locale, dict }: P) {
     <Section labelledBy="home-faq">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.6fr] lg:gap-16">
         <div>
-          <SectionHead id="home-faq" eyebrow={t.eyebrow} title={t.title} />
+          <SectionHead id="home-faq" title={t.title} />
           <ButtonLink href={href(locale, "/faq")} variant="ghost" arrow className="reveal mt-8">
             {t.cta}
           </ButtonLink>
@@ -599,7 +577,10 @@ export function FaqSection({ locale, dict }: P) {
   );
 }
 
-/** Closing call to action, used at the foot of most pages: the complimentary first session, beside a campus photograph. */
+/**
+ * Closing call to action, used at the foot of most pages: the complimentary first session, beside a campus
+ * photograph. The founders' phone numbers and email addresses are in the footer, directly below it on every page.
+ */
 export function FinalCta({ locale, dict, title, body }: P & { title?: string; body?: string }) {
   const t = dict.home.final;
   const photo = photoBySlug("cornell-3") ?? photoFor("cornell");
@@ -607,10 +588,9 @@ export function FinalCta({ locale, dict, title, body }: P & { title?: string; bo
   return (
     <section className="bg-white py-14 sm:py-20">
       <div className="container-x">
-        <div className="grid overflow-hidden rounded-[2.25rem] bg-sage lg:grid-cols-[1.15fr_1fr]">
+        <div className="grid overflow-hidden rounded-panel bg-sage lg:grid-cols-[1.15fr_1fr]">
           <div className="p-8 sm:p-12 lg:p-16">
-            <Eyebrow className="text-pine-700">{dict.home.firstSession.eyebrow}</Eyebrow>
-            <h2 className="display mt-5 max-w-xl text-4xl sm:text-5xl">{title ?? t.title}</h2>
+            <h2 className="display max-w-xl text-4xl sm:text-5xl">{title ?? t.title}</h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/75">{body ?? t.body}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href={href(locale, "/book")} size="lg" variant="accent" arrow>
@@ -620,17 +600,9 @@ export function FinalCta({ locale, dict, title, body }: P & { title?: string; bo
                 {t.secondary}
               </ButtonLink>
             </div>
-            <ul className="mt-9 divide-y divide-pine-600/10 border-t border-pine-600/15 pt-3">
-              {founders.map((f) => (
-                <li key={f.slug} className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1 py-2.5">
-                  <p className="w-14 text-sm font-semibold">{f.firstName}</p>
-                  <ContactLines person={{ name: f.name, ...f.contact }} callLabel={dict.site.contact.call} emailLabel={dict.site.contact.email} className="!flex-row flex-wrap !gap-x-5 !text-sm text-ink/85" />
-                </li>
-              ))}
-            </ul>
-            <p className="mt-7 max-w-xl text-xs leading-relaxed text-ink/70">{dict.site.common.noGuarantee}</p>
+            <p className="mt-8 max-w-xl text-xs leading-relaxed text-ink/70">{dict.site.common.noGuarantee}</p>
           </div>
-          <div className="relative min-h-[16rem] lg:min-h-0">
+          <div className="relative min-h-[16rem] lg:min-h-[26rem]">
             {photo ? (
               <Image
                 src={photo.file}

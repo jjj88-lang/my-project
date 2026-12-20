@@ -39,7 +39,7 @@ export function NewsletterForm({
           placeholder={labels.placeholder}
           aria-describedby="newsletter-consent"
           aria-invalid={state.status === "error" ? true : undefined}
-          className="min-h-11 w-full min-w-0 rounded-full border border-ink/20 bg-white px-4 text-[0.95rem] text-ink placeholder:text-muted/80"
+          className="min-h-11 w-full min-w-0 rounded-full border border-ink/20 bg-white px-4 text-[0.95rem] text-ink"
         />
         <button type="submit" disabled={pending} className="min-h-11 shrink-0 rounded-full bg-pine-600 px-5 text-sm font-semibold text-white hover:bg-pine-700 disabled:opacity-60">
           {pending ? labels.sending : labels.cta}

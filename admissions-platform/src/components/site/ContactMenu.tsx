@@ -97,7 +97,7 @@ export function ContactMenu({
       <div
         id={id}
         hidden={!open}
-        className="fade-up absolute right-0 top-[calc(100%+0.6rem)] z-50 w-[21rem] rounded-3xl border border-line bg-white p-5 text-ink shadow-[var(--shadow-lift)]"
+        className="fade-up absolute right-0 top-[calc(100%+0.6rem)] z-50 w-[21rem] rounded-card bg-white p-5 text-ink shadow-[var(--shadow-lift)]"
       >
         <p className="display text-xl">{labels.title}</p>
         <p className="mt-1.5 text-sm leading-relaxed text-muted">{labels.body}</p>

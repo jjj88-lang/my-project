@@ -47,13 +47,15 @@ export default async function FounderPage({ params }: Params) {
     [f.score.label, f.score.value],
     [t.languages, p.languages],
   ];
+  // The headline score has its own row in the table, so the list below it does not repeat it.
+  const scoreLine = `${f.score.label} ${f.score.value}`;
+  const facts = p.facts.filter((fact) => !(fact.startsWith(scoreLine) && fact.slice(scoreLine.length).trim().length <= 1));
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(person)} />
-      <div className="relative overflow-hidden border-b border-line bg-paper-2">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 size-[34rem] rounded-full bg-sage blur-3xl" />
-        <div className="container-x relative grid items-center gap-10 pb-14 pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:pb-20 md:pt-16">
-          <FounderPortrait founder={f} pendingLabel={t.photoPending} preload sizes="(min-width: 768px) 40vw, 90vw" className="max-w-sm shadow-[var(--shadow-lift)]" />
+      <div className="border-b border-line bg-paper-2">
+        <div className="container-x grid items-center gap-10 pb-14 pt-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:pb-20 md:pt-16">
+          <FounderPortrait founder={f} pendingLabel={t.photoPending} preload sizes="(min-width: 768px) 40vw, 90vw" className="max-w-sm" />
           <div>
             <Link href={href(locale, "/founders")} className="text-sm font-semibold text-muted hover:text-ink">
               ← {t.allFounders}
@@ -62,7 +64,7 @@ export default async function FounderPage({ params }: Params) {
               <Eyebrow className="text-pine-700">{p.role}</Eyebrow>
             </div>
             <h1 className="display mt-4 text-5xl sm:text-7xl">{f.name}</h1>
-            <p className="mt-5 max-w-xl text-xl leading-relaxed text-muted">{p.headline}</p>
+            <p className="mt-5 max-w-[44ch] text-xl leading-relaxed text-muted">{p.headline}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               <ButtonLink href={href(locale, `/book?mentor=${f.slug}`)} variant="accent" size="lg" arrow>
                 {fmt(t.bookWith, { name: f.firstName })}
@@ -83,18 +85,18 @@ export default async function FounderPage({ params }: Params) {
             <p>{p.outside}</p>
           </div>
           <aside className="reveal space-y-10">
-            <div className="rounded-2xl border border-line bg-card p-7">
-              <h2 className="eyebrow text-pine-700">{t.quickFacts}</h2>
-              <dl className="mt-5 divide-y divide-line">
+            <div className="rounded-card border border-line bg-card p-7">
+              <h2 className="text-lg font-semibold">{t.quickFacts}</h2>
+              <dl className="mt-4 divide-y divide-line border-t border-line">
                 {rows.map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[7rem_1fr] gap-4 py-3 text-[0.95rem]">
                     <dt className="text-muted">{k}</dt>
-                    <dd>{v}</dd>
+                    <dd className="font-medium">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-[0.95rem]">
-                {p.facts.map((fact) => (
+              <ul className="space-y-2.5 border-t border-line pt-5 text-[0.95rem]">
+                {facts.map((fact) => (
                   <li key={fact} className="flex gap-3">
                     <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-sun" />
                     {fact}
@@ -103,7 +105,7 @@ export default async function FounderPage({ params }: Params) {
               </ul>
             </div>
             <div>
-              <h2 className="eyebrow text-pine-700">{t.admittedTo}</h2>
+              <h2 className="text-lg font-semibold">{t.admittedTo}</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {f.admitted.map((c) => (
                   <li key={c} className="rounded-full border border-line bg-paper-2 px-3.5 py-1.5 text-sm">
@@ -114,7 +116,7 @@ export default async function FounderPage({ params }: Params) {
               <p className="mt-3 text-xs leading-relaxed text-muted">{t.admittedNote}</p>
             </div>
             <div>
-              <h2 className="eyebrow text-pine-700">{t.helpsWith}</h2>
+              <h2 className="text-lg font-semibold">{t.helpsWith}</h2>
               <ul className="mt-4 space-y-2.5">
                 {p.helps.map((h) => (
                   <li key={h} className="flex gap-3">
@@ -126,7 +128,7 @@ export default async function FounderPage({ params }: Params) {
             </div>
           </aside>
         </div>
-        <p className="mt-16 max-w-3xl border-t border-line pt-6 text-sm leading-relaxed text-muted">{dict.site.common.independent}</p>
+        <p className="mt-16 max-w-[52ch] border-t border-line pt-6 text-sm leading-relaxed text-muted">{dict.site.common.independent}</p>
       </Section>
       <FinalCta locale={locale} dict={dict} />
     </>

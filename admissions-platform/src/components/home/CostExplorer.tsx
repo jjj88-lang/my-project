@@ -54,12 +54,13 @@ export function CostExplorer({
   };
 
   return (
-    <div className="reveal mt-10 rounded-[2rem] border border-line bg-white p-5 shadow-[var(--shadow-soft)] sm:p-8">
+    <div className="reveal mt-10 rounded-panel border border-line bg-white p-5 sm:p-8">
       <p id={`${id}-label`} className="text-sm font-semibold text-muted">
         {labels.income}
       </p>
-      <div className="relative -mx-5 mt-3 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-        <div role="radiogroup" aria-labelledby={`${id}-label`} onKeyDown={onKey} className="inline-flex gap-1.5 rounded-full bg-paper-2 p-1.5">
+      {/* Wrapping chips on narrow screens, so the chosen range is never cut off; one segmented control once all five fit on a line. */}
+      <div className="mt-3">
+        <div role="radiogroup" aria-labelledby={`${id}-label`} onKeyDown={onKey} className="flex flex-wrap gap-1.5 lg:inline-flex lg:rounded-full lg:bg-paper-2 lg:p-1.5">
           {brackets.map((b, i) => (
             <button
               key={b.key}
@@ -69,7 +70,7 @@ export function CostExplorer({
               aria-checked={i === active}
               tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`min-h-10 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors ${i === active ? "bg-pine-600 text-white" : "text-ink/75 hover:bg-white hover:text-ink"}`}
+              className={`press min-h-10 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${i === active ? "bg-pine-600 text-white" : "bg-paper-2 text-ink/75 hover:text-ink lg:bg-transparent lg:hover:bg-white"}`}
             >
               {b.label}
             </button>
@@ -101,9 +102,9 @@ export function CostExplorer({
               >
                 <span className="truncate font-semibold group-hover:text-pine-700">{r.name}</span>
                 <span className="relative order-3 col-span-2 block h-3 sm:order-none sm:col-span-1 sm:h-3.5">
-                  <span className="absolute inset-y-0 left-0 rounded-full bg-pine-100 transition-[width] duration-700 ease-[var(--ease-out-expo)]" style={{ width: `${r.sticker ? (r.sticker / max) * 100 : 0}%` }} />
+                  <span className="absolute inset-y-0 left-0 rounded-full bg-pine-100 transition-[width] duration-500 ease-out" style={{ width: `${r.sticker ? (r.sticker / max) * 100 : 0}%` }} />
                   <span
-                    className="absolute inset-y-0 left-0 rounded-full bg-pine-600 transition-[width] duration-700 ease-[var(--ease-out-expo)]"
+                    className="absolute inset-y-0 left-0 rounded-full bg-pine-600 transition-[width] duration-500 ease-out"
                     style={{ width: `${net ? Math.max(1.5, (net / max) * 100) : 0}%` }}
                   />
                 </span>
@@ -125,7 +126,7 @@ export function CostExplorer({
       </ol>
 
       {rows.length > preview ? (
-        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="mt-5 inline-flex min-h-11 items-center rounded-full border border-ink/15 px-5 text-[0.95rem] font-semibold transition-colors hover:border-ink/40">
+        <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="press mt-5 inline-flex min-h-11 items-center rounded-full border border-ink/15 px-5 text-[0.95rem] font-semibold hover:border-ink/40">
           {all ? labels.showFewer : labels.showAll.replace("{n}", String(rows.length))}
         </button>
       ) : null}

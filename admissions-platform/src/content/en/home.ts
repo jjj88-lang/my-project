@@ -12,7 +12,6 @@ export const home = {
       { k: "We applied in", v: "2025–26" },
       { k: "We work in", v: "English · 中文 · 한국어" },
     ],
-    cardFirst: { title: "Your first session is on us", body: "30 minutes with a founder: a planning call or a trial lesson." },
     cardMentors: { title: "Your mentors", body: "Justin, Taiyo and Brian" },
     galleryLabel: "Campus photographs",
     slide: "Show photo {n}: {name}",
@@ -23,11 +22,9 @@ export const home = {
     note: "Our own results, as each founder reported them. Not client outcomes.",
   },
   why: {
-    eyebrow: "Why families choose us",
     title: "A mentor one step ahead, not twenty years away.",
     body: "We sat where your student is sitting, last year. We remember which advice helped and what we wish someone had told us, and we turned it into a structured program with clear deliverables and honest reporting.",
     cycle: { stat: "2025–26", title: "Recent", body: "We applied through today's Common App, today's testing rules and today's supplements." },
-    first: { stat: "$0", title: "Your first session", body: "Complimentary, with a founder. A planning call or a trial lesson.", cta: "Book it" },
     personal: { title: "Personal", body: "You work directly with a founder. No hand-off to a junior associate after the sales call." },
     languages: { stat: "3", title: "languages", body: "English, 中文 and 한국어, for students and for parents." },
     rate: { stat: "{rate}", body: "of {applied} applicants were admitted to Cornell for fall {year}. Strategy matters when the margin is this thin.", source: "Source: IPEDS, U.S. Department of Education" },
@@ -36,7 +33,6 @@ export const home = {
     photoCaption: "{subject}, {college}",
   },
   firstSession: {
-    eyebrow: "Complimentary first session",
     title: "Your first session is on us.",
     body: "Thirty minutes, one to one, with one of the three founders. Choose whichever would help most. There is no card to enter and nothing to sign.",
     chooseLabel: "What would help most?",
@@ -86,7 +82,6 @@ export const home = {
     ],
   },
   journey: {
-    eyebrow: "The path",
     title: "Where are you right now?",
     body: "Pick a year to see what matters most, and what can wait.",
     stages: [
@@ -143,7 +138,6 @@ export const home = {
     cta: "Build my timeline",
   },
   different: {
-    eyebrow: "Why we're different",
     title: "An honest comparison.",
     body: "Established firms employ experienced counselors and former admissions officers, and for some families that is the right choice. Here is how our model differs, stated as plainly as we can.",
     colA: "Typical large consulting firm",
@@ -172,7 +166,6 @@ export const home = {
     note: "Admissions data: fall {admYear} entering class. Cost: {costYear} academic year. Source: U.S. Department of Education.",
   },
   cost: {
-    eyebrow: "What it really costs",
     title: "The sticker price is not what most families pay.",
     body: "Choose a family income to see what students in that range paid on average for one year, after grants and scholarships.",
     incomeLabel: "Family income",
@@ -183,7 +176,6 @@ export const home = {
     note: "Average net price for one year, {costYear}, for first-year students who received federal aid. For public universities the figure covers in-state students. These figures do not apply to international students. Your own cost will differ: use each college's official net price calculator.",
   },
   pricing: {
-    eyebrow: "Pricing",
     title: "Prices you can see before you talk to us.",
     body: "No quote forms, no mystery tiers. Start small and add only what helps.",
     cta: "See full pricing",
@@ -220,7 +212,6 @@ export const home = {
     },
   },
   proof: {
-    eyebrow: "Proof, honestly",
     title: "We're new. Here's what we can show you instead of testimonials.",
     body: "We haven't mentored a full admissions cycle of clients yet, so we have no client results to quote, and we won't borrow anyone else's. What we can offer is everything below, plus a complimentary first session so you can judge us for yourself.",
     items: [
@@ -232,7 +223,6 @@ export const home = {
     cta: "Read our methodology",
   },
   faq: {
-    eyebrow: "Questions",
     title: "Questions worth asking.",
     cta: "All questions",
     items: [

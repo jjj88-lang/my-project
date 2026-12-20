@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import type { KeyboardEvent } from "react";
+import { buttonClass } from "@/components/ui/primitives";
 
 interface Stage {
   key: string;
@@ -36,7 +37,7 @@ export function Journey({ stages, oursLabel, cta, ctaHref }: { stages: readonly 
         <div aria-hidden="true" className="trail-h absolute inset-x-0 top-[13px]" />
         <div
           aria-hidden="true"
-          className="absolute left-0 top-[12px] h-1 rounded-full bg-pine-600 transition-[width] duration-500 ease-[var(--ease-out-expo)]"
+          className="absolute left-0 top-[12px] h-1 rounded-full bg-pine-600 transition-[width] duration-300 ease-out"
           style={{ width: `${((active + 0.5) / stages.length) * 100}%` }}
         />
         {stages.map((s, i) => (
@@ -52,7 +53,7 @@ export function Journey({ stages, oursLabel, cta, ctaHref }: { stages: readonly 
             className="group relative flex flex-col items-center gap-3 rounded-lg pb-2 text-center"
           >
             <span
-              className={`relative z-10 h-7 w-4 rounded-[5px] border-2 transition-colors duration-300 ${
+              className={`relative z-10 h-7 w-4 rounded-[5px] border-2 transition-[background-color,border-color,transform] duration-200 ease-out group-active:scale-90 ${
                 i === active ? "border-sun-600 bg-sun" : i < active ? "border-pine-600 bg-pine-600" : "border-ink/25 bg-white group-hover:border-ink"
               }`}
             />
@@ -62,21 +63,21 @@ export function Journey({ stages, oursLabel, cta, ctaHref }: { stages: readonly 
       </div>
 
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} tabIndex={0} className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
-        <div key={stage.key}>
+        <div key={stage.key} className="fade-up">
           <h3 className="display text-3xl sm:text-4xl">{stage.focus}</h3>
-          <ul className="mt-7 space-y-2.5">
+          <ol className="mt-7 border-t border-ink/10">
             {stage.items.map((it, i) => (
-              <li key={it} className="flex gap-4 rounded-2xl bg-white px-5 py-4 text-[1.05rem]">
-                <span className="num mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-pine-50 text-sm font-semibold text-pine-700">{i + 1}</span>
+              <li key={it} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 border-b border-ink/10 py-4 text-[1.05rem] leading-snug">
+                <span aria-hidden="true" className="num font-semibold text-pine-700">{i + 1}</span>
                 <span>{it}</span>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
-        <div className="on-dark self-start rounded-[2rem] bg-forest p-7 text-white sm:p-9">
+        <div key={`${stage.key}-ours`} className="on-dark fade-up self-start rounded-panel bg-forest p-7 text-white sm:p-9">
           <p className="kicker text-sun">{oursLabel}</p>
           <p className="mt-4 text-lg leading-relaxed">{stage.ours}</p>
-          <Link href={ctaHref} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[0.95rem] font-semibold text-ink hover:bg-paper-2">
+          <Link href={ctaHref} className={buttonClass("light", "md", "mt-7")}>
             {cta}
           </Link>
         </div>

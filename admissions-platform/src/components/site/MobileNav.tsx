@@ -93,7 +93,7 @@ export function MobileNav({
               </Link>
             ))}
           </nav>
-          <section aria-label={contact.title} className="mt-7 rounded-3xl bg-paper-2 p-5">
+          <section aria-label={contact.title} className="mt-7 rounded-card bg-paper-2 p-5">
             <h2 className="text-sm font-semibold">{contact.title}</h2>
             <ul className="mt-3 space-y-4">
               {contact.people.map((p) => (

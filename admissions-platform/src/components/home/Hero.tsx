@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { href, type Locale } from "@/i18n/config";
-import { Arrow, ButtonLink, Check, Eyebrow, fmt } from "@/components/ui/primitives";
+import { ButtonLink, Check, Eyebrow, fmt } from "@/components/ui/primitives";
 import { founders } from "@/data/founders";
 import { collegeBySlug } from "@/lib/colleges";
 import { photoBySlug } from "@/lib/photos";
@@ -32,14 +32,13 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   }).slice(0, GALLERY_SIZE);
 
   return (
-    <section className="relative isolate overflow-hidden bg-white">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-10 -z-10 size-[36rem] rounded-full bg-sage/70 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 -z-10 size-[26rem] rounded-full bg-sun-100/70 blur-3xl" />
-      <div className="container-x grid items-center gap-12 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pb-20">
+    <section className="bg-white">
+      <div className="container-x grid items-center gap-16 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.08fr_1fr] lg:gap-14 lg:pb-20">
         <div>
           <Eyebrow className="text-pine-700">{t.eyebrow}</Eyebrow>
-          <h1 className="display hero-title mt-6 text-[2.7rem] sm:text-6xl xl:text-[4.4rem]">
-            {t.titleA} <span className="text-pine-600">{t.titleB}</span>
+          {/* Two sentences, two lines: the second one is the promise, so it takes the brand colour. */}
+          <h1 className="display hero-title mt-6 text-[2.7rem] sm:text-6xl xl:text-[4.25rem]">
+            <span className="block">{t.titleA}</span> <span className="block text-pine-600">{t.titleB}</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{t.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -71,7 +70,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           {/* Who you will work with */}
           <Link
             href={href(locale, "/founders")}
-            className="lift absolute -top-9 left-3 flex items-center gap-3 rounded-2xl border border-line bg-white py-3 pl-3 pr-5 shadow-[var(--shadow-soft)] sm:-left-8 sm:top-10"
+            className="press absolute -top-9 left-3 flex items-center gap-3 rounded-2xl bg-white py-3 pl-3 pr-5 shadow-[var(--shadow-soft)] sm:-left-8 sm:top-10"
           >
             <span className="flex -space-x-3">
               {founders.map((f) => (
@@ -84,20 +83,6 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               <span className="block text-xs text-muted">{t.cardMentors.title}</span>
               <span className="block text-sm font-semibold">{t.cardMentors.body}</span>
             </span>
-          </Link>
-
-          {/* The complimentary first session */}
-          <Link
-            href={href(locale, "/book")}
-            className="lift absolute -right-2 bottom-24 hidden max-w-[15.5rem] rounded-2xl bg-sun p-4 text-ink shadow-[var(--shadow-soft)] sm:block lg:-right-6"
-          >
-            <span className="flex items-center justify-between gap-3 font-semibold leading-snug">
-              {t.cardFirst.title}
-              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-ink text-white">
-                <Arrow className="size-3.5" />
-              </span>
-            </span>
-            <span className="mt-1.5 block text-sm leading-snug text-ink/80">{t.cardFirst.body}</span>
           </Link>
         </div>
       </div>

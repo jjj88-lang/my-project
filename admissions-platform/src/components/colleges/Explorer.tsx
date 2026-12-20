@@ -104,7 +104,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
               type="button"
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
-              className={`min-h-9 rounded-full border px-4 text-sm font-medium transition-colors ${filter === f ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`}
+              className={`press min-h-9 rounded-full border px-4 text-sm font-semibold ${filter === f ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-card hover:border-ink/50"}`}
             >
               {t.filters[f]}
               {f === "saved" && saved.length ? <span className="num ml-1.5 text-xs opacity-70">{saved.length}</span> : null}
@@ -113,7 +113,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
         </div>
         <div role="group" aria-label={t.viewLabel} className="inline-flex rounded-full border border-line bg-card p-1">
           {(["list", "chart"] as const).map((v) => (
-            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`min-h-8 rounded-full px-4 text-sm font-medium ${view === v ? "bg-pine-600 text-white" : "text-ink/70 hover:text-ink"}`}>
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={`press min-h-8 rounded-full px-4 text-sm font-semibold ${view === v ? "bg-pine-600 text-white" : "text-ink/70 hover:text-ink"}`}>
               {t.views[v]}
             </button>
           ))}
@@ -125,7 +125,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
       </p>
 
       {shown.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-line p-10 text-center">
+        <div className="mt-4 rounded-card border border-dashed border-line p-10 text-center">
           <p className="text-muted">{filter === "saved" && saved.length === 0 ? t.savedEmpty : t.none}</p>
           <button type="button" onClick={reset} className="link-underline mt-3 font-medium text-pine-700">
             {t.clear}
@@ -137,7 +137,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
         </div>
       ) : (
         <>
-        <div aria-hidden="true" className={`eyebrow mt-4 hidden gap-x-6 px-6 pb-2 text-muted lg:grid ${GRID}`}>
+        <div aria-hidden="true" className={`eyebrow mt-4 hidden items-end gap-x-6 px-6 pb-2.5 text-muted lg:grid ${GRID}`}>
           <span />
           <span>{t.cols.admitRate}</span>
           <span>{t.cols.sat}</span>
@@ -145,15 +145,15 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
           <span>{t.cols.net}</span>
           <span />
         </div>
-        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card lg:mt-0">
+        <ul className="mt-4 divide-y divide-line overflow-hidden rounded-card border border-line bg-card lg:mt-0">
           {shown.slice(0, limit).map((r) => {
             const tier = tierOf(r.rate);
             const isSaved = saved.includes(r.slug);
             const isPicked = picked.includes(r.slug);
             return (
-              <li key={r.slug} className={`grid grid-cols-2 gap-x-6 gap-y-4 p-5 sm:p-6 lg:items-center ${GRID}`}>
+              <li key={r.slug} className={`grid grid-cols-2 gap-x-6 gap-y-4 p-5 transition-colors duration-200 ease-out hover:bg-paper-2/60 sm:px-6 lg:items-center ${GRID}`}>
                 <div className="col-span-2 min-w-0 lg:col-span-1">
-                  <h2 className="text-lg font-medium leading-snug">
+                  <h2 className="text-lg font-semibold leading-snug">
                     <Link href={`${basePath}/${r.slug}`} className="link-underline">
                       {r.name}
                     </Link>
@@ -167,7 +167,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
                 <div>
                   <p className="eyebrow text-muted lg:sr-only">{t.cols.admitRate}</p>
                   <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
-                    <span className="num text-lg">{pct(r.rate) ?? t.notPublished}</span>
+                    <span className="num text-lg font-medium">{pct(r.rate) ?? t.notPublished}</span>
                     {tier ? <span className="text-xs text-muted">{t.tiers[tier]}</span> : null}
                   </p>
                   {r.rate !== null ? (
@@ -185,7 +185,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
                     aria-pressed={isSaved}
                     aria-label={(isSaved ? t.unsave : t.save).replace("{name}", r.shortName)}
                     onClick={() => toggleSaved(r.slug)}
-                    className={`inline-flex size-10 items-center justify-center rounded-full border transition-colors ${isSaved ? "border-pine-600 bg-pine-600/10 text-pine-700" : "border-line hover:border-ink/50"}`}
+                    className={`press inline-flex size-10 items-center justify-center rounded-full border ${isSaved ? "border-pine-600 bg-pine-600/10 text-pine-700" : "border-line hover:border-ink/50"}`}
                   >
                     <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4.5" fill={isSaved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
                       <path d="M10 2.5l2.3 4.7 5.2.8-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.8z" />
@@ -195,7 +195,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
                     type="button"
                     aria-pressed={isPicked}
                     onClick={() => togglePicked(r.slug)}
-                    className={`min-h-10 rounded-full border px-4 text-sm font-medium transition-colors ${isPicked ? "border-pine-600 bg-pine-600 text-white" : "border-line hover:border-ink/50"}`}
+                    className={`press min-h-10 rounded-full border px-4 text-sm font-semibold ${isPicked ? "border-pine-600 bg-pine-600 text-white" : "border-line hover:border-ink/50"}`}
                   >
                     <span className="sr-only">{r.shortName}: </span>
                     {isPicked ? "✓ " : "+ "}
@@ -208,7 +208,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
         </ul>
         {shown.length > limit ? (
           <div className="mt-5 text-center">
-            <button type="button" onClick={() => setLimit(shown.length)} className="min-h-11 rounded-full border border-ink/25 px-6 font-medium hover:border-ink hover:bg-ink/[0.04]">
+            <button type="button" onClick={() => setLimit(shown.length)} className="press min-h-11 rounded-full border border-ink/15 bg-white px-6 font-semibold hover:border-ink/40">
               {t.showAll.replace("{n}", String(shown.length))}
             </button>
           </div>
@@ -216,14 +216,14 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
         </>
       )}
 
-      <p className="mt-5 max-w-3xl text-xs leading-relaxed text-muted">{t.tierNote}</p>
+      <p className="mt-5 max-w-[52ch] text-xs leading-relaxed text-muted">{t.tierNote}</p>
       <p role="status" className="sr-only">
         {notice}
       </p>
 
       {picked.length > 0 ? (
         <div className="no-print pointer-events-none sticky bottom-4 z-30 mt-8 flex justify-center">
-          <div className="on-dark pointer-events-auto flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-forest px-5 py-3 text-paper shadow-2xl sm:rounded-full">
+          <div className="on-dark fade-up pointer-events-auto flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-forest px-5 py-3 text-paper shadow-[var(--shadow-lift)] sm:rounded-full">
             <span className="text-sm text-mist">
               {picked
                 .map((s) => rows.find((r) => r.slug === s)?.shortName)
@@ -232,7 +232,7 @@ export function Explorer({ rows, t, basePath, initialFilter = "all" }: { rows: S
             </span>
             {notice ? <span className="text-xs text-sun">{notice}</span> : null}
             {picked.length >= 2 ? (
-              <Link href={`${basePath}/compare?c=${picked.join(",")}`} className="inline-flex min-h-9 items-center rounded-full bg-pine-600 px-4 text-sm font-medium text-white hover:bg-pine-700">
+              <Link href={`${basePath}/compare?c=${picked.join(",")}`} className="press inline-flex min-h-9 items-center rounded-full bg-white px-4 text-sm font-semibold text-ink hover:bg-paper-2">
                 {t.compareTray.replace("{n}", String(picked.length))}
               </Link>
             ) : (

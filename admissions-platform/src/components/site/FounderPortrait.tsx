@@ -19,7 +19,7 @@ export function FounderPortrait({
   className?: string;
 }) {
   return (
-    <div className={`relative aspect-[4/5] overflow-hidden rounded-3xl bg-sage ${className}`}>
+    <div className={`relative aspect-[4/5] overflow-hidden rounded-panel bg-sage ${className}`}>
       {founder.photo ? (
         <Image
           src={founder.photo}
@@ -27,11 +27,11 @@ export function FounderPortrait({
           fill
           sizes={sizes}
           preload={preload}
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-500 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03]"
           style={{ objectPosition: founder.photoPosition }}
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-sage to-pine-100 text-pine-700">
+        <div className="flex h-full w-full flex-col items-center justify-center bg-sage text-pine-700">
           <span aria-hidden="true" className="display text-8xl !leading-none">
             {founder.initials}
           </span>

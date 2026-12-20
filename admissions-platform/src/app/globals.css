@@ -34,10 +34,20 @@
   --font-display: var(--font-bricolage), var(--font-dm), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-sans: var(--font-dm), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
+  /* Motion. One strong ease-out for things that enter or respond; ease-in-out for things that move across the screen. */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
   --container: 1200px;
-  --shadow-soft: 0 1px 2px rgba(17, 26, 21, 0.04), 0 14px 36px -16px rgba(17, 26, 21, 0.16);
-  --shadow-lift: 0 2px 4px rgba(17, 26, 21, 0.05), 0 28px 60px -24px rgba(17, 26, 21, 0.28);
+
+  /* Radii: one for cards and controls that sit inside a section, one for photographs and large panels. */
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  /* Elevation is declared once. Each shadow carries its own hairline, so a raised surface takes a shadow and no border. */
+  --shadow-soft: 0 0 0 1px rgba(17, 26, 21, 0.07), 0 1px 2px rgba(17, 26, 21, 0.04), 0 12px 28px -18px rgba(17, 26, 21, 0.18);
+  --shadow-lift: 0 0 0 1px rgba(17, 26, 21, 0.07), 0 2px 4px rgba(17, 26, 21, 0.04), 0 24px 48px -28px rgba(17, 26, 21, 0.3);
 }
 
 /* CJK: Latin glyphs still come from the brand fonts; Chinese and Korean fall through to
@@ -70,8 +80,10 @@ html:lang(ko) {
   /* Grid children may shrink below their content's natural width, so one wide child (a table, a scrolling strip) can never push the page sideways. */
   .grid > * { min-width: 0; }
   h1, h2, h3 { text-wrap: balance; }
-  p { text-wrap: pretty; }
+  p, li, dd { text-wrap: pretty; }
   ::selection { background: var(--color-sun); color: var(--color-ink); }
+  /* Placeholder text is still text: 4.8:1 on white. */
+  ::placeholder { color: #6a746f; opacity: 1; }
 
   :focus-visible {
     outline: 2px solid var(--color-pine-600);
@@ -98,23 +110,24 @@ html:lang(ko) {
   .display {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.04;
+    letter-spacing: -0.026em;
+    line-height: 1.07;
     font-variation-settings: "opsz" 48;
   }
   html:lang(zh-Hans) .display { font-weight: 700; letter-spacing: 0; line-height: 1.22; }
   html:lang(ko) .display { font-weight: 800; letter-spacing: -0.03em; line-height: 1.24; }
 
-  /* Small label above tables, figures and form groups. */
+  /* Small label above tables, figures and form groups. Sentence case: a quiet label, not a shout. */
   .eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 1.35;
   }
-  html:lang(zh-Hans) .eyebrow, html:lang(ko) .eyebrow { letter-spacing: 0.04em; font-size: 0.8rem; }
+  html:lang(zh-Hans) .eyebrow, html:lang(ko) .eyebrow { letter-spacing: 0; }
 
-  /* Section kicker: a painted trail blaze, then a short label. */
+  /* Kicker: a painted trail blaze, then a short label. Used where the label says something the heading
+     does not (a page's name, a founder's role, who a section is for), not above every heading. */
   .kicker {
     display: inline-flex;
     align-items: center;
@@ -139,7 +152,7 @@ html:lang(ko) {
     text-decoration-thickness: 1px;
     text-underline-offset: 0.22em;
     text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-    transition: text-decoration-color 0.2s;
+    transition: text-decoration-color 0.2s var(--ease-out);
   }
   .link-underline:hover { text-decoration-color: currentColor; }
 
@@ -158,10 +171,18 @@ html:lang(ko) {
   .card-x {
     background: var(--color-card);
     border: 1px solid var(--color-line);
-    border-radius: 1.5rem;
+    border-radius: var(--radius-card);
   }
-  .lift { transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.2s; }
-  .lift:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  /* Hover lift, for pointers only: on touch screens a hover state sticks after the tap. */
+  .lift { transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.2s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover { transform: translateY(-3px); border-color: transparent; box-shadow: var(--shadow-lift); }
+  }
+  .lift:active { transform: translateY(-1px) scale(0.995); }
+
+  /* Anything pressable answers the press. */
+  .press { transition: transform 0.16s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out); }
+  .press:active { transform: scale(0.97); }
 
   /* A dotted trail, used to join steps. */
   .trail-v { background-image: linear-gradient(to bottom, var(--color-pine-600) 45%, transparent 0); background-size: 2px 10px; background-repeat: repeat-y; width: 2px; }
@@ -171,7 +192,11 @@ html:lang(ko) {
 /* Chinese and Korean headings. Unlayered on purpose, so these win over the size utilities:
    the glyphs are wider and heavier than the Latin display face, and a Chinese headline
    should break at punctuation rather than in the middle of a word. */
-html:lang(zh-Hans) .display { word-break: keep-all; overflow-wrap: anywhere; }
+/* Line height is set here too: the Tailwind size utilities (text-5xl, text-6xl) carry a line height of 1,
+   which crowds two-line headlines, and Chinese and Korean most of all. */
+.display { line-height: 1.06; }
+html:lang(zh-Hans) .display { line-height: 1.26; word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(ko) .display { line-height: 1.28; }
 html:lang(zh-Hans) h1.display, html:lang(ko) h1.display { font-size: clamp(2rem, 4.6vw, 3.4rem); }
 html:lang(zh-Hans) .hero-title, html:lang(ko) .hero-title { font-size: clamp(2.1rem, 4.8vw, 3.6rem); }
 html:lang(zh-Hans) h2.display, html:lang(ko) h2.display { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
@@ -181,24 +206,24 @@ html:lang(zh-Hans) h2.display, html:lang(ko) h2.display { font-size: clamp(1.7re
 @media (prefers-reduced-motion: no-preference) {
   html.js .reveal {
     opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+    transform: translateY(12px);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
   }
   html.js .reveal.is-in { opacity: 1; transform: none; }
 
-  @keyframes marquee-x { to { transform: translateX(-50%); } }
-  .marquee-track { animation: marquee-x 48s linear infinite; }
-  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
-
-  @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .fade-up { animation: fade-up 0.5s var(--ease-out-expo) both; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fade-up 0.28s var(--ease-out) both; }
 
   @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.09); } }
   .kenburns { animation: kenburns 9s ease-out both; }
 
   @keyframes ping-soft { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.6); opacity: 0; } }
-  .ping-soft { animation: ping-soft 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ping-soft { animation: ping-soft 2.2s var(--ease-out) infinite; transform-box: fill-box; transform-origin: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active, .lift:active, .lift:hover { transform: none; }
 }
 
 @media print {

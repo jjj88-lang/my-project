@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Arrow } from "@/components/ui/primitives";
+import { Arrow, buttonClass } from "@/components/ui/primitives";
 
 export interface MapCollege {
   slug: string;
@@ -95,11 +95,11 @@ export function CollegeMap({
 
   if (!current) return null;
   const chip = (on: boolean) =>
-    `min-h-9 rounded-full px-3.5 text-sm font-semibold transition-colors ${on ? "bg-pine-600 text-white" : "bg-white text-ink/75 hover:text-ink border border-line"}`;
+    `press min-h-9 rounded-full border px-3.5 text-sm font-semibold ${on ? "border-pine-600 bg-pine-600 text-white" : "border-line bg-white text-ink/75 hover:text-ink"}`;
 
   return (
     <div className="reveal mt-12 grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-      <div className="rounded-[2rem] bg-paper-2 p-4 sm:p-6">
+      <div className="flex flex-col rounded-panel bg-paper-2 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div role="group" aria-label={labels.region} className="flex flex-wrap gap-1.5">
             {(Object.keys(labels.regions) as RegionKey[]).map((r) => (
@@ -117,9 +117,9 @@ export function CollegeMap({
           </div>
         </div>
 
-        <div className="relative mt-4 overflow-hidden rounded-3xl bg-white">
+        <div className="relative mt-4 flex flex-1 items-center overflow-hidden rounded-card bg-white">
           <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={labels.map} className="block h-auto w-full select-none">
-            <g style={{ transform: `translate(${tx}px, ${ty}px) scale(${k})`, transition: "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)" }}>
+            <g style={{ transform: `translate(${tx}px, ${ty}px) scale(${k})`, transition: "transform 0.6s cubic-bezier(0.77, 0, 0.175, 1)" }}>
               {children}
               {order.map((c) => {
                 const on = c.slug === selected;
@@ -175,7 +175,7 @@ export function CollegeMap({
         </label>
       </div>
 
-      <article aria-live="polite" className="flex flex-col overflow-hidden rounded-[2rem] border border-line bg-white shadow-[var(--shadow-soft)]">
+      <article aria-live="polite" className="flex flex-col overflow-hidden rounded-panel border border-line bg-white">
         <div className="relative aspect-[16/10] bg-sage">
           {current.photo ? (
             <Image key={current.photo.src} src={current.photo.src} alt={current.photo.alt} fill sizes="(min-width: 1024px) 420px, 100vw" className="fade-up object-cover" style={{ objectPosition: current.photo.focus }} />
@@ -193,16 +193,16 @@ export function CollegeMap({
           <p className="mt-1 text-muted">{current.place}</p>
           <dl className="mt-5 grid grid-cols-2 gap-2.5">
             {current.stats.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-paper-2 p-3.5">
+              <div key={s.label} className="rounded-xl bg-paper-2 p-3.5">
                 <dt className="text-xs text-muted">{s.label}</dt>
                 <dd className="num mt-1 text-lg font-semibold">{s.value}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-auto pt-6">
-            <Link href={current.href} className="group/btn inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-pine-600 px-5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-pine-700">
+            <Link href={current.href} className={buttonClass("primary", "md", "w-full")}>
               {labels.profile}
-              <Arrow className="transition-transform duration-200 group-hover/btn:translate-x-0.5" />
+              <Arrow className="transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5" />
             </Link>
             {current.photo ? <p className="mt-3 text-center text-xs text-muted">{current.photo.credit}</p> : null}
           </div>

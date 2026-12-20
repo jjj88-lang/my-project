@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { Arrow, Check } from "@/components/ui/primitives";
+import { Arrow, Check, buttonClass } from "@/components/ui/primitives";
 
 export interface ServiceTab {
   slug: string;
@@ -50,18 +50,18 @@ export function ServiceTabs({ items, labels, bookHref }: { items: ServiceTab[]; 
               aria-controls={`${id}-panel`}
               tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
-              className={`group flex shrink-0 items-center justify-between gap-4 rounded-full px-5 py-3 text-left font-semibold transition-colors lg:w-full lg:rounded-2xl lg:py-4 lg:text-lg ${
+              className={`group press flex shrink-0 items-center justify-between gap-4 rounded-full px-5 py-3 text-left font-semibold lg:w-full lg:rounded-2xl lg:py-4 lg:text-lg ${
                 i === active ? "bg-pine-600 text-white" : "bg-paper-2 text-ink/80 hover:bg-sage hover:text-ink lg:bg-transparent"
               }`}
             >
               <span className="whitespace-nowrap lg:whitespace-normal">{s.name}</span>
-              <Arrow className={`hidden transition-transform lg:block ${i === active ? "text-sun" : "text-ink/30 group-hover:translate-x-1 group-hover:text-ink/60"}`} />
+              <Arrow className={`hidden transition-transform duration-200 ease-out lg:block ${i === active ? "text-sun" : "text-ink/30 group-hover:translate-x-0.5 group-hover:text-ink/60"}`} />
             </button>
           ))}
         </div>
       </div>
 
-      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} tabIndex={0} className="rounded-[2rem] bg-paper-2 p-6 sm:p-9">
+      <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} tabIndex={0} className="rounded-panel bg-paper-2 p-6 sm:p-9">
         <div key={item.slug} className="fade-up flex h-full flex-col">
           <h3 className="display text-3xl sm:text-4xl">{item.name}</h3>
           <p className="mt-3 text-lg leading-relaxed text-muted">{item.tagline}</p>
@@ -90,11 +90,11 @@ export function ServiceTabs({ items, labels, bookHref }: { items: ServiceTab[]; 
           </div>
 
           <div className="mt-auto flex flex-wrap gap-3 pt-8">
-            <Link href={item.href} className="group/btn inline-flex min-h-11 items-center gap-2 rounded-full bg-pine-600 px-5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-pine-700">
+            <Link href={item.href} className={buttonClass("primary")}>
               {labels.details}
-              <Arrow className="transition-transform duration-200 group-hover/btn:translate-x-0.5" />
+              <Arrow className="transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5" />
             </Link>
-            <Link href={bookHref} className="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-white px-5 text-[0.95rem] font-semibold transition-colors hover:border-ink/40">
+            <Link href={bookHref} className={buttonClass("ghost")}>
               {labels.book}
             </Link>
           </div>

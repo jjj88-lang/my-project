@@ -5,11 +5,11 @@ type Variant = "primary" | "accent" | "dark" | "light" | "ghost" | "ghost-dark";
 type Size = "md" | "lg" | "sm";
 
 const base =
-  "group/btn inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,color,border-color,transform,box-shadow] duration-200 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none whitespace-nowrap";
+  "group/btn press inline-flex items-center justify-center gap-2 rounded-full font-semibold disabled:opacity-60 disabled:pointer-events-none whitespace-nowrap";
 const variants: Record<Variant, string> = {
   primary: "bg-pine-600 text-white hover:bg-pine-700",
   /** The one action we most want a visitor to take: booking the complimentary first session. */
-  accent: "bg-sun text-ink shadow-[0_8px_24px_-10px_rgba(233,165,22,0.9)] hover:bg-sun-600",
+  accent: "bg-sun text-ink hover:bg-sun-600",
   dark: "bg-ink text-white hover:bg-forest",
   light: "bg-white text-ink hover:bg-paper-2",
   ghost: "border border-ink/15 bg-white text-ink hover:border-ink/40",
@@ -71,7 +71,7 @@ export function Check({ className = "" }: { className?: string }) {
   );
 }
 
-/** Section kicker: a small painted trail blaze followed by a short label. */
+/** Kicker: a small painted trail blaze followed by a short label. Use it only where the label adds something the heading does not. */
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <p className={`kicker ${className}`}>{children}</p>;
 }
@@ -121,10 +121,10 @@ export function SectionHead({
   return (
     <div className={`reveal max-w-3xl ${align === "center" ? "mx-auto text-center" : ""} ${className}`}>
       {eyebrow ? <Eyebrow className="text-pine-700">{eyebrow}</Eyebrow> : null}
-      <h2 id={id} className="display mt-4 text-[2.1rem] sm:text-5xl">
+      <h2 id={id} className={`display text-[2.1rem] sm:text-5xl ${eyebrow ? "mt-4" : ""}`}>
         {title}
       </h2>
-      {body ? <p className="mt-5 text-lg leading-relaxed text-muted">{body}</p> : null}
+      {body ? <p className={`mt-5 max-w-[52ch] text-lg leading-relaxed text-muted ${align === "center" ? "mx-auto" : ""}`}>{body}</p> : null}
     </div>
   );
 }
@@ -147,16 +147,15 @@ export function PageHero({
   media?: ReactNode;
 }) {
   return (
-    <div className="relative overflow-hidden border-b border-line bg-paper-2">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 size-[34rem] rounded-full bg-sage blur-3xl" />
-      <div className={`container-x relative py-14 sm:py-20 ${media ? "grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14" : ""}`}>
+    <div className="border-b border-line bg-paper-2">
+      <div className={`container-x py-14 sm:py-20 ${media ? "grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14" : ""}`}>
         <div>
           {eyebrow ? <Eyebrow className="text-pine-700">{eyebrow}</Eyebrow> : null}
-          <h1 className="display mt-5 max-w-4xl text-[2.5rem] sm:text-6xl">{title}</h1>
-          {body ? <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{body}</p> : null}
+          <h1 className={`display max-w-4xl text-[2.5rem] sm:text-6xl ${eyebrow ? "mt-5" : ""}`}>{title}</h1>
+          {body ? <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted">{body}</p> : null}
           {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
         </div>
-        {media ? <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-sage shadow-[var(--shadow-lift)]">{media}</div> : null}
+        {media ? <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-sage">{media}</div> : null}
       </div>
     </div>
   );

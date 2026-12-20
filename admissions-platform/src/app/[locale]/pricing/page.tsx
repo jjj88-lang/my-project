@@ -22,7 +22,7 @@ export default async function PricingPage({ params }: LocaleParams) {
     <>
       <FaqJsonLd items={t.faq} />
       <PageHero eyebrow={t.hero.eyebrow} title={t.hero.title} body={t.hero.body}>
-        <ButtonLink href={href(locale, "/book")} arrow>
+        <ButtonLink href={href(locale, "/book")} variant="accent" size="lg" arrow>
           {dict.site.nav.book}
         </ButtonLink>
       </PageHero>
@@ -31,20 +31,21 @@ export default async function PricingPage({ params }: LocaleParams) {
           <p className="container-x py-3 text-sm text-pine-700">{t.proposedBanner}</p>
         </div>
       )}
-      <Section>
-        <div className="space-y-20">
+      <Section className="!pt-14">
+        <div className="space-y-16 sm:space-y-20">
           {ORDER.map((group) => {
             const list = packages.filter((p) => p.group === group);
             const g = t.groups[group];
             return (
-              <div key={group} className="grid gap-8 lg:grid-cols-[3fr_9fr] lg:gap-12">
-                <div className="reveal">
-                  <h2 className="display text-4xl">{g.title}</h2>
-                  <p className="mt-3 text-muted">{g.body}</p>
+              <div key={group}>
+                {/* The heading sits above its cards, so the cards get the full width and room for their prices. */}
+                <div className="reveal grid gap-x-12 gap-y-2 border-t border-ink/15 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-baseline">
+                  <h2 className="display text-3xl sm:text-4xl">{g.title}</h2>
+                  <p className="max-w-[52ch] text-lg leading-relaxed text-muted">{g.body}</p>
                 </div>
-                <div className={`grid gap-6 ${list.length > 1 ? "md:grid-cols-2 xl:grid-cols-3" : "md:max-w-xl"}`}>
+                <div className={`mt-8 grid gap-6 ${list.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""}`}>
                   {list.map((pkg) => (
-                    <PackageCard key={pkg.slug} pkg={pkg} locale={locale} dict={dict} />
+                    <PackageCard key={pkg.slug} pkg={pkg} locale={locale} dict={dict} wide={list.length === 1} />
                   ))}
                 </div>
               </div>
@@ -58,8 +59,8 @@ export default async function PricingPage({ params }: LocaleParams) {
         <SectionHead id="pricing-policies" title={t.policies.title} />
         <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {t.policies.items.map((it) => (
-            <li key={it.title} className="reveal border-t border-ink/20 pt-6">
-              <h3 className="text-lg font-medium">{it.title}</h3>
+            <li key={it.title} className="reveal border-t border-ink/15 pt-5">
+              <h3 className="text-lg font-semibold">{it.title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{it.body}</p>
             </li>
           ))}
@@ -77,7 +78,7 @@ export default async function PricingPage({ params }: LocaleParams) {
           <div className="reveal">
             <table className="w-full text-left text-[0.95rem]">
               <thead>
-                <tr className="eyebrow border-b border-ink/20 text-muted">
+                <tr className="eyebrow border-b border-ink/15 text-muted">
                   <th scope="col" className="py-3 pr-4 font-medium">{t.compare.colSource}</th>
                   <th scope="col" className="py-3 text-right font-medium">{t.compare.colPrice}</th>
                 </tr>

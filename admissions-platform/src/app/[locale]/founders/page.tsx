@@ -19,19 +19,23 @@ export default async function FoundersPage({ params }: LocaleParams) {
     <>
       <PageHero eyebrow={t.eyebrow} title={t.title} body={t.body} />
       <Section>
-        <ul className="space-y-20">
+        <ul className="space-y-16 sm:space-y-24">
           {founders.map((f, i) => {
             const p = dict.founders.people[f.slug];
             return (
-              <li key={f.slug} className="reveal grid items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
-                <Link href={href(locale, `/founders/${f.slug}`)} className={`block ${i % 2 ? "md:order-2" : ""}`} aria-hidden="true" tabIndex={-1}>
-                  <FounderPortrait founder={f} pendingLabel={t.photoPending} preload={i === 0} sizes="(min-width: 768px) 40vw, 90vw" className="max-w-md shadow-[var(--shadow-soft)]" />
+              <li
+                key={f.slug}
+                className={`reveal grid items-center gap-8 md:gap-14 ${i % 2 ? "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"}`}
+              >
+                {/* On alternate rows the portrait moves to the right-hand column, flush with the edge of the page. */}
+                <Link href={href(locale, `/founders/${f.slug}`)} className={`group block w-full max-w-md ${i % 2 ? "md:order-2 md:justify-self-end" : ""}`} aria-hidden="true" tabIndex={-1}>
+                  <FounderPortrait founder={f} pendingLabel={t.photoPending} preload={i === 0} sizes="(min-width: 768px) 40vw, 90vw" />
                 </Link>
                 <div>
                   <p className="kicker text-pine-700">{p.role}</p>
                   <h2 className="display mt-3 text-4xl sm:text-5xl">{f.name}</h2>
                   <p className="mt-3 text-sm font-semibold text-muted">{p.origin} → Cornell</p>
-                  <p className="mt-6 text-xl leading-relaxed">{p.headline}</p>
+                  <p className="mt-6 max-w-[48ch] text-xl leading-relaxed">{p.headline}</p>
                   <ul className="mt-6 space-y-2 text-ink/85">
                     {p.facts.map((fact) => (
                       <li key={fact} className="flex gap-3">
@@ -43,9 +47,9 @@ export default async function FoundersPage({ params }: LocaleParams) {
                   <p className="mt-6 text-sm text-muted">
                     <span className="font-medium text-ink/80">{t.admittedTo}:</span> {f.admitted.join(" · ")}
                   </p>
-                  <Link href={href(locale, `/founders/${f.slug}`)} className="mt-6 inline-flex items-center gap-1.5 font-medium text-pine-700">
+                  <Link href={href(locale, `/founders/${f.slug}`)} className="group mt-6 inline-flex items-center gap-1.5 font-semibold text-pine-700">
                     <span className="link-underline">{fmt(t.profileCta, { name: f.firstName })}</span>
-                    <Arrow />
+                    <Arrow className="transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
                   </Link>
                   <ContactLines person={{ name: f.name, ...f.contact }} callLabel={dict.site.contact.call} emailLabel={dict.site.contact.email} className="mt-6 border-t border-line pt-5" />
                 </div>
@@ -58,10 +62,10 @@ export default async function FoundersPage({ params }: LocaleParams) {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <SectionHead id="founders-why" title={t.whyTitle} body={t.whyBody} />
           <div className="reveal">
-            <h2 className="text-xl font-medium">{t.limitsTitle}</h2>
+            <h2 className="text-xl font-semibold">{t.limitsTitle}</h2>
             <ul className="mt-5 space-y-4 text-muted">
               {t.limits.map((l) => (
-                <li key={l} className="border-t border-line pt-4 leading-relaxed">
+                <li key={l} className="border-t border-ink/15 pt-4 leading-relaxed">
                   {l}
                 </li>
               ))}

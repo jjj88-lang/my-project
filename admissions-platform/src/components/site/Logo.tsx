@@ -21,7 +21,7 @@ export function Logo({ className = "" }: { className?: string }) {
       <LogoMark />
       <span className="flex flex-col leading-none">
         <span className="display text-[1.3rem] !leading-none">{brand.name}</span>{" "}
-        <span className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted">{brand.descriptor}</span>
+        <span className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-muted">{brand.descriptor}</span>
       </span>
     </span>
   );

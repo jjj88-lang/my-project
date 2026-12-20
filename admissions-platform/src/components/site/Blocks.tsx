@@ -16,7 +16,7 @@ export function Blocks({ blocks }: { blocks: readonly Block[] }) {
         if (b.kind === "note") {
           return (
             <Section key={key} tone={tone} className="!py-12">
-              <div className="reveal rounded-[1.75rem] bg-sage p-7 sm:p-10">
+              <div className="reveal rounded-panel bg-sage p-7 sm:p-10">
                 <h2 className="display text-2xl sm:text-3xl">{b.title}</h2>
                 <p className="mt-4 max-w-3xl leading-relaxed text-ink/80">{b.body}</p>
               </div>
@@ -63,7 +63,7 @@ export function Blocks({ blocks }: { blocks: readonly Block[] }) {
                     {/* The trail between one step and the next. */}
                     {n < b.items.length - 1 ? <span aria-hidden="true" className="trail-v absolute bottom-0 left-[1.2rem] top-11" /> : null}
                     <span className="num relative z-10 inline-flex size-10 items-center justify-center rounded-full bg-pine-600 font-semibold text-white">{n + 1}</span>
-                    <div className={`rounded-3xl p-6 sm:p-7 ${card}`}>
+                    <div className={`rounded-card p-6 sm:p-7 ${card}`}>
                       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                         <h3 className="text-xl font-semibold">{it.title}</h3>
                         {it.meta ? <p className="text-sm font-semibold text-pine-700">{it.meta}</p> : null}
@@ -83,7 +83,7 @@ export function Blocks({ blocks }: { blocks: readonly Block[] }) {
             <SectionHead id={headId} eyebrow={b.eyebrow} title={b.title} body={b.body} />
             <ul className={`mt-12 grid gap-4 ${b.style === "check" ? "md:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
               {b.items.map((it, n) => (
-                <li key={it.title} className={`reveal rounded-3xl p-6 sm:p-7 ${card}`}>
+                <li key={it.title} className={`reveal rounded-card p-6 sm:p-7 ${card}`}>
                   {b.style === "check" ? (
                     <span className="inline-flex size-9 items-center justify-center rounded-full bg-pine-600 text-white">
                       <Check className="size-4" />

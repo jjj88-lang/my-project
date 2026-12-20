@@ -1,6 +1,6 @@
 # Known issues and limits
 
-Last updated: 2026-12-06
+Last updated: 2026-12-20
 
 Everything here is true of the code as committed. Items that block a public launch are repeated in `docs/LAUNCH_CHECKLIST.md`.
 
@@ -69,6 +69,8 @@ Everything here is true of the code as committed. Items that block a public laun
 - **Retention depends on the scheduled job.** If `/api/cron/reminders` is not called, reminders are not sent and nothing is deleted.
 - **Server Actions use Next.js 16.** The framework is new; read `AGENTS.md` and the bundled docs before changing framework code.
 - **The readiness, timeline, score and checklist tools store progress in the browser only.** Clearing the browser clears it. They are not connected to accounts.
+- **The design skills are reference material, not an automatic check.** They live in the repository's `.claude/skills/`. Impeccable was installed from its public source repository because its own installer could not be reached from the build environment, so its optional editor hooks are not set up and its usage reporting is switched off; nothing runs it on a commit. The Taste Skill adds about 122 MB to the repository, almost all reference images. The Playwright CLI is installed per machine (`npm install -g @playwright/cli`), not by `npm install`.
+- **Chinese and Korean text was reviewed in the build environment's fallback fonts**, which are lighter than the system fonts on a Mac, Windows PC or phone. Line breaks were checked; the exact weight a visitor sees was not.
 
 ## Fixed during review (kept for the record)
 

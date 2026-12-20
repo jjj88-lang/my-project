@@ -41,7 +41,7 @@ export function HeroGallery({ slides, label, slideLabel, creditHref }: { slides:
   if (!current) return null;
   return (
     <figure onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-sage shadow-[var(--shadow-lift)] lg:aspect-[6/7]">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-sage lg:aspect-[6/7]">
         {slides.map((s, n) =>
           n <= reached ? (
             <Image
@@ -74,7 +74,7 @@ export function HeroGallery({ slides, label, slideLabel, creditHref }: { slides:
                   onClick={() => go(n)}
                   className="group/dot inline-flex size-7 items-center justify-center"
                 >
-                  <span className={`block h-2 rounded-full transition-all duration-300 ${n === active ? "w-5 bg-sun" : "w-2 bg-white/70 group-hover/dot:bg-white"}`} />
+                  <span className={`block h-2 rounded-full transition-[width,background-color] duration-200 ease-out ${n === active ? "w-5 bg-sun" : "w-2 bg-white/70 group-hover/dot:bg-white"}`} />
                 </button>
               ))}
             </span>

@@ -144,7 +144,7 @@ export default async function CollegePage({ params }: Params) {
             </div>
             {photo ? (
               <figure>
-                <div className="relative aspect-[3/2] overflow-hidden rounded-[1.75rem] bg-sage shadow-[var(--shadow-lift)]">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-panel bg-sage shadow-[var(--shadow-lift)]">
                   <Image
                     src={photo.file}
                     alt={fmt(dict.home.why.photoCaption, { subject: photo.subject, college: c.name })}

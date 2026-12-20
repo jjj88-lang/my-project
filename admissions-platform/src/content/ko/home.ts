@@ -15,7 +15,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
       { k: "지원한 시즌", v: "2025–26" },
       { k: "사용 언어", v: "English · 中文 · 한국어" },
     ],
-    cardFirst: { title: "첫 수업은 저희가 대접합니다", body: "창업자와 30분: 계획 상담 또는 체험 수업 중에서 고르세요." },
     cardMentors: { title: "담당 멘토", body: "Justin, Taiyo, Brian" },
     galleryLabel: "캠퍼스 사진",
     slide: "{n}번째 사진 보기: {name}",
@@ -26,11 +25,9 @@ export const home: DeepPartial<Dictionary["home"]> = {
     note: "각 창업자가 직접 밝힌 저희 자신의 결과이며, 고객의 결과가 아닙니다.",
   },
   why: {
-    eyebrow: "가족들이 저희를 선택하는 이유",
     title: "20년이 아니라, 한 걸음 앞서 있는 멘토.",
     body: "저희는 바로 작년에 지금 학생이 앉아 있는 그 자리에 있었습니다. 어떤 조언이 도움이 되었는지, 누군가 미리 알려 주었으면 했던 것이 무엇인지 기억합니다. 그 경험을 명확한 결과물과 정직한 보고가 있는 체계적인 프로그램으로 만들었습니다.",
     cycle: { stat: "2025–26", title: "최근 경험", body: "저희는 지금의 Common App, 지금의 시험 규정, 지금의 추가 에세이로 지원했습니다." },
-    first: { stat: "$0", title: "첫 수업", body: "무료이며 창업자가 직접 진행합니다. 계획 상담 또는 체험 수업.", cta: "예약하기" },
     personal: { title: "1:1 맞춤", body: "창업자와 직접 함께합니다. 영업 상담이 끝난 뒤 다른 담당자에게 넘기는 일은 없습니다." },
     languages: { stat: "3", title: "개 언어", body: "English, 中文, 한국어로 학생과 학부모님 모두와 소통합니다." },
     rate: { stat: "{rate}", body: "{year}년 가을 학기 코넬 대학교 지원자 {applied}명 중 합격한 비율입니다. 차이가 이만큼 작을 때는 전략이 더 중요합니다.", source: "출처: 미국 교육부 IPEDS" },
@@ -39,7 +36,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     photoCaption: "{college}, {subject}",
   },
   firstSession: {
-    eyebrow: "무료 첫 수업",
     title: "첫 수업은 저희가 대접합니다.",
     body: "세 창업자 중 한 명과 1:1로 30분. 가장 도움이 될 방식을 고르세요. 카드 정보도, 서명할 서류도 없습니다.",
     chooseLabel: "어떤 것이 가장 도움이 될까요?",
@@ -89,7 +85,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     ],
   },
   journey: {
-    eyebrow: "입시 여정",
     title: "지금 어디쯤 와 있나요?",
     body: "학년을 선택하면 지금 가장 중요한 것과 나중으로 미뤄도 되는 것을 볼 수 있습니다.",
     stages: [
@@ -146,7 +141,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     cta: "나의 타임라인 만들기",
   },
   different: {
-    eyebrow: "저희가 다른 점",
     title: "솔직한 비교.",
     body: "기존 업체들은 경험 많은 카운슬러와 전직 입학사정관을 두고 있으며, 어떤 가정에는 그쪽이 맞는 선택입니다. 저희 방식이 어떻게 다른지 최대한 있는 그대로 적었습니다.",
     colA: "일반적인 대형 컨설팅 업체",
@@ -199,7 +193,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     note: "입학 데이터: {admYear}년 가을 학기 입학생. 비용: {costYear}학년도. 출처: 미국 교육부.",
   },
   cost: {
-    eyebrow: "실제로 드는 비용",
     title: "공시된 비용이 대부분의 가정이 실제로 내는 금액은 아닙니다.",
     body: "가계 소득을 고르면, 그 소득 구간의 학생들이 장학금과 보조금을 받은 뒤 1년에 평균 얼마를 냈는지 볼 수 있습니다.",
     incomeLabel: "가계 소득",
@@ -210,7 +203,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     note: "{costYear}학년도에 연방 학자금 지원을 받은 1학년 학생의 연간 평균 순비용입니다. 공립 대학의 수치는 주 내 거주 학생만 해당합니다. 유학생에게는 적용되지 않는 수치입니다. 실제 비용은 가정마다 다르므로 각 대학의 공식 순비용 계산기를 이용하세요.",
   },
   pricing: {
-    eyebrow: "가격",
     title: "상담 전에 미리 확인할 수 있는 가격.",
     body: "견적 문의 양식도, 알 수 없는 등급도 없습니다. 작게 시작하고, 도움이 되는 것만 더하세요.",
     cta: "전체 가격 보기",
@@ -247,7 +239,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     },
   },
   proof: {
-    eyebrow: "솔직하게 말씀드리는 근거",
     title: "저희는 신생 업체입니다. 후기 대신 보여 드릴 수 있는 것들입니다.",
     body: "저희는 아직 고객과 함께 한 번의 입시 시즌을 끝까지 마쳐 본 적이 없습니다. 그래서 인용할 고객 결과가 없으며, 다른 곳의 결과를 빌려 오지도 않겠습니다. 저희가 드릴 수 있는 것은 아래의 모든 것과, 직접 판단하실 수 있는 무료 첫 수업입니다.",
     items: [
@@ -259,7 +250,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     cta: "멘토링 방식 읽기",
   },
   faq: {
-    eyebrow: "질문",
     title: "꼭 물어봐야 할 질문.",
     cta: "전체 질문 보기",
     items: [

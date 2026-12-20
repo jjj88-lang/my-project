@@ -15,7 +15,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
       { k: "我们的申请季", v: "2025–26" },
       { k: "授课语言", v: "English · 中文 · 한국어" },
     ],
-    cardFirst: { title: "第一次课程，由我们请", body: "与创始人交流 30 分钟：规划通话或试听课，任您选择。" },
     cardMentors: { title: "您的导师", body: "Justin、Taiyo 和 Brian" },
     galleryLabel: "校园照片",
     slide: "显示第 {n} 张照片：{name}",
@@ -26,11 +25,9 @@ export const home: DeepPartial<Dictionary["home"]> = {
     note: "这是我们自己的申请结果，由每位创始人自行提供，并非客户成果。",
   },
   why: {
-    eyebrow: "家长为什么选择我们",
     title: "一位只领先一步的导师，而不是相隔二十年的前辈。",
     body: "去年，我们就坐在您孩子现在的位置上。我们记得哪些建议真的有用，哪些话希望当时有人告诉我们。我们把这些整理成了一套有条理的辅导方案：交付内容清楚，汇报如实。",
     cycle: { stat: "2025–26", title: "新近", body: "我们用的是今天的 Common App，遵循的是今天的标化政策，写的是今天的补充文书。" },
-    first: { stat: "$0", title: "您的第一次课程", body: "免费，由创始人亲自进行。可以是规划通话，也可以是试听课。", cta: "立即预约" },
     personal: { title: "亲自", body: "您直接与创始人合作。不会在销售电话之后被转交给初级顾问。" },
     languages: { stat: "3", title: "种语言", body: "English、中文和한국어，面向学生，也面向家长。" },
     rate: { stat: "{rate}", body: "{year} 年秋季入学，康奈尔大学 {applied} 名申请者中的录取比例。差距这么小的时候，策略更重要。", source: "来源：美国教育部 IPEDS" },
@@ -39,7 +36,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     photoCaption: "{college}，{subject}",
   },
   firstSession: {
-    eyebrow: "免费首次课程",
     title: "第一次课程，由我们请。",
     body: "三十分钟，一对一，由三位创始人之一亲自进行。选您最需要的那一种。无需绑定银行卡，也无需签任何协议。",
     chooseLabel: "哪一种对您最有帮助？",
@@ -89,7 +85,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     ],
   },
   journey: {
-    eyebrow: "路线",
     title: "现在走到哪一步了？",
     body: "选择年级，看看眼下最重要的是什么，哪些可以先放一放。",
     stages: [
@@ -146,7 +141,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     cta: "制定我的时间线",
   },
   different: {
-    eyebrow: "我们的不同之处",
     title: "一份坦诚的对比。",
     body: "成熟的机构聘用经验丰富的顾问和前招生官，对有些家庭来说，那是正确的选择。下面我们尽可能直白地说明，我们的模式有什么不同。",
     colA: "典型的大型咨询机构",
@@ -175,7 +169,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     note: "录取数据：{admYear} 年秋季入学新生。费用：{costYear} 学年。来源：美国教育部。",
   },
   cost: {
-    eyebrow: "真正要花多少钱",
     title: "标价，并不是大多数家庭实际支付的价格。",
     body: "选择家庭年收入，看看这一收入区间的学生在扣除助学金和奖学金之后，平均每年实际支付多少。",
     incomeLabel: "家庭年收入",
@@ -186,7 +179,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     note: "{costYear} 学年、获得联邦资助的一年级新生的平均年度净价格。公立大学的数字仅涵盖本州学生。这些数字不适用于国际学生。您的实际费用会有所不同，请使用各大学官方的净价格计算器。",
   },
   pricing: {
-    eyebrow: "价格",
     title: "还没和我们通话，就能看到价格。",
     body: "没有询价表单，没有看不懂的分级。从小处开始，只添加真正有帮助的内容。",
     cta: "查看完整价格",
@@ -223,7 +215,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     },
   },
   proof: {
-    eyebrow: "实话实说的证明",
     title: "我们刚刚起步。没有客户评价，但这些可以给您看。",
     body: "我们还没有陪客户走完一个完整的申请季，所以没有客户成果可以引用，也不会借用别人的。我们能提供的是下面这些，外加一次免费的首次课程，由您自己来判断我们。",
     items: [
@@ -235,7 +226,6 @@ export const home: DeepPartial<Dictionary["home"]> = {
     cta: "阅读我们的辅导方法",
   },
   faq: {
-    eyebrow: "常见问题",
     title: "值得问的问题。",
     cta: "全部问题",
     items: [

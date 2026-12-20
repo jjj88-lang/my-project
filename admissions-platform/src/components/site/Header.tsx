@@ -44,7 +44,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-1 whitespace-nowrap text-[0.94rem] font-medium text-ink/75 lg:flex">
           {primary.map((it) => (
-            <Link key={it.href} href={it.href} className="rounded-full px-3 py-2 transition-colors hover:bg-paper-2 hover:text-ink">
+            <Link key={it.href} href={it.href} className="press rounded-full px-3 py-2 hover:bg-paper-2 hover:text-ink">
               {it.label}
             </Link>
           ))}
@@ -67,7 +67,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
           <Link
             href={href(locale, "/book")}
-            className="hidden min-h-10 items-center rounded-full bg-sun px-4 text-sm font-semibold text-ink transition-colors hover:bg-sun-600 sm:inline-flex"
+            className="press hidden min-h-10 items-center rounded-full bg-sun px-4 text-sm font-semibold text-ink hover:bg-sun-600 sm:inline-flex"
           >
             <span className="hidden md:max-lg:inline min-[1380px]:inline">{t.book}</span>
             <span className="md:max-lg:hidden min-[1380px]:hidden">{t.bookShort}</span>

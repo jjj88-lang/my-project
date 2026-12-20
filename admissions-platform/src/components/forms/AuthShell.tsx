@@ -6,7 +6,7 @@ export function AuthShell({ title, body, children, footer }: { title: string; bo
   return (
     <div className="bg-paper-2">
       <div className="container-x flex min-h-[70vh] items-start justify-center py-16 sm:py-24">
-        <div className="w-full max-w-md rounded-3xl border border-line bg-paper p-7 shadow-sm sm:p-10">
+        <div className="w-full max-w-md rounded-card border border-line bg-paper p-7 shadow-sm sm:p-10">
           <LogoMark className="size-9" />
           <h1 className="display mt-6 text-4xl">{title}</h1>
           {body ? <p className="mt-2 text-muted">{body}</p> : null}

@@ -54,7 +54,7 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
         ) : null}
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[1fr_26rem]">
-          <section aria-labelledby="pay" className="order-2 rounded-3xl border border-line bg-paper p-7 sm:p-9 lg:order-1">
+          <section aria-labelledby="pay" className="order-2 rounded-card border border-line bg-paper p-7 sm:p-9 lg:order-1">
             <h2 id="pay" className="text-xl font-semibold">
               {user ? (blocked || mode === "closed" ? t.title : t.forStudent) : t.signInTitle}
             </h2>
@@ -118,7 +118,7 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
             )}
           </section>
 
-          <aside aria-labelledby="summary" className="order-1 h-fit rounded-3xl border border-line bg-card p-7 lg:order-2">
+          <aside aria-labelledby="summary" className="order-1 h-fit rounded-card border border-line bg-card p-7 lg:order-2">
             <h2 id="summary" className="eyebrow text-muted">
               {t.summary}
             </h2>

@@ -105,17 +105,27 @@ Rules:
 
 | Role | Face | Notes |
 | --- | --- | --- |
-| Display | Bricolage Grotesque, bold | Headlines, founder names, prices, big numbers (`.display`). Tight tracking. |
+| Display | Bricolage Grotesque, bold | Headlines, founder names, prices, big numbers (`.display`). Tracking −0.026em: tight, but the letters never touch. |
 | Text | DM Sans | Everything else, including labels and figures (`.num` gives tabular figures). |
 
 Fonts are downloaded at build time and served from our own domain. Chinese and Korean text uses the reader's system fonts (PingFang, Apple SD Gothic Neo, Microsoft YaHei, Malgun Gothic, Noto) so nothing is fetched from a third party. See `docs/LOCALIZATION.md` for CJK rules.
 
 ### Layout and components
 
-- Content width 1200px (`.container-x`); generous vertical rhythm; soft rounded cards (`.card-x`, 24px radius) with a hairline border; full pill on buttons.
-- Section labels (`.kicker`) carry a small amber blaze. Numbered steps are joined by a dotted trail (`.trail-v`, `.trail-h`).
-- One amber action per screen at most (besides the header button). Secondary actions are outlined.
+- Content width 1200px (`.container-x`); generous vertical rhythm; full pill on buttons.
+- Two radii. Cards and controls inside a section take 20px (`rounded-card`, `.card-x`); photographs and large panels take 28px (`rounded-panel`). Small tiles inside a card take 12px.
+- A surface is raised once: a hairline border or a shadow, never both. `--shadow-soft` and `--shadow-lift` carry their own hairline, so an element that uses one has no border.
+- The amber blaze label (`.kicker`) is used only where it says something the heading does not: a page's name, a founder's role, who a section is for. It does not sit above every heading. Small labels (`.eyebrow`) are sentence case, never capitals.
+- A list of statements is set as rows with hairlines between them, not as a grid of identical cards. Numbers appear only where the order means something. Steps that are a real sequence are joined by a dotted trail (`.trail-v`, `.trail-h`).
+- Running text is kept to roughly 70 to 75 characters a line (`max-w-[52ch]` at body size).
+- One amber action per screen at most (besides the header button). Secondary actions are outlined. No glows, blurred colour washes or gradients behind content.
+- Motion is quick and quiet: a pressed control shrinks slightly (`.press`), cards lift only under a mouse pointer, new content fades up in under 0.3 seconds, and sections fade in once as they scroll into view, all on one curve (`--ease-out`). Nothing scrolls by itself, and all of it is off for visitors who ask for reduced motion.
 - Interactive pieces on the homepage: the campus gallery, the first-session picker, service tabs, the year-by-year path, the college map and the cost explorer. Each one works with a keyboard and without animation, and none of them invents data.
+- The colleges the founders were admitted to are set as a line of type under the hero: names only, no logos, and no moving ticker.
+
+### Design tools
+
+The repository's `.claude/skills/` folder holds four design skills (see its `README.md`), and `PRODUCT.md` in this folder is the product brief they read. They are reviewing aids: this document and `src/app/globals.css` remain the source of truth for the brand.
 
 ### Photography
 

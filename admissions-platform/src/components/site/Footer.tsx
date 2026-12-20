@@ -93,7 +93,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </div>
         </div>
 
-        <section aria-labelledby="footer-contact" className="mt-12 rounded-3xl border border-line bg-white p-6 sm:p-8">
+        <section aria-labelledby="footer-contact" className="mt-12 rounded-card border border-line bg-white p-6 sm:p-8">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 id="footer-contact" className="display text-2xl">
               {c.title}
@@ -111,9 +111,9 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </section>
 
         <div className="mt-10 text-sm leading-relaxed text-muted">
-          <p className="max-w-4xl">{dict.site.common.independent}</p>
-          <p className="mt-3 max-w-4xl">{dict.site.common.noGuarantee}</p>
-          {translationStatus[locale] === "machine-draft" ? <p className="mt-3 max-w-4xl">{f.translationNotice}</p> : null}
+          <p className="max-w-[52ch]">{dict.site.common.independent}</p>
+          <p className="mt-3 max-w-[52ch]">{dict.site.common.noGuarantee}</p>
+          {translationStatus[locale] === "machine-draft" ? <p className="mt-3 max-w-[52ch]">{f.translationNotice}</p> : null}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
             <p>
               © {new Date().getFullYear()} {brand.legalName}. {f.rights}

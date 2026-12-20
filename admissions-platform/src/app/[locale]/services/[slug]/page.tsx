@@ -134,9 +134,9 @@ export default async function ServicePage({ params }: Params) {
 
       <Section id="packages" labelledBy="svc-packages">
         <SectionHead id="svc-packages" title={t.page.packages} body={t.page.packagesBody} />
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className={`mt-12 grid gap-6 ${pkgs.length > 1 ? "md:grid-cols-2 lg:grid-cols-3" : ""}`}>
           {pkgs.map((pkg) => (
-            <PackageCard key={pkg.slug} pkg={pkg} locale={locale} dict={dict} />
+            <PackageCard key={pkg.slug} pkg={pkg} locale={locale} dict={dict} wide={pkgs.length === 1} />
           ))}
         </div>
       </Section>

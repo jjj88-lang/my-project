@@ -66,14 +66,14 @@ export default async function ContactPage({ params }: LocaleParams) {
             </div>
           </ActionForm>
           <aside className="space-y-6">
-            <div className="rounded-3xl bg-sage p-7">
+            <div className="rounded-card bg-sage p-7">
               <h2 className="text-lg font-semibold">{t.asideTitle}</h2>
               <p className="mt-2 text-muted">{t.asideBody}</p>
               <ButtonLink href={href(locale, "/book")} variant="accent" className="mt-5" arrow>
                 {dict.site.nav.book}
               </ButtonLink>
             </div>
-            <div className="rounded-3xl border border-line bg-paper-2 p-7">
+            <div className="rounded-card border border-line bg-paper-2 p-7">
               <h2 className="text-lg font-semibold">{t.safetyTitle}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{t.safetyBody}</p>
             </div>

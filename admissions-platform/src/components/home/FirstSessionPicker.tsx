@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { Arrow, Check } from "@/components/ui/primitives";
+import { Arrow, Check, buttonClass } from "@/components/ui/primitives";
 
 interface Option {
   key: string;
@@ -28,7 +28,7 @@ export function FirstSessionPicker({ options, chooseLabel, cta, bookHref }: { op
   };
 
   return (
-    <div className="rounded-[2rem] border border-line bg-white p-5 shadow-[var(--shadow-lift)] sm:p-7">
+    <div className="rounded-panel bg-white p-5 shadow-[var(--shadow-lift)] sm:p-7">
       <p id={`${id}-label`} className="text-sm font-semibold text-muted">
         {chooseLabel}
       </p>
@@ -42,7 +42,7 @@ export function FirstSessionPicker({ options, chooseLabel, cta, bookHref }: { op
             aria-checked={i === active}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`min-h-12 rounded-xl px-3 text-[0.95rem] font-semibold transition-colors ${i === active ? "bg-pine-600 text-white shadow-sm" : "text-ink/75 hover:bg-white hover:text-ink"}`}
+            className={`press min-h-12 rounded-xl px-3 text-[0.95rem] font-semibold ${i === active ? "bg-pine-600 text-white" : "text-ink/75 hover:bg-white hover:text-ink"}`}
           >
             {o.label}
           </button>
@@ -63,12 +63,9 @@ export function FirstSessionPicker({ options, chooseLabel, cta, bookHref }: { op
         </ul>
       </div>
 
-      <Link
-        href={`${bookHref}?focus=${option.key}`}
-        className="group/btn mt-7 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-sun px-7 font-semibold text-ink transition-colors hover:bg-sun-600"
-      >
+      <Link href={`${bookHref}?focus=${option.key}`} className={buttonClass("accent", "lg", "mt-7 w-full")}>
         {cta}
-        <Arrow className="transition-transform duration-200 group-hover/btn:translate-x-0.5" />
+        <Arrow className="transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5" />
       </Link>
     </div>
   );
