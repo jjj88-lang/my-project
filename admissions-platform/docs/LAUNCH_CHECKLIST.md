@@ -18,7 +18,10 @@ The site is a working preview. It is **not ready for the public.** Nothing below
 - [ ] Decide whether personal phone numbers and cornell.edu addresses stay on the site, or are replaced by a business number and inbox. Check the university's policy on using its email for a business.
 - [ ] Counsel reads the essay-help pages together with the terms of service.
 - [ ] Each founder looks at `/photo-credits` and the campus photographs, and confirms they are comfortable with them.
-- [ ] **Homepage direction.** The founders pick one of the three design studies at `/directions` (A "Blue Hour", B "The Feature", C "Blaze") or keep the current homepage. Build the chosen one out in all three languages, rewrite `docs/BRAND_GUIDELINES.md` to match, and delete `src/app/directions/` so the studies are not published with the site.
+- [x] Homepage direction: a founder chose A, "Blue Hour" (20 December 2026), and the whole site now follows it in all three languages.
+- [ ] All three founders look at the new site on their own phones and laptops and confirm the dark look, or ask for changes. Show it to two or three parents as well: an earlier brief asked for a light site because "more people like" it.
+- [ ] Delete the design studies (`src/app/directions/`, the line in `src/proxy.ts`, `e2e/directions.spec.ts`) so they are not published with the site.
+- [ ] A fluent reader checks how the Korean and Chinese headline faces look, and `npm run build-fonts` is run again after any change to Korean or Chinese headlines.
 - [ ] A trademark attorney clears the name (Class 41 education services; Classes 9 and 42 for software). Start with the registered TRAILMARKE mark in Class 41. The preliminary screen in `docs/BRAND_GUIDELINES.md` is not a clearance. Do not buy a domain or print anything before this.
 - [ ] Register the domain and matching social handles. Create company email addresses, including `privacy@` and `security@`.
 - [ ] If the name changes: edit `src/brand.config.ts`, replace the word in `src/content/*`, replace the mark in `src/components/site/Logo.tsx`.

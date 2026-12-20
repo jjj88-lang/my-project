@@ -125,7 +125,7 @@ export default async function CollegePage({ params }: Params) {
         {photo ? (
           <>
             <div className="absolute inset-0 -z-20">
-              <Image src={photo.file} alt="" fill preload sizes="100vw" className="still settle object-cover" style={{ objectPosition: photo.focus }} />
+              <Image src={photo.file} alt="" fill preload sizes="(max-width: 899px) 70vw, 100vw" className="still settle object-cover" style={{ objectPosition: photo.focus }} />
             </div>
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(9_12_17/0.62)_0%,rgb(9_12_17/0)_26%),linear-gradient(180deg,rgb(9_12_17/0)_22%,rgb(9_12_17/0.8)_68%,#090c11_100%),linear-gradient(rgb(13_27_56/0.32),rgb(13_27_56/0.32))]" />
           </>

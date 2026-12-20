@@ -17,7 +17,7 @@ export function FinalCta({ locale, dict, title, body }: { locale: Locale; dict: 
     <section className="site-close" aria-labelledby="site-close-title">
       {photo ? (
         <div className="site-close__pic">
-          <Image src={photo.file} alt="" fill sizes="100vw" className="drift" style={{ objectPosition: photo.focus }} />
+          <Image src={photo.file} alt="" fill sizes="(max-width: 899px) 70vw, 100vw" className="drift" style={{ objectPosition: photo.focus }} />
         </div>
       ) : null}
       <div className="site-close__words">

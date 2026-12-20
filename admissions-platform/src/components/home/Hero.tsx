@@ -23,7 +23,8 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <section className="home-hero" aria-labelledby="home-title">
       {photo ? (
         <div className="home-hero__pic">
-          <Image src={photo.file} alt="" fill preload sizes="100vw" style={{ objectPosition: photo.focus }} />
+          {/* Dark and under type, so a phone takes a narrower copy than its full pixel density: it paints sooner. */}
+          <Image src={photo.file} alt="" fill preload sizes="(max-width: 899px) 70vw, 100vw" style={{ objectPosition: photo.focus }} />
         </div>
       ) : null}
       <div className="home-hero__words">

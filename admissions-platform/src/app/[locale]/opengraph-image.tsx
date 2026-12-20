@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 import { brand } from "@/brand.config";
+import { home } from "@/content/en/home";
+import { site } from "@/content/en/site";
 import { locales } from "@/i18n/config";
 
 export const alt = `${brand.name} — ${brand.descriptor}`;
@@ -11,21 +13,21 @@ export function generateStaticParams() {
 
 /** Share card. Latin text only, so it renders identically for every language without shipping CJK fonts. */
 export default function OpenGraphImage() {
+  const { paper, ink, lamp, muted } = brand.theme;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0a0e18", color: "#f7f4ee", padding: 72 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="64" height="64" viewBox="0 0 32 32">
-            <circle cx="16" cy="16" r="13.5" fill="none" stroke="#f7f4ee" strokeOpacity="0.35" strokeWidth="1" />
-            <circle cx="16" cy="16" r="7.5" fill="none" stroke="#f7f4ee" strokeOpacity="0.7" strokeWidth="1" />
-            <circle cx="16" cy="16" r="1.6" fill="#f7f4ee" />
-            <circle cx="21.3" cy="10.7" r="3.1" fill="#e4572e" />
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: paper, color: ink, padding: 72 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <svg width="56" height="56" viewBox="0 0 32 32">
+            <rect x="8.5" y="16.5" width="6.5" height="10.5" fill={ink} />
+            <rect x="17" y="5" width="6.5" height="10.5" fill={lamp} />
           </svg>
-          <div style={{ fontSize: 44, letterSpacing: -1 }}>{brand.name}</div>
+          <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: 4, textTransform: "uppercase" }}>{brand.legalName}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 76, lineHeight: 1.05, letterSpacing: -2, maxWidth: 980 }}>We just went through it. Now we&apos;re here to guide you through it.</div>
-          <div style={{ marginTop: 28, fontSize: 30, color: "#e4572e" }}>{brand.descriptor}</div>
+          <div style={{ fontSize: 104, fontWeight: 800, lineHeight: 0.98, letterSpacing: -2, textTransform: "uppercase", maxWidth: 1000 }}>{home.hero.titleA}</div>
+          <div style={{ marginTop: 22, fontSize: 46, fontWeight: 700, color: lamp, textTransform: "uppercase" }}>{home.hero.titleB}</div>
+          <div style={{ marginTop: 30, fontSize: 24, color: muted }}>{`${site.common.independent.split(". ")[0]}.`}</div>
         </div>
       </div>
     ),

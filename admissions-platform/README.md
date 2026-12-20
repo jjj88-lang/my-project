@@ -11,7 +11,7 @@ Trailmark Admissions is an independent business. It is not affiliated with, spon
 ## What is here
 
 - **Public site** in English, Simplified Chinese and Korean: home, about, founders, methodology, 16 services, pricing, how it works, pages for parents, students and international families, FAQ, contact, eight guides and six legal documents. Each founder's phone number and email address are on the site at their request.
-- **Interactive homepage**: a gallery of campus photographs, a picker for the complimentary first session (a planning call or a trial lesson), service tabs, a year-by-year path, a map of the 44 colleges and a cost-by-family-income explorer. The map and the cost explorer use the same federal data as the college explorer.
+- **Homepage** in the "Blue Hour" look: a photograph held behind a title card, a scene that plays the three founders as the page scrolls (CSS only, with a still layout for reduced motion), then a picker for the complimentary first session (a planning call or a trial lesson), a price list, service tabs, a year-by-year path, a map of the 44 colleges and a cost-by-family-income explorer. The map and the cost explorer use the same federal data as the college explorer.
 - **Campus photographs** from Wikimedia Commons under free licences, each credited on the photo credits page (`/photo-credits`).
 - **College explorer**: 44 selective U.S. colleges with admit rates, score ranges, costs, net price by income, outcomes and side-by-side comparison. Every figure comes from the U.S. Department of Education, with its year and retrieval date. Missing values say "Not published".
 - **Free planning tools**: readiness checklist, four-year timeline, score planner, application checklist.

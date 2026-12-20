@@ -13,7 +13,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 // Fonts are downloaded at build time and served from our own origin, so nothing
 // is requested from Google (or any third party) when a visitor loads the site.
 // Two families: a condensed face for title-card headlines, a grotesque for everything else.
-const sofia = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], variable: "--font-sofia", display: "swap" });
+// The automatic fallback is tuned for regular lower-case text; headlines are bold capitals, so globals.css declares a closer one.
+const sofia = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], variable: "--font-sofia", display: "swap", adjustFontFallback: false });
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
 export function generateStaticParams() {

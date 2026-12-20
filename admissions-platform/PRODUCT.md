@@ -52,7 +52,7 @@ Constraints that design work must keep:
 - **Essays: we help, we do not write.** No feature generates or rewrites essay text.
 - **Prices are proposed**, not approved (`pricingStatus.approved = false`). They must stay labelled as proposed until the founders approve them.
 - **Legal pages are drafts** and carry a draft banner until a lawyer signs off.
-- **The amber button means one thing**: book the complimentary first session.
+- **One solid button per screen.** On public pages it is always "book the complimentary first session"; on a form it is the submit.
 - **Three languages change together.** English is the source; Chinese and Korean must keep the same keys, numbers and list lengths (`npm run i18n:check`).
 - **Founder privacy.** The site shows each founder's school, program, test score, named honors and the one phone number and email each supplied. No GPA, class rank or other personal details. A founder's family background is never a qualification.
 
@@ -67,7 +67,7 @@ Open:
 
 - **Name:** Trailmark Admissions. A trail mark, or blaze, is the painted sign that tells a hiker they are still on the path; someone who walked it first put it there.
 - **Voice:** a capable older student who respects the family's intelligence. Direct, specific, warm, a little dry. Short sentences. Numbers with their source. Never an agency: no fear, no urgency, no "secrets", no "dream school", no superlatives about ourselves.
-- **Identity already in use:** the double-blaze logo drawn in code, white pages with deep evergreen and one amber accent, Bricolage Grotesque for display and DM Sans for text. The full visual system, with tokens and rules, is in `docs/BRAND_GUIDELINES.md` and `src/app/globals.css`; this file does not restate it.
+- **Identity already in use ("Blue Hour", chosen by a founder in December 2026):** a night-blue ground, bone-coloured type and one lamp-coloured accent; Sofia Sans Extra Condensed in capitals for title-card headlines and Hanken Grotesk for text; campus photographs held dark; the name set in type as the logo, with the double trail blaze kept for the browser tab. The full visual system, with tokens and rules, is in `docs/BRAND_GUIDELINES.md` and `src/app/globals.css`; this file does not restate it.
 - **Photography:** the founders' own photographs; real campus photographs from Wikimedia Commons under free licences, each credited on `/photo-credits`. No stock photographs of students, no AI-generated images, no photograph in which a recognisable person is the subject.
 - **Required disclaimer** in the footer of every page and on founder pages (text in `docs/BRAND_GUIDELINES.md`).
 

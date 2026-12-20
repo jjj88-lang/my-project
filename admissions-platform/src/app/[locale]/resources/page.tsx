@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FinalCta } from "@/components/site/FinalCta";
-import { Arrow, PageHero, Section, Tag, fmt } from "@/components/ui/primitives";
+import { PageHero, Section, fmt } from "@/components/ui/primitives";
 import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
 import { heroPhoto } from "@/components/site/HeroPhoto";
@@ -19,34 +19,28 @@ export default async function ResourcesPage({ params }: LocaleParams) {
   return (
     <>
       <PageHero media={heroPhoto(PAGE_PHOTO, dict)} eyebrow={t.page.eyebrow} title={t.page.title} body={t.page.body} />
+      {/* The guides as a contents page: the first set large, the rest as lines to read down. */}
       <Section>
-        <Link href={href(locale, `/resources/${lead.slug}`)} className="reveal group grid gap-6 rounded-card border border-line bg-card p-8 transition-colors hover:bg-paper-2 sm:p-12 lg:grid-cols-[7fr_5fr] lg:items-end">
+        <Link href={href(locale, `/resources/${lead.slug}`)} className="group grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
           <div>
-            <Tag tone="accent">{t.page.categories[lead.category]}</Tag>
-            <h2 className="display mt-5 text-4xl sm:text-6xl">{lead.title}</h2>
+            <p className="kicker">
+              {t.page.categories[lead.category]} · <span className="num">{fmt(t.page.minutes, { n: lead.minutes })}</span>
+            </p>
+            <h2 className="display t-section mt-3 transition-colors duration-200 group-hover:text-lamp">{lead.title}</h2>
           </div>
-          <div>
-            <p className="text-lg leading-relaxed text-muted">{lead.description}</p>
-            <span className="mt-5 inline-flex items-center gap-1.5 font-medium text-lamp">
-              {dict.site.common.readMore}
-              <Arrow className="transition-transform group-hover:translate-x-1" />
-            </span>
-          </div>
+          <p className="max-w-[52ch] text-lg leading-relaxed text-muted">{lead.description}</p>
         </Link>
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 border-t border-line">
           {rest.map((a) => (
-            <li key={a.slug} className="reveal">
-              <Link href={href(locale, `/resources/${a.slug}`)} className="group flex h-full flex-col rounded-card border border-line bg-card p-7 transition-colors hover:bg-paper-2">
-                <div className="flex items-center justify-between gap-3">
-                  <Tag>{t.page.categories[a.category]}</Tag>
-                  <span className="num text-xs text-muted">{fmt(t.page.minutes, { n: a.minutes })}</span>
+            <li key={a.slug} className="border-b border-line">
+              <Link href={href(locale, `/resources/${a.slug}`)} className="group grid gap-x-12 gap-y-2 py-6 sm:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] sm:items-baseline">
+                <h2 className="display text-4xl transition-colors duration-200 group-hover:text-lamp">{a.title}</h2>
+                <div>
+                  <p className="max-w-[52ch] leading-relaxed text-muted">{a.description}</p>
+                  <p className="mt-2 text-sm font-semibold text-lamp">
+                    {t.page.categories[a.category]} · <span className="num">{fmt(t.page.minutes, { n: a.minutes })}</span>
+                  </p>
                 </div>
-                <h2 className="display mt-5 text-3xl">{a.title}</h2>
-                <p className="mt-3 flex-1 leading-relaxed text-muted">{a.description}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-lamp">
-                  {dict.site.common.readMore}
-                  <Arrow className="transition-transform group-hover:translate-x-1" />
-                </span>
               </Link>
             </li>
           ))}

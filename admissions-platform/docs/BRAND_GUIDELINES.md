@@ -1,12 +1,12 @@
 # Brand guidelines
 
-Last updated: 2026-12-06
+Last updated: 2026-12-20
 
 ## Name: Trailmark Admissions
 
 **Chosen by the founders on 6 December 2026. Not legally cleared. Nothing has been purchased or registered.**
 
-A trail mark (or blaze) is the painted sign on a tree or rock that tells a hiker they are still on the path. Someone who walked the trail first put it there. That is the company's claim in one image: mentors who were on this path a year ago, marking it for the student behind them. The logo, the section labels and the step markers all use the blaze shape.
+A trail mark (or blaze) is the painted sign on a tree or rock that tells a hiker they are still on the path. Someone who walked the trail first put it there. That is the company's claim in one image: mentors who were on this path a year ago, marking it for the student behind them. The small mark in the browser tab is that blaze.
 
 What has and has not been checked:
 
@@ -68,60 +68,64 @@ Appears in the footer of every page and on founder pages:
 
 University names appear in plain text only. **No university logos, seals or wordmarks, anywhere.** Campus photographs are used as editorial illustration (see Photography below). Cornell's name-use policy has not been reviewed by counsel; see `docs/LAUNCH_CHECKLIST.md`.
 
-## Visual system
+## Visual system: Blue Hour
 
-The idea: a well-marked trail in daylight. White pages, deep evergreen, and one warm amber accent, the colour of a painted blaze. Real photographs of real campuses. It should feel like a confident, modern education company, not a tutoring flyer and not a template.
+Chosen by a founder on 20 December 2026 from three studies (`docs/DECISION_LOG.md`, entries 42 to 54). It replaces the white, evergreen-and-amber system.
+
+The idea: a film at dusk. The ground is night blue, the type is the colour of bone, and one lamp-coloured accent marks what matters. Headlines are set like title cards, in condensed capitals at very large sizes. Campus photographs are held dark behind them. The page is built from scenes that change scale, not from bands of the same height. It should look like it was made for three people who applied last year, and for nobody else.
 
 ### Colour
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `paper` | `#ffffff` | Page background |
-| `paper-2` | `#f5f6f1` | Alternate section background, footer |
-| `sage` | `#e9f0e6` | Tinted panels (first-session section, closing call to action) |
-| `card` | `#ffffff` | Cards and form fields |
-| `line` | `#e0e5da` | Hairlines and card borders |
-| `ink` | `#111a15` | Text |
-| `muted` | `#55605a` | Secondary text (passes 4.5:1 on white, `paper-2` and `sage`) |
-| `pine-600` | `#1b4d3e` | Primary buttons, links, selected states, the logo |
-| `pine-700` | `#143c30` | Evergreen **text** at small sizes |
-| `pine-50`, `pine-100` | `#eef5f0`, `#d9e9df` | Tints behind icons and bars |
-| `sun` | `#f7b731` | The blaze. The "book your free first session" button, section markers, highlights |
-| `sun-600`, `sun-100` | `#e9a516`, `#fdf0cc` | Hover state; tinted notices |
-| `forest`, `forest-2`, `forest-3` | `#0f2f25`, `#153a2e`, `#1b4d3e` | The few dark accents: a featured price card, a callout |
-| `mist` | `#cfdcd4` | Secondary text on `forest` |
-| `leaf` | `#23754d` | "Paid", "confirmed", success |
-| `gold` | `#946200` | Amber-coloured text on white, where amber itself would fail contrast |
+| `paper` | `#090c11` | The page |
+| `paper-2` | `#0d1218` | A second sheet, one shade up: alternate scenes |
+| `card` | `#11161e` | Raised surfaces: fields, menus, a figure that needs a frame |
+| `sage` | `#161c26` | A panel inside a card |
+| `line` | `#262d37` | Hairlines |
+| `ink` | `#efe9dd` | Bone: text, and the solid plate of the main action |
+| `muted` | `#a9b0b8` | Secondary text (8:1 on `paper`, 7:1 on `card`) |
+| `lamp` | `#f1b869` | The one accent: scores and other large figures, short labels, the hover of a plate, the current page in the menu |
+| `lamp-600` | `#e2a34d` | Reserved for a pressed or deeper lamp |
+| `leaf` | `#8fd3a8` | "Paid", "confirmed", success |
+| `alert` | `#ff9f90` | Form errors |
 
 Rules:
 
-- White is the default. Dark panels are an accent, at most one or two on a page.
-- **Amber is reserved.** The amber button means one thing everywhere: book the complimentary first session. Other primary buttons are evergreen.
-- Text on amber is always `ink`, never white. Amber is never used for text on white; use `gold`.
-- Use `pine-700`, not `pine-600`, for small evergreen text.
+- **Depth comes from the steps of the ground and a hairline, not from drop shadows.** Only a floating layer (the contact menu, the compare tray) takes a shadow.
+- **Lamp is an accent, never a surface for running text.** A screen that is more than a few per cent lamp is wrong.
+- **One light object per page at most.** A plate of bone with night text (`bg-ink text-paper`, class `on-light` for its focus rings) is used for the main action, for the chosen option of a control, and once on the homepage for the sample monthly report. Do not build pale panels.
+- Text on a plate of bone is `paper`. Text on a photograph is `ink`, over the photograph's dark gradient.
 - Status is never shown by colour alone: every status has a word.
+- Chart colours for the two series of the College Explorer scatter are `#cd8e37` and `#5b97e3`. They were checked for contrast against `card` and for separation under colour-blind simulation; do not swap them for the tokens above.
 
 ### Type
 
 | Role | Face | Notes |
 | --- | --- | --- |
-| Display | Bricolage Grotesque, bold | Headlines, founder names, prices, big numbers (`.display`). Tracking −0.026em: tight, but the letters never touch. |
-| Text | DM Sans | Everything else, including labels and figures (`.num` gives tabular figures). |
+| Display | Sofia Sans Extra Condensed, extra bold, capitals | Headlines, founder names, college names, prices and other large figures (`.display`). Line height 0.86 to 0.92. |
+| Text | Hanken Grotesk | Everything else, including labels and small figures (`.num` gives tabular figures). Body size 17px, line height 1.55. |
+| Display, Korean | Black Han Sans | Headlines on Korean pages. |
+| Display, Chinese | ZCOOL QingKe HuangYou | Headlines on Chinese pages. |
 
-Fonts are downloaded at build time and served from our own domain. Chinese and Korean text uses the reader's system fonts (PingFang, Apple SD Gothic Neo, Microsoft YaHei, Malgun Gothic, Noto) so nothing is fetched from a third party. See `docs/LOCALIZATION.md` for CJK rules.
+- **Three fixed roles:** `.t-title` (a page's title), `.t-section` (a scene's title), `.t-figure` (a score or other figure set as large as a headline), plus `.t-place` for a founder's city. Everything else uses the size steps (`text-3xl` and so on); inside `.display` each step is re-cut about one and a half times larger, because a condensed face needs the size to carry the same weight.
+- **No label above a headline.** A short lamp-coloured line (`.kicker`) is used only as the name of a list or a group of facts, never as an eyebrow over a title.
+- Running text stays near 52 to 60 characters a line. Secondary text is `muted`; primary running text is `ink`.
+- Links in text are bone with a lamp underline (`.link-underline`). Menu links draw a hairline under themselves (`.nav-link`).
+- Fonts are downloaded at build time and served from our own domain. The Korean and Chinese display faces are cut down to the characters the site sets in headlines (`npm run build-fonts`, output in `public/fonts/`); both are under the SIL Open Font License, and the licence files sit beside them. Korean and Chinese running text uses the reader's system fonts. Signed-in pages use system fonts for Korean and Chinese headlines too, because a name or an essay title someone typed can hold characters the cut-down faces lack. See `docs/LOCALIZATION.md`.
 
 ### Layout and components
 
-- Content width 1200px (`.container-x`); generous vertical rhythm; full pill on buttons.
-- Two radii. Cards and controls inside a section take 20px (`rounded-card`, `.card-x`); photographs and large panels take 28px (`rounded-panel`). Small tiles inside a card take 12px.
-- A surface is raised once: a hairline border or a shadow, never both. `--shadow-soft` and `--shadow-lift` carry their own hairline, so an element that uses one has no border.
-- The amber blaze label (`.kicker`) is used only where it says something the heading does not: a page's name, a founder's role, who a section is for. It does not sit above every heading. Small labels (`.eyebrow`) are sentence case, never capitals.
-- A list of statements is set as rows with hairlines between them, not as a grid of identical cards. Numbers appear only where the order means something. Steps that are a real sequence are joined by a dotted trail (`.trail-v`, `.trail-h`).
-- Running text is kept to roughly 70 to 75 characters a line (`max-w-[52ch]` at body size).
-- One amber action per screen at most (besides the header button). Secondary actions are outlined. No glows, blurred colour washes or gradients behind content.
-- Motion is quick and quiet: a pressed control shrinks slightly (`.press`), cards lift only under a mouse pointer, new content fades up in under 0.3 seconds, and sections fade in once as they scroll into view, all on one curve (`--ease-out`). Nothing scrolls by itself, and all of it is off for visitors who ask for reduced motion.
-- Interactive pieces on the homepage: the campus gallery, the first-session picker, service tabs, the year-by-year path, the college map and the cost explorer. Each one works with a keyboard and without animation, and none of them invents data.
-- The colleges the founders were admitted to are set as a line of type under the hero: names only, no logos, and no moving ticker.
+- Content runs wide: up to 1560px, with a gutter of `--pad` (20px to 64px, the measure the homepage title is cut to).
+- **Corners are cut, not rounded.** Controls and cards take 2px (`rounded-card`); photographs take none (`rounded-panel`). Only a true circle (a status dot) is round. No pills.
+- **Buttons are plates.** One solid plate of bone per screen: booking the first session on public pages (`variant="accent"`), the submit on a form (`primary`). Every other action is an outline (`ghost`), or `ghost-dark` over a photograph. The plate turns lamp under a pointer and shrinks slightly when pressed. Buttons carry no arrows.
+- **Choices are chips** (`chipClass()`): the chosen one is a plate, the others outlines, all at least 44px tall.
+- **Lists are ledgers.** A set of statements, services, guides, prices or facts is rows under hairlines, not a grid of look-alike cards. A box is kept for a figure that needs a frame (a chart, a form).
+- **Prices are a price list.** One row per package with the same three columns, so every price sits in the same right-hand column down the page.
+- Numbers appear as figures only where the order means something (the steps of a process) or the number is the fact (a score, an admit rate, a price).
+- Scenes are separated by a hairline and change scale: a title card, a ledger, a tool, a photograph.
+- Every page ends with the closing scene (`FinalCta`) and then the footer, which opens with the three founders' names, phone numbers and email addresses.
+- The bar across the top is clear over the first screen and takes a ground once the page moves. It carries the booking link at every width, and the language switcher from 768px.
 
 ### Design tools
 
@@ -129,19 +133,29 @@ The repository's `.claude/skills/` folder holds four design skills (see its `REA
 
 ### Photography
 
-- **Founders:** their own photographs, in colour, cropped consistently. A founder without an approved photo gets a monogram tile, not a placeholder face.
-- **Campuses:** real photographs from Wikimedia Commons under public-domain, CC0, CC BY or CC BY-SA licences only. Every photograph is listed on the `/photo-credits` page with its author, licence, source link and the changes we made (resized, some cropped), which is what those licences require. The list lives in `src/data/campus-photos.json`; a photograph that is not in that file must not be added to `public/images/campus/`.
-- Campus photographs illustrate public data about a college. Each one is captioned with the place, the standing disclaimer stays on every page, and no photograph is used to suggest that a university works with or approves of the company.
-- No stock photographs of students, handshakes or graduation caps. No AI-generated images. No photograph in which a recognisable person is the subject.
+- **Campuses are held dark.** Every campus photograph is shown with the `.still` treatment (darker, lower saturation) under a night gradient, so type can sit on it and photographs from different days and cameras belong together. The line that names the place, the photographer and the licence says so: "Shown darkened and cropped."
+- **The first photograph a visitor sees is not a named university building.** The homepage opens on a waterfall. A tower or a hall as the opening picture reads as that university's own page.
+- **Founders:** their own photographs, in colour with the saturation calmed (`.portrait`), in a 4:5 frame with square corners. A founder without an approved photograph is shown by their published score in title-card type, never by a placeholder face, a monogram or a "photo coming soon" line.
+- Campus photographs come from Wikimedia Commons under public-domain, CC0, CC BY or CC BY-SA licences only. Every photograph is listed on the `/photo-credits` page with its author, licence, source link and the changes we made (cropped, resized and darkened), which is what those licences require. The list lives in `src/data/campus-photos.json`; a photograph that is not in that file must not be added to `public/images/campus/`.
+- Campus photographs illustrate public data about a college. The standing disclaimer stays on every page, and no photograph is used to suggest that a university works with or approves of the company.
+- No stock photographs of students, handshakes or graduation caps. No AI-generated images. No photograph in which a recognisable person is the subject. No university logos: college names are set in type.
 
 ### Motion
 
-Quiet: content rises and fades in once as it enters view; the hero gallery cross-fades every six seconds and pauses on hover or focus; the list of the founders' own admits scrolls slowly and pauses on hover. Under `prefers-reduced-motion` the gallery stops advancing, the scrolling list becomes a static wrapped list and transitions are removed. Content is fully visible without JavaScript.
+One authored sequence, and quiet feedback everywhere else. All of it is CSS; no animation library is loaded.
+
+- **The homepage opening:** the photograph settles, the title rises word by word behind a mask, and as the visitor scrolls the next sheet rises over the held photograph.
+- **The founders scene:** where the browser can tie an animation to scrolling, the stage holds still for three screens while each founder's portrait, score and city play in turn. Everywhere else the three are set one under another.
+- **Page titles** rise word by word once, when the page opens (`Rise`). **Scene titles** rise into their mask as they scroll into view. Held photographs drift slightly inside their frame.
+- **Feedback:** a pressed control shrinks to 97%; hover changes colour or draws a hairline and never moves the element under the pointer; menus fade up in about 0.2 seconds; nothing bounces.
+- Tools and forms (booking, the College Explorer, the dashboards) have no entrance animation: they are there when the page is.
+- **The finished, still page is the default.** Every animation sits inside `prefers-reduced-motion: no-preference`, and the scroll-driven ones inside a check for browser support, so a visitor who asked for reduced motion, or whose browser lacks scroll-driven animations, sees the complete page with nothing hidden. Content never depends on JavaScript to become visible.
+- The booking button is fully visible within about half a second of the page appearing.
 
 ### Logo
 
-A double trail blaze: an evergreen rounded square with a white lower blaze and an amber upper blaze stepped to the right, which on a marked trail means "the path turns here". The wordmark is "Trailmark" in Bricolage Grotesque with "ADMISSIONS" beneath in small capitals. It is a working mark drawn in code (`src/components/site/Logo.tsx`), not a commissioned logo. Clear space: the height of the mark on every side. Minimum height 20px.
+The name itself, in the display face: "TRAILMARK ADMISSIONS" in bold condensed capitals with wide tracking (`src/components/site/Logo.tsx`). On a narrow bar it stacks on two lines. The double trail blaze (a bone lower blaze and a lamp upper blaze stepped to the right, which on a marked trail means "the path turns here") is kept for small places: the browser tab, the sign-in pages and the share image. It is a working mark drawn in code, not a commissioned logo.
 
 ## Accessibility is part of the brand
 
-Target: WCAG 2.2 AA. Contrast ratios above are checked by an automated audit on every page type (`npm run a11y`). Focus rings are always visible. Primary controls on public pages are at least 44px tall; compact dashboard buttons are at least 36px, above the 24px minimum in WCAG 2.2.
+Target: WCAG 2.2 AA. Contrast ratios above are checked by an automated audit on every page type (`npm run a11y`). Focus rings are lamp-coloured and always visible (night-coloured on a plate of bone). Controls on public pages are at least 44px tall, including each founder's phone and email links on a phone; compact dashboard buttons are at least 40px.

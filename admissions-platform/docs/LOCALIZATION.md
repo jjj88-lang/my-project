@@ -44,9 +44,11 @@ Fails if a translation has a key English lacks, drops or adds a `{placeholder}`,
 
 CJK text does not behave like Latin text, so `src/app/globals.css` adds rules per language:
 
-- Headings use the system CJK sans faces at a heavier weight; the Latin display face (Bricolage Grotesque) is kept for Latin words and names.
+- Headlines have a display face per script, because the Latin headline face (Sofia Sans Extra Condensed) has no Hangul or Han characters: **Black Han Sans** for Korean and **ZCOOL QingKe HuangYou** for Simplified Chinese, both under the SIL Open Font License. Latin words, names and figures inside a Korean or Chinese headline still come from the Latin face.
+- A whole CJK font is too large to send, so `npm run build-fonts` (with the site running) opens every Korean and Chinese page in the sitemap, collects the characters actually set in headlines, and writes two files per language to `public/fonts/`: `core` (those characters; preloaded) and `rest` (Korean: every other glyph the font has; Chinese: every other character in the dictionary; fetched only if a headline needs one). **Run it again whenever Korean or Chinese headlines change**, and commit the output. A headline character in neither file falls back to the system font, which looks mismatched.
+- Running text, and all headlines on signed-in pages (class `plain-cjk` on the dashboard layout), use the reader's system fonts.
 - Chinese headlines break only at punctuation (`word-break: keep-all`), so a word is never split across lines. Korean text breaks at spaces.
-- Page headings are stepped down in size for Chinese and Korean, because the glyphs are wider and heavier than the Latin display face.
+- Headline sizes are cut separately for Chinese and Korean: the Latin face is condensed and set very large, while CJK glyphs are full width, so the same size would run off the screen. Capitals do not apply.
 - Italic emphasis is turned off (CJK has no true italic); emphasis is carried by colour.
 - Eyebrow labels use less letter-spacing.
 

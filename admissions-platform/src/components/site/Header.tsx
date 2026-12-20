@@ -43,19 +43,19 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-card focus:bg-ink focus:px-4 focus:py-2 focus:font-semibold focus:text-paper">
         {t.skip}
       </a>
-      <div className="container-x flex h-[var(--bar)] items-center gap-4 sm:gap-6">
+      <div className="container-x flex h-[var(--bar)] items-center gap-4 sm:gap-5">
         <Link href={href(locale)} className="shrink-0">
           <Logo stack />
           <span className="sr-only">: {t.home}</span>
         </Link>
         <nav aria-label="Primary" className="ml-auto hidden xl:block">
-          <NavLinks items={primary} className="flex items-center gap-[clamp(1rem,1.7vw,2rem)] whitespace-nowrap text-[0.9375rem]" />
+          <NavLinks items={primary} className="flex items-center gap-[clamp(0.75rem,1.45vw,2rem)] whitespace-nowrap text-[0.9375rem]" />
         </nav>
         <div className="ml-auto flex items-center gap-3 whitespace-nowrap xl:ml-0">
           <div className="hidden md:block">
             <LocaleSwitcher current={locale} label={t.language} />
           </div>
-          <AccountLink signIn={signIn} dashboard={dashboard} className="nav-link hidden py-2.5 text-[0.9375rem] text-ink/85 hover:text-ink min-[1440px]:block" />
+          <AccountLink signIn={signIn} dashboard={dashboard} className="nav-link hidden py-2.5 text-[0.9375rem] text-ink/85 hover:text-ink xl:block" />
           <div className="hidden md:block">
             <Island
               name="ContactMenu"

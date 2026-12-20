@@ -25,7 +25,7 @@
   --color-leaf: #8fd3a8;
   --color-alert: #ff9f90;
 
-  --font-display: var(--font-sofia), "Arial Narrow", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sofia), "Trailmark Display Fallback", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Motion. A strong ease-out for anything that arrives or answers; ease-in-out for things that cross the screen. */
@@ -44,6 +44,19 @@
   --shadow-lift: 0 0 0 1px rgb(239 233 221 / 0.14), 0 28px 60px -28px rgb(0 0 0 / 0.8);
 }
 
+/* What a headline is drawn in for the moment before the condensed face arrives: the device's bold sans,
+   scaled so bold capitals take the same width (measured: 0.59 of Arial Bold, and of Roboto Bold).
+   Lines then break in the same places, so nothing on the page moves when the real face swaps in. */
+@font-face {
+  font-family: "Trailmark Display Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Liberation Sans Bold"), local("Arial");
+  font-weight: 100 900;
+  size-adjust: 59%;
+  ascent-override: 150%;
+  descent-override: 50%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Page gutter: the same measure the homepage title card is set to. */
   --pad: clamp(20px, 4.4vw, 64px);
@@ -56,11 +69,11 @@
    display face of their own for headlines (see src/app/[locale]/cjk-fonts.ts) and from system fonts for running text. */
 html:lang(zh-Hans) {
   --font-sans: var(--font-hanken), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
-  --font-display: var(--font-sofia), "Trailmark Display SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --font-display: var(--font-sofia), "Trailmark Display Fallback", "Trailmark Display SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
 }
 html:lang(ko) {
   --font-sans: var(--font-hanken), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
-  --font-display: var(--font-sofia), "Trailmark Display KR", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --font-display: var(--font-sofia), "Trailmark Display Fallback", "Trailmark Display KR", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
 }
 
 @layer base {
@@ -238,8 +251,8 @@ html:lang(zh-Hans) .display { font-weight: 400; }
 html:lang(ko) .display { font-weight: 400; }
 /* Text a visitor typed (a name, an essay title) can hold characters the cut-down display faces lack, so inside
    the signed-in pages Korean and Chinese headlines use the system face throughout instead of mixing two. */
-html:lang(zh-Hans) .plain-cjk { --font-display: var(--font-sofia), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
-html:lang(ko) .plain-cjk { --font-display: var(--font-sofia), "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
+html:lang(zh-Hans) .plain-cjk { --font-display: var(--font-sofia), "Trailmark Display Fallback", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+html:lang(ko) .plain-cjk { --font-display: var(--font-sofia), "Trailmark Display Fallback", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; }
 html:lang(zh-Hans) .plain-cjk .display, html:lang(ko) .plain-cjk .display { font-weight: 800; }
 
 /* The three fixed roles. Page title, section title, and the big figure. */
@@ -341,4 +354,21 @@ html:lang(zh-Hans) .t-place, html:lang(ko) .t-place { font-size: clamp(2.75rem, 
     letter-spacing: 0;
     text-transform: none;
   }
+}
+
+/* The narrowest phones (under 360px): a condensed headline is still set large, so one long word
+   ("EXTRACURRICULARS", "INTERNATIONAL") can be wider than the screen. Cut the steps down a size,
+   and let a word break as a last resort instead of pushing the page sideways. */
+.display { overflow-wrap: anywhere; }
+@media (max-width: 359px) {
+  .display {
+    --text-3xl: 2.25rem;
+    --text-4xl: 2.625rem;
+    --text-5xl: 3.125rem;
+    --text-6xl: 3.75rem;
+    --text-7xl: 4.25rem;
+  }
+  .t-title { font-size: 3.125rem; }
+  .t-section { font-size: 2.625rem; }
+  .t-place { font-size: 3rem; }
 }

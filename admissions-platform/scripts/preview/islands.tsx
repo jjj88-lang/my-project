@@ -10,7 +10,6 @@ import { Explorer } from "@/components/colleges/Explorer";
 import { CollegeMap } from "@/components/home/CollegeMap";
 import { CostExplorer } from "@/components/home/CostExplorer";
 import { FirstSessionPicker } from "@/components/home/FirstSessionPicker";
-import { HeroGallery } from "@/components/home/HeroGallery";
 import { Journey } from "@/components/home/Journey";
 import { ServiceTabs } from "@/components/home/ServiceTabs";
 import { ContactMenu } from "@/components/site/ContactMenu";
@@ -40,7 +39,6 @@ const registry: Record<string, Any> = {
   CostExplorer: CostExplorer as unknown as Any,
   Explorer: Explorer as unknown as Any,
   FirstSessionPicker: FirstSessionPicker as unknown as Any,
-  HeroGallery: HeroGallery as unknown as Any,
   Journey: Journey as unknown as Any,
   MobileNav: MobileNav as unknown as Any,
   Readiness: Readiness as unknown as Any,

@@ -63,10 +63,10 @@ async function imageToken(src, width = IMAGE_WIDTH) {
   return `__PVIMG_${imageIndex.get(k)}__`;
 }
 
-/** Images that only appear in a component's props (later gallery slides, map cards) are fetched too. */
+/** Images that only appear in a component's props (the map's college cards) are fetched too. */
 async function collectIslandImages(body) {
   for (const m of body.matchAll(/data-island="([^"]*)" data-props="([^"]*)"/g)) {
-    const width = m[1] === "HeroGallery" ? IMAGE_WIDTH : SMALL_IMAGE_WIDTH;
+    const width = SMALL_IMAGE_WIDTH;
     for (const p of unescapeAttr(m[2]).matchAll(/"(\/images\/[^"\\]+\.(?:jpe?g|png|webp|avif))"/g)) {
       if (!(p[1] in srcMap)) await imageToken(`/_next/image?url=${encodeURIComponent(p[1])}&q=75`, width);
     }

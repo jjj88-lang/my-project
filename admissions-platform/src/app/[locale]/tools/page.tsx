@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FinalCta } from "@/components/site/FinalCta";
-import { Arrow, PageHero, Section } from "@/components/ui/primitives";
+import { PageHero, Section } from "@/components/ui/primitives";
 import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
 import { heroPhoto } from "@/components/site/HeroPhoto";
@@ -28,22 +28,17 @@ export default async function ToolsPage({ params }: LocaleParams) {
     <>
       <PageHero media={heroPhoto(PAGE_PHOTO, dict)} eyebrow={t.eyebrow} title={t.title} body={t.body} />
       <Section>
-        <ul className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {CARDS.map(([key, path], i) => (
-            <li key={key} className="reveal bg-card">
-              <Link href={href(locale, path)} className="group flex h-full flex-col p-8 transition-colors hover:bg-paper-2">
-                <span className="num text-sm text-lamp">{String(i + 1).padStart(2, "0")}</span>
-                <h2 className="display mt-4 text-3xl">{t.cards[key].title}</h2>
-                <p className="mt-3 flex-1 leading-relaxed text-muted">{t.cards[key].body}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-lamp">
-                  {t.open}
-                  <Arrow className="transition-transform group-hover:translate-x-1" />
-                </span>
+        <ul className="border-t border-line">
+          {CARDS.map(([key, path]) => (
+            <li key={key} className="border-b border-line">
+              <Link href={href(locale, path)} className="group grid gap-x-12 gap-y-2 py-6 sm:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] sm:items-baseline">
+                <h2 className="display text-5xl transition-colors duration-200 group-hover:text-lamp">{t.cards[key].title}</h2>
+                <p className="max-w-[52ch] leading-relaxed text-muted">{t.cards[key].body}</p>
               </Link>
             </li>
           ))}
         </ul>
-        <p className="mt-8 text-sm text-muted">{t.privacy}</p>
+        <p className="mt-8 max-w-[60ch] text-sm text-muted">{t.privacy}</p>
       </Section>
       <FinalCta locale={locale} dict={dict} />
     </>
