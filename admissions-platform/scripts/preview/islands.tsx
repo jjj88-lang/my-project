@@ -26,8 +26,8 @@ function MapIsland(props: Record<string, unknown>) {
   const Map = CollegeMap as unknown as Any;
   return (
     <Map {...props}>
-      <path d={usMap.nation} fill="#e9f0e6" />
-      <path d={usMap.borders} fill="none" stroke="#ffffff" strokeWidth="1.2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      <path d={usMap.nation} fill="#1b2330" />
+      <path d={usMap.borders} fill="none" stroke="#090c11" strokeWidth="1.2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
     </Map>
   );
 }

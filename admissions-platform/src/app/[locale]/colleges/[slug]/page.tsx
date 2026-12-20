@@ -168,7 +168,7 @@ export default async function CollegePage({ params }: Params) {
         {key.map(([label, value, year]) => (
           <div key={label} className="border-line py-5 pr-4 max-lg:[&:nth-child(n+3)]:border-t md:max-lg:[&:nth-child(3)]:border-t-0 lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
             <dt className="text-xs font-semibold text-muted">{label}</dt>
-            <dd className={value ? "display num mt-2 text-4xl" : "mt-2 text-muted"}>{value ?? np}</dd>
+            <dd className={value ? "display num mt-2 whitespace-nowrap text-3xl sm:text-4xl lg:text-3xl 2xl:text-4xl" : "mt-2 text-muted"}>{value ?? np}</dd>
             {year ? <dd className="num mt-1.5 text-xs text-muted">{year}</dd> : null}
           </div>
         ))}

@@ -1,6 +1,6 @@
 # Testing report
 
-Last run: 2026-12-20, on the committed code (after the design pass and with the three homepage design studies described under "Manual review"), in a Linux container with Chromium.
+Last run: 2026-12-20, on the committed code (after the "Blue Hour" redesign described under "Manual review"), in a Linux container with Chromium.
 
 ## Summary
 
@@ -12,9 +12,10 @@ Last run: 2026-12-20, on the committed code (after the design pass and with the 
 | Translation structure | Pass | `npm run i18n:check` |
 | Production build | Pass | `npm run build` |
 | Browser tests | **31 of 31 pass** | `npm run e2e` |
-| Automated accessibility audit | 0 failures on 34 page types, at 1280 and 390 pixels wide, plus every signed-in role; 0 failures on the four design-study pages at both widths | `npm run a11y`; `node scripts/a11y.mjs http://localhost:3100 /directions /directions/cinematic /directions/editorial /directions/bold` |
+| Automated accessibility audit | 0 failures on 34 page types, at 1280 and 390 pixels wide; 0 failures on the dashboard and account page of every signed-in role at both widths; 0 failures on the four design-study pages at both widths | `npm run a11y`; `node scripts/a11y.mjs http://localhost:3100 /directions /directions/cinematic /directions/editorial /directions/bold` |
 | Keyboard, reduced-motion and no-JavaScript checks | 9 of 9 pass | `node scripts/keyboard-check.mjs` |
-| One-file offline preview | All checks pass opened from disk at 1440, 700 and 390 pixels and inside a sandboxed frame; no network requests, no console errors | `npm run preview:test` |
+| One-file offline preview | 124 of 124 checks pass, opened from disk at 1440, 700 and 390 pixels and inside a sandboxed frame; no network requests, no console errors | `npm run preview:test` |
+| Sideways overflow sweep | 0 of 264 page views (22 pages, three languages, at 320, 390, 768 and 1440 pixels) | a script kept outside the repository |
 | Dependency audit | 0 known vulnerabilities | `npm audit --omit=dev` |
 
 The browser, accessibility and keyboard checks run against `npm run start:e2e` (a production build with an in-memory database, demo accounts, and rate limits off).
@@ -51,8 +52,30 @@ Booking, rescheduling and cancelling a consultation; a taken time disappears for
   - *Detector:* no findings in `src/app/directions/`.
   - *Found on the way:* one booking test ("blocks overlapping times") failed for about half an hour each day, because it booked "the fifth open time" and then expected another time straight after it, and at that hour the fifth was the last of the day. It now picks a time that has one after it; the assertions are unchanged.
   - *Not done:* Firefox, Safari and real phones; Chinese and Korean; a screen-reader pass.
+- **"Blue Hour" redesign across the whole site (20 December 2026):** a founder chose study A, and every page was rebuilt in it: night ground, bone text, one lamp-yellow accent, condensed capital headlines, photographs held dark behind titles, lists as rows under hairlines.
+  - *Captures:* 56 pages (every public page type in English, eight key pages each in Chinese and Korean, the three dashboard roles and two staff pages) were captured with the Playwright CLI at 1440 and 390 pixels wide, double density, full length, before any change and again on the final build, and read side by side and against the study. Found by reading and fixed: the suggested package printed in dark text on a dark card; cue lines of the pinned founders scene hidden under the header; place names too wide for that scene in Chinese and Korean; a six-figure cost wrapping onto two lines on college profiles; three columns of college facts overlapping on phones; arrows and tick marks typed as characters where the rest of the site draws them.
+  - *Sideways overflow:* the first sweep found 5 of 264 page views scrolling sideways at 320 pixels, all from one long word in a condensed headline. Headlines may now break inside a word as a last resort and step down in size below 360 pixels. The sweep on the final build finds none.
+  - *Accessibility:* the audit found one contrast failure, in the readiness tool's result panel, which was fixed. Final result as in the summary table.
+  - *Layout shift:* pages with a photograph behind the title measured a cumulative layout shift of 0.157 because the headline re-wrapped when its font arrived. The fallback font is now matched to the headline face's width, and the same pages measure 0.00.
+  - *Phone speed* (390-pixel viewport at triple density, processor slowed four times, 1.6 Mbit/s with 150 ms delay, local server, so real networks will be slower): see the table below.
+  - *Detector and first screen:* Impeccable's detector reports nothing in `src/app` and `src/components`. Its first-viewport check passes for the headline and the booking button on the homepage at 390 by 844 and 1440 by 900; its "longest empty stretch" check fails there for the reason given in `docs/KNOWN_ISSUES.md`.
+  - *Offline preview:* its first run on the redesign failed: the phone menu had begun importing the brand settings, which read the environment, and the preview file has none, so none of the interactive parts started. The menu now receives the name as text. The preview's own test read headlines the way the browser draws them, in capitals, and now reads the words as written.
+  - *Not done:* Firefox, Safari and real phones; a screen-reader pass; a fluent reader's view of the Korean and Chinese headline faces.
+
+  | Page (phone, slowed as above) | Largest contentful paint | Layout shift | First-load transfer |
+  | --- | --- | --- | --- |
+  | Homepage, English | 2.8 s | 0.00 | 534 KB |
+  | Homepage, Korean | 3.1 s | 0.00 | 584 KB |
+  | Homepage, Chinese | 3.5 s | 0.02 | 660 KB |
+  | Services | 2.3 s | 0.00 | 440 KB |
+  | About | 2.3 s | 0.00 | 466 KB |
+  | College profile | 2.0 s | 0.00 | 439 KB |
+  | Pricing | 1.1 s | 0.00 | 339 KB |
+  | Founder profile | 1.0 s | 0.00 | 363 KB |
+
+  The homepage before the redesign transferred 956 KB measured the same way. The Chinese and Korean homepages are slower than the English one because each also loads its own headline face (about 110 KB for Chinese, 32 KB for Korean, on the first screen).
 - **Chinese and Korean typography:** headline wrapping and font weight were corrected after review (no mid-word breaks in Chinese; smaller headline sizes for both).
-- **Performance** (390-pixel viewport at double density, local server, so timings flatter the result): the homepage transfers about 690 KB on a first visit (about 240 KB photographs, 165 KB JavaScript, 115 KB fonts, 90 KB HTML, 14 KB CSS); other pages 370 to 470 KB. Cumulative layout shift is 0.00. No third-party requests. Lighthouse was not run; do it on the deployed site.
+- **Performance:** current figures are in the table above. No third-party requests. Lighthouse was not run; do it on the deployed site.
 - **Final screenshot pass:** found that the language links on a "not found" page under colleges, services, guides, founders or legal pages triggered a background redirect loop (the visitor saw nothing wrong; the browser logged errors). The language links are now ordinary links, and a browser test covers it.
 - **Independent reviews:** one security review and one content-honesty review were carried out by separate automated reviewers with no access to the build's reasoning. The security review found eleven problems, all fixed with tests (listed in `docs/KNOWN_ISSUES.md`). The content review led to about forty wording changes in each language, removing claims the business cannot support yet.
 

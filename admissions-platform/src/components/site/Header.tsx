@@ -7,6 +7,7 @@ import { AccountLink } from "./AccountLink";
 import { ContactMenu } from "./ContactMenu";
 import { Logo } from "./Logo";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { brand } from "@/brand.config";
 import { MobileNav } from "./MobileNav";
 import { NavLinks } from "./NavLinks";
 import { Island } from "./Island";
@@ -80,6 +81,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               account: { signIn, dashboard },
               cta: { href: href(locale, "/book"), label: t.book },
               home: { href: href(locale), label: t.home },
+              brandName: brand.legalName,
               labels: { menu: t.menu, close: t.close },
               contact: { title: c.title, people, call: c.call, email: c.email },
             }}

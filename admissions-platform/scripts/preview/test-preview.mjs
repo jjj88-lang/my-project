@@ -31,7 +31,8 @@ async function run(label, open, width) {
   const f = await open(page);
   const root = f.locator("#pv-root");
   await f.locator("#pv-pages:not([disabled])").waitFor({ timeout: 20000 });
-  const h1 = async () => (await root.locator("h1").first().innerText()).replace(/\s+/g, " ").trim();
+  // The headline is set in capitals by CSS, and innerText reports it that way, so read the words as written.
+  const h1 = async () => ((await root.locator("h1").first().textContent()) ?? "").replace(/\s+/g, " ").trim();
   const step = async (name, fn) => {
     try {
       await fn();
@@ -53,7 +54,7 @@ async function run(label, open, width) {
   await step("college map", async () => {
     await root.getByLabel("Choose a college").selectOption({ label: "University of Michigan–Ann Arbor" });
     const card = root.locator("article[aria-live]").filter({ hasText: "Ann Arbor" });
-    check(/Admit rate/.test(await card.innerText()), "college map shows the chosen college");
+    check(/Admit rate/i.test(await card.innerText()), "college map shows the chosen college");
     await card.getByRole("link", { name: "See the full profile" }).click();
     check(/Michigan/.test(await h1()), "…and its link opens the college page", await h1());
     await f.locator("#pv-back").click();
@@ -158,12 +159,12 @@ async function run(label, open, width) {
     }
 
     await goTo("Student dashboard");
-    check(/Hello, Demo/.test(await root.innerText()), "sample student dashboard opens");
+    check(/Hello, Demo/i.test(await root.innerText()), "sample student dashboard opens");
     const acct = await root.locator("header a").evaluateAll((els) => els.map((e) => e.textContent.trim()));
     check(acct.includes("Dashboard") && !acct.includes("Sign in"), "header offers the dashboard while signed in");
     check(/student signed in/i.test(await f.locator("#pv-tag").innerText()), "bar shows the sample account");
     await goTo("Administrator");
-    check((await root.innerText()).includes("Audit"), "administrator page opens");
+    check(/Audit/i.test(await root.innerText()), "administrator page opens");
     await root.locator("form", { hasText: /^Sign out$/ }).first().locator("button").click();
     check((await h1()).startsWith("We just went through") && /offline preview/i.test(await f.locator("#pv-tag").innerText()), "sign out returns to the public home");
 

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { brand } from "@/brand.config";
 import { useSignedIn } from "@/lib/use-signed-in";
 import { ContactLines, type ContactPerson } from "./ContactMenu";
 
@@ -20,6 +19,7 @@ export function MobileNav({
   account,
   cta,
   home,
+  brandName,
   labels,
   contact,
   footer,
@@ -29,6 +29,8 @@ export function MobileNav({
   account: { signIn: NavItem; dashboard: NavItem };
   cta: NavItem;
   home: NavItem;
+  /** Passed in as a plain string: this component also runs in the offline preview, which has no environment. */
+  brandName: string;
   labels: { menu: string; close: string };
   contact: { title: string; people: ContactPerson[]; call: string; email: string };
   footer?: ReactNode;
@@ -68,7 +70,7 @@ export function MobileNav({
         <div className="flex h-full flex-col overflow-y-auto px-[var(--pad)] pb-10">
           <div className="flex h-[var(--bar)] shrink-0 items-center justify-between gap-4">
             <Link href={home.href} className="font-[family-name:var(--font-display)] text-[1.5rem] font-bold uppercase leading-none tracking-[0.06em]">
-              {brand.legalName}
+              {brandName}
               <span className="sr-only">: {home.label}</span>
             </Link>
             <button type="button" onClick={() => setOpen(false)} className={square}>
