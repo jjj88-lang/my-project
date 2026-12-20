@@ -1,0 +1,784 @@
+/* Direction B, "The Feature": paper, ink and one blue; a headline serif and a news grotesque. */
+:root:has(.dxb) {
+  background: #f3f2ed;
+  color-scheme: light;
+}
+
+.dxb {
+  --paper: #f3f2ed;
+  --ink: #14120f;
+  --soft: #55514a;
+  --spot: #1b3ea4;
+  --rule: rgb(20 18 15 / 0.18);
+  --pad: clamp(20px, 3.9vw, 56px);
+  --out: cubic-bezier(0.19, 1, 0.22, 1);
+  --inout: cubic-bezier(0.77, 0, 0.175, 1);
+  --serif: var(--b-display), "Iowan Old Style", Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--b-text), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.dxb ::selection {
+  background: var(--spot);
+  color: var(--paper);
+}
+.dxb :focus-visible {
+  outline: 2px solid var(--spot);
+  outline-offset: 4px;
+}
+.dxb h1,
+.dxb h2,
+.dxb h3,
+.b-mark,
+.b-deck,
+.b-person__figure,
+.b-reel strong {
+  font-family: var(--serif);
+  font-stretch: 76%;
+  font-weight: 560;
+}
+
+/* ---- Masthead ---- */
+.b-top {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+  padding: 16px var(--pad);
+  border-bottom: 1px solid var(--ink);
+}
+.b-mark {
+  font-size: clamp(0.95rem, 4.9vw, 1.75rem);
+  white-space: nowrap;
+  font-stretch: 82%;
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+}
+.b-top nav {
+  margin-left: auto;
+}
+.b-nav {
+  display: none;
+  gap: clamp(18px, 2.4vw, 36px);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.b-nav a {
+  padding: 10px 0;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .b-nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+}
+@media (min-width: 900px) {
+  .b-nav {
+    display: flex;
+  }
+}
+
+/* ---- Buttons: a block of ink ---- */
+.b-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 14px 28px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 160ms var(--out);
+}
+.b-btn:active {
+  transform: scale(0.97);
+}
+.b-btn--small {
+  min-height: 44px;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+/* Narrow phones: two tidy lines beside the wordmark, never three. */
+@media (max-width: 420px) {
+  .b-btn--small {
+    flex: none;
+    max-width: 6.75rem;
+    padding: 6px 12px;
+    font-size: 0.875rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+}
+.b-btn--paper {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .b-btn:hover {
+    border-color: var(--spot);
+    background: var(--spot);
+    color: var(--paper);
+  }
+  .b-btn--paper:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+}
+.b-link {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--spot);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .b-link:hover {
+    color: var(--ink);
+  }
+}
+
+/* ---- Opening spread ---- */
+.b-hero {
+  /* "We just went" is about 5.2em wide: fill the column on a phone without ever outgrowing it */
+  --fs: min(17.2vw, calc((100vw - 2 * var(--pad)) / 5.3));
+  display: grid;
+  gap: 0;
+  padding: 0 var(--pad) clamp(28px, 5vh, 48px);
+}
+.b-hero > * {
+  min-width: 0;
+}
+.b-photo {
+  margin: 0 calc(-1 * var(--pad));
+}
+.b-photo__cut {
+  position: relative;
+  height: 29svh;
+  min-height: 200px;
+  overflow: hidden;
+}
+.b-photo__in {
+  position: absolute;
+  inset: -5% 0;
+}
+.b-photo__in img {
+  object-fit: cover;
+}
+.b-photo figcaption {
+  padding: 8px var(--pad) 0;
+  color: var(--soft);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+.b-title {
+  margin-top: 18px;
+  font-size: var(--fs);
+  line-height: 0.93;
+  letter-spacing: -0.022em;
+}
+.b-title__row {
+  display: block;
+  white-space: nowrap;
+  overflow: clip;
+  /* room for descenders and the tall W inside the mask */
+  padding: 0.08em 0 0.14em;
+  margin: -0.08em 0 -0.14em;
+}
+.b-word,
+.b-word > span {
+  display: inline-block;
+}
+.b-lede {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+.b-deck {
+  text-wrap: balance;
+  color: var(--spot);
+  font-size: clamp(1.75rem, 3.3vw, 3rem);
+  font-stretch: 82%;
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+}
+.b-standfirst {
+  max-width: 33rem;
+  text-wrap: pretty;
+}
+.b-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 6px;
+}
+@media (max-width: 899px) {
+  /* on a phone the action sits above the standfirst so it is in the first screen */
+  .b-act {
+    order: 2;
+    margin-top: 0;
+  }
+  .b-standfirst {
+    order: 3;
+    margin-top: 6px;
+  }
+  .b-person__figure {
+    aspect-ratio: auto;
+    padding-top: 22px;
+  }
+  .b-reel__pic {
+    aspect-ratio: 4 / 5;
+  }
+}
+.b-act p {
+  max-width: 16rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.b-facts {
+  display: grid;
+  gap: 0;
+  margin: clamp(28px, 5vh, 44px) 0 0;
+  border-top: 1px solid var(--ink);
+}
+.b-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.b-facts dt {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.b-facts dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.b-indep {
+  max-width: 44rem;
+  margin-top: 12px;
+  color: var(--soft);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 900px) {
+  .b-hero {
+    --fs: min(10.4vw, 17.6svh);
+    /* how far the two headline lines reach into the photograph, and how tall they stand */
+    --photo-left: calc((100vw - 2 * var(--pad) - 264px) * 5 / 12 + 120px);
+    --nx: calc(var(--fs) * 5.36 - var(--photo-left));
+    --ny: calc(var(--fs) * 2.2);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto auto;
+    column-gap: 24px;
+  }
+  .b-photo {
+    grid-column: 6 / -1;
+    grid-row: 1 / 4;
+    margin: 0 calc(-1 * var(--pad)) 0 0;
+  }
+  .b-photo__cut {
+    height: min(70svh, 660px);
+    min-height: 430px;
+    /* the opening zoom must not widen the page while it plays */
+    overflow: clip;
+    clip-path: polygon(var(--nx) 0, 100% 0, 100% 100%, 0 100%, 0 var(--ny), var(--nx) var(--ny));
+  }
+  .b-photo figcaption {
+    padding: 8px var(--pad) 0 0;
+    text-align: right;
+  }
+  .b-title {
+    position: relative;
+    z-index: 2;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    margin-top: 0.16em;
+  }
+  .b-lede {
+    grid-column: 1 / 6;
+    grid-row: 2;
+    margin-top: 0.4rem;
+    padding-right: 12px;
+  }
+  .b-facts {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+    margin-top: 22px;
+  }
+  .b-facts > div {
+    display: grid;
+    justify-content: start;
+    gap: 2px;
+    border-bottom: 0;
+  }
+  .b-facts dd {
+    font-size: 1.125rem;
+    text-align: left;
+  }
+  .b-indep {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin-top: 2px;
+  }
+}
+
+/* ---- The three founders, set like contributors ---- */
+.b-people {
+  display: grid;
+  gap: 28px;
+  padding: clamp(72px, 13vh, 160px) var(--pad) clamp(64px, 11vh, 130px);
+  border-top: 1px solid var(--ink);
+}
+.b-people h2 {
+  font-size: clamp(3.2rem, 9.2vw, 9.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.b-people__intro {
+  max-width: 34rem;
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+.b-people__intro::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  color: var(--spot);
+  font-family: var(--serif);
+  font-size: 4.1em;
+  font-stretch: 82%;
+  font-weight: 600;
+  line-height: 0.74;
+}
+.b-cast {
+  display: grid;
+  gap: 56px;
+  margin-top: 28px;
+}
+.b-person {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.b-person__pic {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #dddbd3;
+}
+.b-person__pic img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
+}
+.b-person__figure {
+  display: grid;
+  align-content: end;
+  aspect-ratio: 4 / 5;
+  padding: 0 0 0.04em;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  color: var(--spot);
+  font-size: clamp(7rem, 33vw, 12rem);
+  font-stretch: 64%;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}
+.b-person__figure span {
+  color: var(--ink);
+  font-family: var(--b-text), system-ui, sans-serif;
+  font-size: 1rem;
+  font-stretch: 100%;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  margin-bottom: 0.9rem;
+}
+.b-person__words {
+  display: grid;
+  gap: 6px;
+}
+.b-person h3 {
+  font-size: clamp(2rem, 3.1vw, 2.9rem);
+  font-stretch: 80%;
+  line-height: 1;
+  letter-spacing: -0.012em;
+}
+.b-person__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.b-person__meta span:last-child {
+  color: var(--spot);
+}
+.b-person__line {
+  max-width: 30rem;
+  margin-top: 4px;
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .b-people {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 40px;
+  }
+  .b-people h2 {
+    grid-column: 1 / 9;
+  }
+  .b-people__intro {
+    grid-column: 9 / -1;
+    align-self: end;
+    padding-bottom: 0.9rem;
+  }
+  .b-cast {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    margin-top: 36px;
+  }
+  .b-person {
+    grid-column: span 4;
+  }
+  /* each column starts a little lower than the one before: three starting points */
+  .b-person:nth-child(2) {
+    margin-top: clamp(48px, 9vh, 110px);
+  }
+  .b-person:nth-child(3) {
+    margin-top: clamp(96px, 18vh, 220px);
+  }
+  .b-person__figure {
+    font-size: min(15.5vw, 14rem);
+  }
+}
+
+/* ---- Photo essay: the colleges that admitted us ---- */
+.b-essay {
+  background: var(--ink);
+  color: var(--paper);
+}
+.b-essay__stage {
+  display: grid;
+  gap: clamp(22px, 4vh, 40px);
+  padding: clamp(56px, 9vh, 96px) 0 clamp(40px, 7vh, 72px);
+}
+.b-essay__head {
+  display: grid;
+  gap: 10px;
+  padding: 0 var(--pad);
+}
+.b-essay__head h2 {
+  max-width: 14em;
+  font-size: clamp(2.1rem, 4.6vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+}
+.b-essay__head p {
+  color: rgb(243 242 237 / 0.74);
+  font-size: 0.9375rem;
+}
+.b-reel {
+  display: flex;
+  gap: clamp(14px, 1.8vw, 28px);
+  padding: 0 var(--pad) 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--pad);
+  overscroll-behavior-x: contain;
+}
+.b-reel li {
+  flex: 0 0 auto;
+  width: min(82vw, 38rem);
+  scroll-snap-align: start;
+}
+.b-reel__pic {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #2a2722;
+}
+.b-reel__pic img {
+  object-fit: cover;
+}
+.b-reel figcaption {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+}
+.b-reel strong {
+  font-size: clamp(1.75rem, 2.8vw, 2.6rem);
+  font-stretch: 80%;
+  line-height: 1;
+}
+.b-reel figcaption span {
+  color: rgb(243 242 237 / 0.7);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.b-reel:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -4px;
+}
+
+/* ---- Close ---- */
+.b-close {
+  display: grid;
+  gap: 28px;
+  padding: clamp(72px, 13vh, 150px) var(--pad);
+  background: var(--spot);
+  color: var(--paper);
+}
+.b-close h2 {
+  font-size: clamp(3.4rem, 10vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.b-close div {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  max-width: 32rem;
+}
+.b-close :focus-visible {
+  outline-color: var(--paper);
+}
+@media (min-width: 900px) {
+  .b-close {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: 48px;
+  }
+}
+
+.b-foot {
+  display: grid;
+  gap: 18px;
+  padding: 44px var(--pad) 40px;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+.b-foot .b-mark {
+  color: var(--ink);
+}
+.b-foot div {
+  display: grid;
+  gap: 8px;
+  max-width: 46rem;
+}
+@media (min-width: 900px) {
+  .b-foot {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: clamp(32px, 5vw, 80px);
+    align-items: start;
+  }
+}
+
+/* =====================================================================
+   Motion. The page above is the finished state.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening: the photograph is uncovered from its lower edge while the headline rises. */
+  .b-photo__in {
+    animation: b-unveil 1300ms var(--inout) 80ms both;
+  }
+  .b-photo__in img {
+    animation: b-settle 1900ms var(--out) 80ms both;
+  }
+  .b-word > span {
+    animation: b-rise 1000ms var(--out) both;
+    animation-delay: calc(260ms + var(--n) * 80ms);
+  }
+  .b-word--late > span {
+    animation-delay: calc(500ms + var(--n) * 80ms);
+  }
+  .b-lede,
+  .b-facts,
+  .b-indep,
+  .b-photo figcaption {
+    animation: b-up 900ms var(--out) both;
+  }
+  /* The booking button is never kept waiting: it is fully there within about half a second. */
+  .b-lede {
+    animation-duration: 480ms;
+    animation-delay: 100ms;
+  }
+  .b-facts,
+  .b-indep,
+  .b-photo figcaption {
+    animation-delay: 420ms;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* The photograph drifts inside its frame as the spread leaves. */
+    .b-photo__in {
+      animation:
+        b-unveil 1300ms var(--inout) 80ms both,
+        b-drift linear both;
+      animation-timeline: auto, view();
+      animation-range:
+        normal,
+        exit 0% exit 100%;
+    }
+
+    /* Portraits are uncovered as they come into view; the big figure rises. */
+    .b-person__pic {
+      animation: b-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 34%;
+    }
+    .b-person__pic img {
+      animation: b-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 50%;
+    }
+    .b-person__figure {
+      animation: b-figure linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 34%;
+    }
+    .b-people h2 {
+      animation: b-head linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    /* The photo essay is held while the reel pans across. */
+    .b-essay {
+      height: 430svh;
+      view-timeline: --b-essay block;
+    }
+    .b-essay__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      align-content: center;
+      overflow: clip;
+      padding-block: clamp(28px, 5vh, 56px);
+    }
+    .b-reel {
+      width: max-content;
+      padding-bottom: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+      animation: b-pan linear both;
+      animation-timeline: --b-essay;
+      animation-range: contain 0% contain 100%;
+    }
+    .b-reel li {
+      width: auto;
+    }
+    .b-reel__pic {
+      height: min(56svh, 38rem);
+      aspect-ratio: 3 / 2;
+    }
+    .b-reel figcaption {
+      max-width: min(84svh, 57rem);
+    }
+    @media (max-width: 899px) {
+      .b-reel__pic {
+        height: auto;
+        width: 78vw;
+        aspect-ratio: 4 / 5;
+      }
+      .b-reel figcaption {
+        max-width: 78vw;
+      }
+    }
+  }
+}
+
+@keyframes b-unveil {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes b-settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes b-rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+@keyframes b-up {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+@keyframes b-drift {
+  to {
+    transform: translateY(4.5%);
+  }
+}
+@keyframes b-wipe {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes b-zoom {
+  from {
+    transform: scale(1.18);
+  }
+}
+@keyframes b-figure {
+  from {
+    transform: translateY(26%);
+    opacity: 0;
+  }
+}
+@keyframes b-head {
+  from {
+    transform: translateY(48px);
+    opacity: 0.001;
+  }
+}
+@keyframes b-pan {
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}

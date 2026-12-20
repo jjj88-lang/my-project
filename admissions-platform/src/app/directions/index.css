@@ -1,0 +1,42 @@
+.dx-index {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(40px, 10vh, 120px) 24px;
+  font: 400 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #151515;
+}
+.dx-index h1 {
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.dx-index > p {
+  margin-top: 14px;
+  color: #4a4a4a;
+}
+.dx-index ol {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+}
+.dx-index a {
+  display: grid;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  color: #4a4a4a;
+  text-decoration: none;
+}
+.dx-index a span {
+  color: #151515;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.dx-index a:hover {
+  border-color: #151515;
+}
+.dx-index a:focus-visible {
+  outline: 2px solid #151515;
+  outline-offset: 3px;
+}

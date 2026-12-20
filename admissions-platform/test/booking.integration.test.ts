@@ -39,7 +39,11 @@ describe("booking (embedded Postgres)", () => {
   it("blocks overlapping times, not only identical ones", async () => {
     const mentor = await makeMentorWithAvailability();
     const open = (await getOpenSlots("session", { mentorIds: [mentor.id] }))[0].slots;
-    const first = new Date(open[4]);
+    const halfHours = (await getOpenSlots("intro", { mentorIds: [mentor.id] }))[0].slots;
+    // A 60-minute time with a half-hour still open straight after it. Taking "the fifth open time" picked the
+    // last hour of the day whenever the test ran about 14 hours before closing, and nothing follows that one.
+    const plusHour = (iso: string) => new Date(new Date(iso).getTime() + 60 * 60_000).toISOString();
+    const first = new Date(open.find((s) => halfHours.includes(plusHour(s)))!);
     await createBooking({ ...guest(mentor.id, first), kind: "session" }); // 60 minutes
     const half = new Date(first.getTime() + 30 * 60_000);
     await expect(createBooking(guest(mentor.id, half))).rejects.toBeInstanceOf(SlotTakenError);
