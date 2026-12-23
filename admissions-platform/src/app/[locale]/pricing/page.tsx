@@ -70,7 +70,7 @@ export default async function PricingPage({ params }: LocaleParams) {
 
       <Section labelledBy="pricing-compare">
         <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <SectionHead id="pricing-compare" title={t.compare.title} body={t.compare.body} size="sub" />
+          <SectionHead id="pricing-compare" title={t.compare.title} body={t.compare.body} size="sub" className="self-start lg:sticky lg:top-28" />
           <div>
             <table className="w-full text-left text-[0.95rem]">
               <thead>
@@ -99,7 +99,7 @@ export default async function PricingPage({ params }: LocaleParams) {
 
       <Section tone="paper-2" labelledBy="pricing-faq">
         <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <SectionHead id="pricing-faq" title={t.faqTitle} size="sub" />
+          <SectionHead id="pricing-faq" title={t.faqTitle} size="sub" className="self-start lg:sticky lg:top-28" />
           <FaqList items={t.faq} />
         </div>
       </Section>

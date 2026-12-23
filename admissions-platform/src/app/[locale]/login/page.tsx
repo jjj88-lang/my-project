@@ -26,7 +26,7 @@ export default async function LoginPage({ params, searchParams }: Params) {
       footer={
         <p>
           {t.noAccount}{" "}
-          <Link href={href(locale, `/signup${invite && sp.invite ? `?invite=${encodeURIComponent(sp.invite)}` : ""}`)} className="font-medium text-lamp underline underline-offset-2">
+          <Link href={href(locale, `/signup${invite && sp.invite ? `?invite=${encodeURIComponent(sp.invite)}` : ""}`)} className="tap font-medium text-lamp underline underline-offset-2">
             {t.createAccount}
           </Link>
         </p>
@@ -42,7 +42,7 @@ export default async function LoginPage({ params, searchParams }: Params) {
           {t.loginSubmit}
         </Submit>
         <p className="text-center text-sm">
-          <Link href={href(locale, "/forgot-password")} className="text-muted underline underline-offset-2 hover:text-ink">
+          <Link href={href(locale, "/forgot-password")} className="tap text-muted underline underline-offset-2 hover:text-ink">
             {t.forgot}
           </Link>
         </p>

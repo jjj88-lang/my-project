@@ -177,10 +177,11 @@ export function PricingSection({ locale, dict }: P) {
           if (!pkg || !item) return null;
           const free = pkg.billing === "free";
           return (
-            <li key={slug} className="grid items-baseline gap-x-10 gap-y-2 border-b border-line py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(9rem,auto)]">
+            <li key={slug} className="group relative grid items-baseline gap-x-10 gap-y-2 border-b border-line py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(9rem,auto)]">
               <div>
                 <h3 className="text-xl font-[650] leading-snug sm:text-2xl">
-                  <Link href={`${href(locale, "/pricing")}#${slug}`} className="link-underline">
+                  {/* The link's hit area is stretched over the whole row, so a thumb does not have to find the words. */}
+                  <Link href={`${href(locale, "/pricing")}#${slug}`} className="link-underline after:absolute after:inset-0 after:content-['']">
                     {item.name}
                   </Link>
                 </h3>
@@ -238,7 +239,7 @@ export function WhySection({ locale, dict }: P) {
       <div className="container-x pb-20 pt-10 sm:pb-28">
         <ul className="border-t border-line">
           {reasons.map((r) => (
-            <li key={r.title} className="grid gap-x-12 gap-y-3 border-b border-line py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline">
+            <li key={r.title} className="grid gap-x-12 gap-y-3 border-b border-line py-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-baseline">
               <div>
                 <h3 className="display text-5xl">{r.title}</h3>
                 {r.meta ? <p className="num mt-1.5 text-sm font-semibold text-lamp">{r.meta}</p> : null}
@@ -427,7 +428,7 @@ export function DifferentSection({ dict }: P) {
       <SectionHead id="home-different" title={t.title} body={t.body} split />
       <table className="mt-14 w-full border-collapse border-t border-line text-left">
         <caption className="sr-only">{t.title}</caption>
-        <thead className="hidden md:table-header-group">
+        <thead className="hidden lg:table-header-group">
           <tr className="border-b border-line">
             <th scope="col" className="w-[22%] py-4 pr-8">
               <span className="sr-only">Topic</span>
@@ -442,16 +443,16 @@ export function DifferentSection({ dict }: P) {
         </thead>
         <tbody>
           {t.rows.map((r) => (
-            <tr key={r.topic} className="block border-b border-line py-6 md:table-row md:py-0">
-              <th scope="row" className="display block pb-3 align-top text-3xl md:table-cell md:py-7 md:pr-8">
+            <tr key={r.topic} className="block border-b border-line py-6 lg:table-row lg:py-0">
+              <th scope="row" className="display block pb-3 align-top text-3xl lg:table-cell lg:py-7 lg:pr-8">
                 {r.topic}
               </th>
-              <td className="block pb-3 align-top leading-relaxed text-muted md:table-cell md:py-7 md:pr-8">
-                <span className="eyebrow mb-1 block md:hidden">{t.colA}</span>
+              <td className="block pb-3 align-top leading-relaxed text-muted lg:table-cell lg:py-7 lg:pr-8">
+                <span className="eyebrow mb-1 block lg:hidden">{t.colA}</span>
                 {r.a}
               </td>
-              <td className="block align-top leading-relaxed text-ink md:table-cell md:py-7">
-                <span className="eyebrow mb-1 block text-lamp md:hidden">{t.colB}</span>
+              <td className="block align-top leading-relaxed text-ink lg:table-cell lg:py-7">
+                <span className="eyebrow mb-1 block text-lamp lg:hidden">{t.colB}</span>
                 {r.b}
               </td>
             </tr>

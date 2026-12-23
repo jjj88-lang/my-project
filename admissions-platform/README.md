@@ -58,7 +58,7 @@ Password for all of them: `trailmark-demo-2026`. These accounts are invented, ex
 npm run lint && npm run typecheck && npm test && npm run i18n:check && npm run build
 ```
 
-Browser tests, the accessibility audit and the keyboard checks run against a test server:
+Browser tests, the accessibility audit, the keyboard checks and the craft check run against a test server:
 
 ```bash
 npm run start:e2e
@@ -77,6 +77,12 @@ npm run a11y
 ```bash
 node scripts/keyboard-check.mjs
 ```
+
+```bash
+npm run craft
+```
+
+The craft check opens every public page in three languages at four widths and reports words or figures broken across lines, lopsided columns, tiny text and over-long lines.
 
 Results of the last full run are in [`docs/TESTING_REPORT.md`](docs/TESTING_REPORT.md).
 

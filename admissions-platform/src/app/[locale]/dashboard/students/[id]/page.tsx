@@ -21,8 +21,8 @@ export default async function StudentPage({ params }: { params: Promise<{ locale
   return (
     <>
       <p className="text-sm">
-        <Link href={href(locale, "/dashboard")} className="text-muted underline underline-offset-2 hover:text-ink">
-          ← {dict.app.dash.back}
+        <Link href={href(locale, "/dashboard")} className="tap text-muted underline underline-offset-2 hover:text-ink">
+          {dict.app.dash.back}
         </Link>
       </p>
       <h1 className="display mb-6 mt-2 text-4xl sm:text-5xl">{data.student.name}</h1>

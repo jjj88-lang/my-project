@@ -177,7 +177,7 @@ export function CollegeMap({
       <article aria-live="polite" className="flex flex-col">
         <div className="relative aspect-[16/10] overflow-hidden bg-card">
           {current.photo ? (
-            <Image key={current.photo.src} src={current.photo.src} alt={current.photo.alt} fill sizes="(min-width: 1024px) 420px, 100vw" className="still object-cover" style={{ objectPosition: current.photo.focus }} />
+            <Image key={current.photo.src} src={current.photo.src} alt={current.photo.alt} fill quality={60} sizes="(min-width: 1024px) 420px, 100vw" className="still object-cover" style={{ objectPosition: current.photo.focus }} />
           ) : null}
           <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
             {current.tags.map((t) => (
@@ -190,11 +190,11 @@ export function CollegeMap({
         <div key={current.slug} className="fade-up flex flex-1 flex-col pt-5">
           <h3 className="display text-4xl">{current.name}</h3>
           <p className="mt-1 text-muted">{current.place}</p>
-          <dl className="mt-5 grid grid-cols-2 gap-x-8 border-t border-line">
+          <dl className="mt-5 grid grid-cols-2 gap-x-5 border-t border-line sm:gap-x-8">
             {current.stats.map((s) => (
               <div key={s.label} className="border-b border-line py-3">
                 <dt className="text-xs text-muted">{s.label}</dt>
-                <dd className="display num mt-1.5 text-3xl">{s.value}</dd>
+                <dd className="display num mt-1.5 text-2xl sm:text-3xl">{s.value}</dd>
               </div>
             ))}
           </dl>

@@ -15,13 +15,14 @@ export function FounderPortrait({
   /** Kept for call sites; the frame no longer prints a "photo coming soon" line. */
   pendingLabel?: string;
   sizes?: string;
+  /** The first portrait on a page: loaded at once and ahead of the scripts. */
   preload?: boolean;
   className?: string;
 }) {
   return (
     <div className={`relative aspect-[4/5] overflow-hidden bg-card [container-type:inline-size] ${className}`}>
       {founder.photo ? (
-        <Image src={founder.photo} alt={founder.name} fill sizes={sizes} preload={preload} className="portrait object-cover" style={{ objectPosition: founder.photoPosition }} />
+        <Image src={founder.photo} alt={founder.name} fill sizes={sizes} loading={preload ? "eager" : "lazy"} fetchPriority={preload ? "high" : "auto"} className="portrait object-cover" style={{ objectPosition: founder.photoPosition }} />
       ) : (
         <div className="flex h-full w-full flex-col justify-end p-[7cqw]">
           <span className="sr-only">{founder.name}</span>

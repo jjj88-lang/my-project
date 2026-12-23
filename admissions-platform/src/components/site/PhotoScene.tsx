@@ -37,7 +37,7 @@ export function PhotoScene({
       {photo ? (
         <div className="scene__pic">
           {/* Decorative here: the line under the words names the place and the photographer in text. */}
-          <Image src={photo.file} alt="" fill sizes="(max-width: 899px) 70vw, 100vw" className="drift" style={{ objectPosition: photo.focus }} />
+          <Image src={photo.file} alt="" fill quality={60} sizes="(max-width: 899px) 70vw, 100vw" className="drift" style={{ objectPosition: photo.focus }} />
         </div>
       ) : null}
       <div className="container-x scene__words">

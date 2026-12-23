@@ -33,6 +33,12 @@ const nextConfig: NextConfig = {
   // Classic rendering model: marketing pages are prerendered per locale, dashboards render per request.
   // (Cache Components is intentionally off — see docs/DECISION_LOG.md.)
   poweredByHeader: false,
+  images: {
+    // AVIF first, WebP for browsers without it. The campus photographs are shown darkened and under type,
+    // so they are also served at a lower quality (60) than the portraits (75): about half the bytes, no visible loss.
+    formats: ["image/avif", "image/webp"],
+    qualities: [60, 75],
+  },
   serverExternalPackages: ["@electric-sql/pglite", "pg"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

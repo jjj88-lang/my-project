@@ -92,7 +92,7 @@ export function ScorePlanner({ t, rows, year }: { t: T; rows: SlimCollege[]; yea
                   {status === "below" && range && score !== null ? <span className="block text-muted">{t.toLower.replace("{n}", String(range.lo - score))}</span> : null}
                   {status === "within" && range && score !== null && range.hi > score ? <span className="block text-muted">{t.toUpper.replace("{n}", String(range.hi - score))}</span> : null}
                 </p>
-                <button type="button" aria-label={t.remove.replace("{name}", r.shortName)} onClick={() => setPicked((p) => p.filter((s) => s !== r.slug))} className="inline-flex size-9 items-center justify-center rounded-full border border-line text-muted hover:border-ink/50 hover:text-ink">
+                <button type="button" aria-label={t.remove.replace("{name}", r.shortName)} onClick={() => setPicked((p) => p.filter((s) => s !== r.slug))} className="press inline-flex size-9 items-center justify-center rounded-full border border-line text-muted hover:border-ink/50 hover:text-ink">
                   ×
                 </button>
               </li>

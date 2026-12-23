@@ -30,8 +30,8 @@ export default async function DataMethodologyPage({ params }: LocaleParams) {
       </PageHero>
       <Section labelledBy="dm-sources">
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
-          <SectionHead id="dm-sources" eyebrow={dict.site.common.sources} title={dict.colleges.detail.sourcesTitle} />
-          <div className="reveal space-y-8">
+          <SectionHead id="dm-sources" title={dict.colleges.detail.sourcesTitle} className="self-start lg:sticky lg:top-28" />
+          <div className="space-y-8">
             <ul className="space-y-5">
               {Object.values(dataset.sources).map((s) => (
                 <li key={s.url} className="border-t border-line pt-5">

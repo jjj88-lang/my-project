@@ -45,8 +45,8 @@ export default async function EssayPage({ params }: { params: Promise<{ locale: 
   return (
     <div className="mx-auto max-w-4xl">
       <p className="text-sm">
-        <Link href={href(locale, `${back}#essays`)} className="text-muted underline underline-offset-2 hover:text-ink">
-          ← {dict.app.dash.back}
+        <Link href={href(locale, `${back}#essays`)} className="tap text-muted underline underline-offset-2 hover:text-ink">
+          {dict.app.dash.back}
         </Link>
       </p>
       <h1 className="display mt-2 text-4xl sm:text-5xl">{essay.title}</h1>

@@ -18,6 +18,7 @@
     "i18n:check": "tsx scripts/i18n-check.ts",
     "import-colleges": "node scripts/import-colleges.mjs",
     "a11y": "node scripts/a11y.mjs",
+    "craft": "node scripts/craft-check.mjs",
     "build-map": "node scripts/build-map.mjs",
     "preview:file": "node scripts/preview/build-preview.mjs",
     "preview:test": "node scripts/preview/test-preview.mjs",

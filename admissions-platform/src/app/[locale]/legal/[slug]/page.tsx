@@ -64,16 +64,16 @@ export default async function LegalPage({ params }: Params) {
           </article>
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <h2 className="eyebrow text-muted">{t.page.other}</h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-2">
               {(Object.keys(t.docs) as Slug[]).filter((k) => k !== slug).map((k) => (
                 <li key={k}>
-                  <Link href={href(locale, `/legal/${k}`)} className="link-underline">
+                  <Link href={href(locale, `/legal/${k}`)} className="link-underline inline-block py-2">
                     {t.docs[k].title}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href={href(locale, "/legal/privacy-requests")} className="link-underline">
+                <Link href={href(locale, "/legal/privacy-requests")} className="link-underline inline-block py-2">
                   {dict.site.footer.dataRequests}
                 </Link>
               </li>

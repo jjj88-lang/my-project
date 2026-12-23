@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCta } from "@/components/site/FinalCta";
-import { Check, Eyebrow, Section, Tag, fmt } from "@/components/ui/primitives";
+import { Check, Out, Rise, Section, fmt } from "@/components/ui/primitives";
 import { brand } from "@/brand.config";
 import { en } from "@/content/en";
 import { href, locales } from "@/i18n/config";
@@ -41,36 +41,34 @@ export default async function ArticlePage({ params }: Params) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
-      <div className="relative overflow-hidden border-b border-line bg-paper-2">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 size-[34rem] rounded-full bg-sage blur-3xl" />
-        <div className="container-x relative pb-14 pt-10 sm:pb-18 sm:pt-14">
-          <Link href={href(locale, "/resources")} className="text-sm font-semibold text-muted hover:text-ink">
-            ← {t.page.all}
-          </Link>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Tag tone="pine">{t.page.categories[a.category]}</Tag>
-            <span className="num text-sm text-muted">{fmt(t.page.minutes, { n: a.minutes })}</span>
-          </div>
-          <h1 className="display mt-5 max-w-4xl text-[2.4rem] sm:text-6xl">{a.title}</h1>
-          <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted">{a.description}</p>
-          <p className="mt-7 text-sm font-semibold text-ink/80">{t.page.byline}</p>
-        </div>
+      {/* A page to read. The title is set like every other page's; the facts about the piece sit under it, not over it. */}
+      <div className="container-x pb-12 pt-10 sm:pb-16 sm:pt-14">
+        <Link href={href(locale, "/resources")} className="link-underline inline-block py-2.5 text-sm font-semibold">
+          {t.page.all}
+        </Link>
+        <h1 className="display t-section mt-6 max-w-[15em]">
+          <Rise text={a.title} />
+        </h1>
+        <p className="mt-7 max-w-[52ch] text-xl leading-relaxed text-ink/85">{a.description}</p>
+        <p className="mt-6 text-sm text-muted">
+          <span className="font-semibold text-lamp">{t.page.categories[a.category]}</span> · <span className="num">{fmt(t.page.minutes, { n: a.minutes })}</span> · {t.page.byline}
+        </p>
       </div>
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
-          <article className="prose-x max-w-[68ch]">
+        <div className="grid gap-x-20 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
+          <article className="order-2 max-w-[68ch] lg:order-none">
             {a.sections.map((s) => (
-              <section key={s.heading} className="mb-12">
-                <h2 className="display text-2xl sm:text-3xl">{s.heading}</h2>
+              <section key={s.heading} className="mb-14">
+                <h2 className="display text-3xl sm:text-4xl">{s.heading}</h2>
                 {s.paragraphs.map((p) => (
-                  <p key={p.slice(0, 32)} className="mt-5 text-lg leading-relaxed text-ink/85">
+                  <p key={p.slice(0, 32)} className="mt-5 text-lg leading-[1.7] text-ink/90">
                     {p}
                   </p>
                 ))}
                 {s.list ? (
-                  <ul className="mt-5 space-y-2.5 text-lg">
+                  <ul className="mt-6 border-t border-line text-lg">
                     {s.list.map((li) => (
-                      <li key={li} className="flex gap-3">
+                      <li key={li} className="flex gap-3 border-b border-line py-3">
                         <Check className="mt-1.5 text-lamp" />
                         {li}
                       </li>
@@ -79,46 +77,56 @@ export default async function ArticlePage({ params }: Params) {
                 ) : null}
               </section>
             ))}
-            <p className="border-t border-line pt-6 text-sm text-muted">
+            <p className="border-t border-line pt-6 text-sm leading-relaxed text-muted">
               {t.page.educational} {dict.site.common.noGuarantee}
             </p>
           </article>
-          <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-card border border-line bg-card p-7">
-              <Eyebrow className="text-lamp">{t.page.takeaways}</Eyebrow>
-              <ul className="mt-4 space-y-3">
+          {/* On a wide screen the two lists hold beside the piece while it is read. On a phone the wrapper steps aside
+              (display: contents), so the key points come before the piece and the sources after it. */}
+          <div className="contents lg:block lg:space-y-12 lg:self-start lg:sticky lg:top-28">
+            <div className="order-1 lg:order-none">
+              <h2 className="kicker">{t.page.takeaways}</h2>
+              <ul className="mt-3 border-t border-line">
                 {a.takeaways.map((k) => (
-                  <li key={k} className="border-t border-line pt-3 leading-relaxed first:border-0 first:pt-0">
+                  <li key={k} className="border-b border-line py-3.5 text-lg leading-snug">
                     {k}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-card border border-line bg-paper-2 p-7">
-              <Eyebrow className="text-lamp">{t.page.sources}</Eyebrow>
-              <ul className="mt-4 space-y-2.5">
+            <div className="order-3 lg:order-none">
+              <h2 className="kicker">{t.page.sources}</h2>
+              <ul className="mt-3 border-t border-line">
                 {a.sources.map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="link-underline">
-                      {s.label} ↗
+                  <li key={s.url} className="border-b border-line">
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-12 items-center justify-between gap-4 py-2.5 transition-colors duration-200 hover:text-lamp">
+                      <span>{s.label}</span>
+                      <Out className="text-lamp" />
                     </a>
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-xs leading-relaxed text-muted">{t.page.sourcesNote}</p>
+              <p className="mt-4 max-w-[52ch] text-xs leading-relaxed text-muted">{t.page.sourcesNote}</p>
             </div>
-          </aside>
+          </div>
         </div>
       </Section>
-      <Section tone="paper-2">
-        <h2 className="display text-4xl">{t.page.more}</h2>
-        <ul className="mt-8 grid gap-6 md:grid-cols-3">
+      {/* More to read, as lines, the way the contents page lists them. */}
+      <Section tone="paper-2" labelledBy="more-guides">
+        <h2 id="more-guides" className="display text-5xl">
+          {t.page.more}
+        </h2>
+        <ul className="mt-10 border-t border-line">
           {more.map((m) => (
-            <li key={m.slug}>
-              <Link href={href(locale, `/resources/${m.slug}`)} className="block h-full rounded-card border border-line bg-card p-6 transition-colors hover:bg-paper">
-                <Tag>{t.page.categories[m.category]}</Tag>
-                <h3 className="mt-4 text-xl font-medium">{m.title}</h3>
-                <p className="mt-2 text-muted">{m.description}</p>
+            <li key={m.slug} className="border-b border-line">
+              <Link href={href(locale, `/resources/${m.slug}`)} className="group grid gap-x-12 gap-y-2 py-6 sm:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] sm:items-baseline">
+                <h3 className="display text-3xl transition-colors duration-200 group-hover:text-lamp lg:text-4xl">{m.title}</h3>
+                <div>
+                  <p className="max-w-[52ch] leading-relaxed text-muted">{m.description}</p>
+                  <p className="mt-2 text-sm font-semibold text-lamp">
+                    {t.page.categories[m.category]} · <span className="num">{fmt(t.page.minutes, { n: m.minutes })}</span>
+                  </p>
+                </div>
               </Link>
             </li>
           ))}

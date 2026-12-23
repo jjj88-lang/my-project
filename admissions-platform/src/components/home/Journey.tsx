@@ -44,7 +44,7 @@ export function Journey({ stages, oursLabel, cta, ctaHref }: { stages: readonly 
             aria-controls={`${id}-panel`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`display -mt-px min-h-14 border-t-2 pr-2 pt-3 text-left text-xl transition-colors duration-200 sm:text-3xl ${i === active ? "border-lamp text-ink" : "border-transparent text-ink/50 hover:text-ink"}`}
+            className={`display press -mt-px min-h-14 border-t-2 pr-2 pt-3 text-left text-xl sm:text-3xl ${i === active ? "border-lamp text-ink" : "border-transparent text-ink/50 hover:text-ink"}`}
           >
             {s.label}
           </button>

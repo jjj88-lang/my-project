@@ -75,6 +75,15 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
+/** The mark for a link that leaves the site. Drawn, never typed as a "↗" character. */
+export function Out({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 12 12" className={`size-3 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 8.5l5-5M4.5 3.5h4v4" />
+    </svg>
+  );
+}
+
 export function Check({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

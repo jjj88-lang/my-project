@@ -9,15 +9,17 @@ import "./close.css";
 /**
  * Closing call to action, used at the foot of most pages: the complimentary first session, over a held
  * photograph. The founders' phone numbers and email addresses are in the footer, directly below it on every page.
+ * `photo` is a college or photograph slug for a page that has its own picture (a college profile); every other page
+ * uses the standing one.
  */
-export function FinalCta({ locale, dict, title, body }: { locale: Locale; dict: Dictionary; title?: string; body?: string }) {
+export function FinalCta({ locale, dict, title, body, photo: slug }: { locale: Locale; dict: Dictionary; title?: string; body?: string; photo?: string }) {
   const t = dict.home.final;
-  const photo = photoBySlug("cornell-3") ?? photoFor("cornell");
+  const photo = (slug ? photoFor(slug) : undefined) ?? photoBySlug("cornell-3") ?? photoFor("cornell");
   return (
     <section className="site-close" aria-labelledby="site-close-title">
       {photo ? (
         <div className="site-close__pic">
-          <Image src={photo.file} alt="" fill sizes="(max-width: 899px) 70vw, 100vw" className="drift" style={{ objectPosition: photo.focus }} />
+          <Image src={photo.file} alt="" fill quality={60} sizes="(max-width: 899px) 70vw, 100vw" className="drift" style={{ objectPosition: photo.focus }} />
         </div>
       ) : null}
       <div className="site-close__words">

@@ -82,7 +82,7 @@ export default async function ComparePage({ params, searchParams }: Params) {
               </select>
             </label>
           ))}
-          <button type="submit" className="min-h-11 rounded-card bg-ink px-6 font-medium text-paper hover:bg-lamp">
+          <button type="submit" className="press min-h-11 rounded-card border border-ink bg-ink px-6 font-[650] text-paper hover:border-lamp hover:bg-lamp">
             {t.update}
           </button>
         </form>
@@ -139,7 +139,7 @@ export default async function ComparePage({ params, searchParams }: Params) {
         </p>
         <div className="mt-8">
           <ButtonLink href={href(locale, "/colleges")} variant="ghost">
-            ← {d.back}
+            {d.back}
           </ButtonLink>
         </div>
       </Section>

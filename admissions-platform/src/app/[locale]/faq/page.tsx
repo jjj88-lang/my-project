@@ -24,7 +24,7 @@ export default async function FaqPage({ params }: LocaleParams) {
         <div className="space-y-20">
           {t.groups.map((g) => (
             <div key={g.title} className="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-              <h2 className="display text-5xl">{g.title}</h2>
+              <h2 className="display self-start text-5xl lg:sticky lg:top-28">{g.title}</h2>
               <FaqList items={g.items} />
             </div>
           ))}

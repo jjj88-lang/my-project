@@ -36,7 +36,7 @@ export default async function DashboardLayout({ children, params }: { children: 
             ))}
             <form action={signOut}>
               <input type="hidden" name="locale" value={locale} />
-              <button className="inline-flex min-h-10 items-center rounded-card border border-line px-3.5 font-medium text-muted hover:border-ink hover:text-ink">{dict.app.auth.signOut}</button>
+              <button className="press inline-flex min-h-10 items-center rounded-card border border-line px-3.5 font-medium text-muted hover:border-ink hover:text-ink">{dict.app.auth.signOut}</button>
             </form>
           </nav>
         </div>

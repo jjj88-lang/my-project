@@ -67,7 +67,7 @@ async function StudentCards({ ids, locale, dict, empty }: { ids: string[]; local
                 <span className="block font-medium">{s.name}</span>
                 <span className="num mt-0.5 block text-xs text-muted">{mine.length ? fmt(t.tasks.progress, { done: mine.filter((x) => x.status === "done").length, total: mine.length }) : t.tasks.title}</span>
               </span>
-              <span className="text-sm font-medium text-lamp">{t.open} →</span>
+              <span className="text-sm font-medium text-lamp">{t.open}</span>
             </Link>
           </li>
         );

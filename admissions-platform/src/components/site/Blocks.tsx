@@ -29,7 +29,7 @@ export function Blocks({ blocks }: { blocks: readonly Block[] }) {
           return (
             <Section key={key} tone={tone} labelledBy={headId}>
               <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                <SectionHead id={headId} title={b.title} size="sub" />
+                <SectionHead id={headId} title={b.title} size="sub" className="self-start lg:sticky lg:top-28" />
                 <div className="max-w-[60ch] space-y-5 text-lg leading-relaxed text-ink/85">
                   {b.paragraphs.map((p) => (
                     <p key={p.slice(0, 40)}>{p}</p>
@@ -45,7 +45,7 @@ export function Blocks({ blocks }: { blocks: readonly Block[] }) {
             <Section key={key} tone={tone} labelledBy={headId}>
               <FaqJsonLd items={b.items} />
               <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-                <SectionHead id={headId} title={b.title} size="sub" />
+                <SectionHead id={headId} title={b.title} size="sub" className="self-start lg:sticky lg:top-28" />
                 <FaqList items={b.items} />
               </div>
             </Section>

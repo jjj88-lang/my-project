@@ -55,7 +55,7 @@ export default async function FounderPage({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(person)} />
       {/* Set like one beat of the homepage scene, at full size: score, name, portrait, and the place along the bottom. */}
       <div className="container-x -mt-[var(--bar)] pb-12 pt-[calc(var(--bar)+2.5rem)] sm:pb-16 sm:pt-[calc(var(--bar)+4rem)]">
-        <Link href={href(locale, "/founders")} className="link-underline inline-block py-2 text-sm font-semibold">
+        <Link href={href(locale, "/founders")} className="link-underline inline-block py-2.5 text-sm font-semibold">
           {t.allFounders}
         </Link>
         <div className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-end">

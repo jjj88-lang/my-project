@@ -1,6 +1,6 @@
 # Testing report
 
-Last run: 2026-12-23, on the committed code (after the second round on the "Blue Hour" design described under "Manual review"), in a Linux container with Chromium.
+Last run: 2026-12-23, on the committed code (after the third round on the "Blue Hour" design described under "Manual review"), in a Linux container with Chromium.
 
 ## Summary
 
@@ -12,8 +12,9 @@ Last run: 2026-12-23, on the committed code (after the second round on the "Blue
 | Translation structure | Pass | `npm run i18n:check` |
 | Production build | Pass | `npm run build` |
 | Browser tests | **31 of 31 pass** | `npm run e2e` |
-| Automated accessibility audit | 0 failures on 34 page types, at 1280 and 390 pixels wide; 0 failures on the dashboard and account page of every signed-in role at both widths; 0 failures on the four design-study pages at both widths | `npm run a11y`; `node scripts/a11y.mjs http://localhost:3100 /directions /directions/cinematic /directions/editorial /directions/bold` |
+| Automated accessibility audit | 0 failures on 35 page types, at 1280 and 390 pixels wide; 0 failures on the dashboard and account page of every signed-in role at both widths; 0 failures on the four design-study pages at both widths | `npm run a11y`; `node scripts/a11y.mjs http://localhost:3100 /directions /directions/cinematic /directions/editorial /directions/bold` |
 | Keyboard, reduced-motion and no-JavaScript checks | 9 of 9 pass | `node scripts/keyboard-check.mjs` |
+| Craft check | 420 page views (35 pages, three languages, at 320, 390, 768 and 1440 pixels): 0 broken words or figures, 0 lopsided columns, 0 tiny text, 0 over-long lines, 0 console errors | `npm run craft` |
 | One-file offline preview | 124 of 124 checks pass, opened from disk at 1440, 700 and 390 pixels and inside a sandboxed frame; no network requests, no console errors | `npm run preview:test` |
 | Sideways overflow sweep | 0 of 264 page views (22 pages, three languages, at 320, 390, 768 and 1440 pixels) | a script kept outside the repository |
 | Dependency audit | 0 known vulnerabilities | `npm audit --omit=dev` |
@@ -82,6 +83,26 @@ Booking, rescheduling and cancelling a consultation; a taken time disappears for
   - *Phone speed* (same slowed profile as the table below): English homepage 2.8 s and 536 KB on first load, Korean 3.0 s and 586 KB, Chinese 2.9 s and 662 KB, services 2.3 s, pricing 1.1 s, founder profile 1.0 s, college profile 2.0 s; layout shift 0.02 or less everywhere. Scrolling the whole English homepage now transfers 1,221 KB against 1,054 KB before, because of the two wide shots, which load only when reached.
   - *Detector:* Impeccable reports nothing in `src/app` and `src/components`.
   - *Not done:* Firefox, Safari and real phones (the answers that open downward and the scroll-linked effects were seen in Chromium only); a screen-reader pass; a fluent reader's view.
+- **Third round: measured (23 December 2026).** A script was written to measure what reading screenshots at two widths misses, and is now `npm run craft` (`docs/DECISION_LOG.md`, entries 62 to 68).
+  - *First run, on the round-two site* (408 page views): 16 words or figures broken across lines in headlines and 4 lopsided two-column layouts. Examples: "ACCOUNTABLE", "EXTRACURRICULAR" and three words of the comparison table split at 768 pixels; the SAT range "1500–1570" on two lines in the map card at 390; "10,665" split at 320 on college profiles; a Korean phrase split in the comparison table. 90 small tap targets, the smallest 18 pixels tall (sign-in and password links, back links, licence and source links).
+  - *After the fixes:* as in the summary table. The 42 tap targets it still lists are explained in `docs/KNOWN_ISSUES.md`.
+  - *Found on the way:* the list of tuition figures on a public university's profile was invalid markup (a wrapper inside the list), which the standard audit had never met because it only opened a private university. Fixed, and `/en/colleges/ucla` is now in the audit (35 pages). One of this round's own changes pushed a phrase off the side of the readiness tool at phone widths; the overflow sweep caught it before it was committed.
+  - *Pages read at full size for the first time and reworked:* the guide article and the contact page. Booking, FAQ, how-it-works, checkout and sign-in were read and left as they were apart from the sweep's fixes.
+  - *Phone speed* (same slowed profile as before; each page loaded twice and the second run taken, so images were already encoded): see the table below. The opening photograph on the homepage went from 92 KB at low priority to 26 KB at high priority.
+  - *Image quality:* the homepage opening was captured at double density and compared at native resolution before and after the change of format and quality: no banding in the sky and no loss of detail that can be seen under the darkening.
+  - *Not done:* Firefox, Safari and real phones; a screen-reader pass; a fluent reader's view.
+
+  | Page (phone, slowed) | Largest paint, round two | Largest paint, now | First load, round two | First load, now |
+  | --- | --- | --- | --- | --- |
+  | Homepage, English | 2.8 s | 1.6 s | 536 KB | 459 KB |
+  | Homepage, Korean | 3.0 s | 2.0 s | 586 KB | 509 KB |
+  | Homepage, Chinese | 2.9 s | 2.1 s | 662 KB | 585 KB |
+  | Services | 2.3 s | 1.1 s | 441 KB | 376 KB |
+  | College profile | 2.0 s | 1.1 s | 440 KB | 391 KB |
+  | Pricing | 1.1 s | 1.1 s | 340 KB | 340 KB |
+  | Founder profile | 1.0 s | 1.0 s | 365 KB | 359 KB |
+
+  Scrolling the whole English homepage transfers 873 KB, against 1,221 KB in round two.
 - **Chinese and Korean typography:** headline wrapping and font weight were corrected after review (no mid-word breaks in Chinese; smaller headline sizes for both).
 - **Performance:** current figures are in the table above. No third-party requests. Lighthouse was not run; do it on the deployed site.
 - **Final screenshot pass:** found that the language links on a "not found" page under colleges, services, guides, founders or legal pages triggered a background redirect loop (the visitor saw nothing wrong; the browser logged errors). The language links are now ordinary links, and a browser test covers it.
@@ -127,6 +148,10 @@ npm run a11y
 
 ```bash
 node scripts/keyboard-check.mjs
+```
+
+```bash
+npm run craft
 ```
 
 The offline preview has its own build and test; see "One-file offline preview" in `README.md`.

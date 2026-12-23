@@ -67,7 +67,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <footer className="border-t border-line bg-paper text-ink">
       <div className="container-x pb-10 pt-16 sm:pt-24">
-        <section aria-labelledby="footer-contact">
+        <section aria-labelledby="footer-contact" className="footer-contacts">
           <div className="grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
             <h2 id="footer-contact" className="display text-5xl sm:text-6xl">
               {c.title}

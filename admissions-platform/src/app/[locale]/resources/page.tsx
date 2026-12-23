@@ -34,7 +34,7 @@ export default async function ResourcesPage({ params }: LocaleParams) {
           {rest.map((a) => (
             <li key={a.slug} className="border-b border-line">
               <Link href={href(locale, `/resources/${a.slug}`)} className="group grid gap-x-12 gap-y-2 py-6 sm:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] sm:items-baseline">
-                <h2 className="display text-4xl transition-colors duration-200 group-hover:text-lamp">{a.title}</h2>
+                <h2 className="display text-3xl transition-colors duration-200 group-hover:text-lamp lg:text-4xl">{a.title}</h2>
                 <div>
                   <p className="max-w-[52ch] leading-relaxed text-muted">{a.description}</p>
                   <p className="mt-2 text-sm font-semibold text-lamp">

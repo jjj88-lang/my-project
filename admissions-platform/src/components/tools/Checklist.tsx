@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { Dictionary } from "@/content/en";
 import { useLocalStore } from "@/lib/local-store";
+import { Out } from "@/components/ui/primitives";
 
 type T = Dictionary["tools"]["checklist"];
 interface Entry {
@@ -59,7 +60,7 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
           </label>
           <div className="mt-2 flex gap-2">
             <input id="custom-college" value={custom} onChange={(e) => setCustom(e.target.value)} maxLength={80} className={`${field} min-w-0 flex-1`} />
-            <button type="submit" className="min-h-11 rounded-card bg-ink px-5 text-sm font-medium text-paper hover:bg-lamp">
+            <button type="submit" className="press min-h-11 rounded-card border border-ink bg-ink px-5 text-sm font-[650] text-paper hover:border-lamp hover:bg-lamp">
               {t.add}
             </button>
           </div>
@@ -77,7 +78,7 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
                   <h2 className="text-xl font-medium">{e.name}</h2>
                   <p className="num mt-1 text-xs text-muted">{t.progress.replace("{done}", String(e.done.length)).replace("{total}", String(keys.length))}</p>
                 </div>
-                <button type="button" aria-label={t.remove.replace("{name}", e.name)} onClick={() => setEntries((prev) => prev.filter((x) => x.id !== e.id))} className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line text-muted hover:border-ink/50 hover:text-ink">
+                <button type="button" aria-label={t.remove.replace("{name}", e.name)} onClick={() => setEntries((prev) => prev.filter((x) => x.id !== e.id))} className="press inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line text-muted hover:border-ink/50 hover:text-ink">
                   ×
                 </button>
               </div>
@@ -89,8 +90,8 @@ export function Checklist({ t, options }: { t: T; options: { slug: string; name:
                 <input type="date" value={e.deadline} onChange={(ev) => patch(e.id, { deadline: ev.target.value })} className="mt-1 block h-10 w-full rounded-card border border-line bg-paper px-3" />
               </label>
               {e.url ? (
-                <a href={e.url} target="_blank" rel="noopener noreferrer" className="link-underline mt-2 inline-block text-sm font-medium text-lamp">
-                  {t.officialSite} ↗
+                <a href={e.url} target="_blank" rel="noopener noreferrer" className="link-underline mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-lamp">
+                  {t.officialSite} <Out />
                 </a>
               ) : null}
               <ul className="mt-4 space-y-2.5">

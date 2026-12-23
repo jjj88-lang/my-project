@@ -26,7 +26,7 @@ Trailmark Admissions: a trilingual admissions-mentoring site and platform for th
 npm run lint && npm run typecheck && npm test && npm run i18n:check && npm run build
 ```
 
-Browser checks need the test server (`npm run start:e2e`, port 3100, in-memory database, demo accounts, rate limits off), then `npm run e2e`, `npm run a11y`, `node scripts/keyboard-check.mjs`.
+Browser checks need the test server (`npm run start:e2e`, port 3100, in-memory database, demo accounts, rate limits off), then `npm run e2e`, `npm run a11y`, `node scripts/keyboard-check.mjs`, `npm run craft`.
 
 In Claude Code cloud sessions: set `PLAYWRIGHT_CHROMIUM=/opt/pw-browsers/chromium`, pass `--trace off` to Playwright, stop the server with `pkill -f next-server`, and rebuild with `rm -rf .next && npx next build` after any source change before running browser checks. The browser suite reuses a running server, so tests must create unique data on each run.
 
@@ -39,6 +39,7 @@ In Claude Code cloud sessions: set `PLAYWRIGHT_CHROMIUM=/opt/pw-browsers/chromiu
 - The look is "Blue Hour" (`docs/BRAND_GUIDELINES.md`). Design tokens are in `src/app/globals.css`: a night ground (`paper`, `paper-2`, `card`), bone text (`ink`, `muted`) and one lamp accent (`lamp`). The page's one solid button is a plate of bone (`variant="accent"` for booking the complimentary first session, `primary` for a form's submit); everything else is `ghost`. Text on a bone plate is `paper`; mark that block `on-light` so focus rings show.
 - The rules that are easy to break: corners are cut (`rounded-card` is 2px, photographs take none) and nothing is a pill; lists are rows under hairlines, not grids of cards; no label above a headline (`.kicker` names a list, it is not an eyebrow); buttons carry no arrows; headlines use `.display` with `.t-title`, `.t-section`, `.t-figure` or a size step; anything pressable uses `buttonClass()`, `chipClass()` or `.press`; campus photographs take `.still` and a credit line from `photoCredit()`; running text stays near `max-w-[52ch]`.
 - A page must not open every scene with `SectionHead split`. The other openings are `PhotoScene` (`src/components/site/PhotoScene.tsx`: a section title over a held photograph, full width, at most two on a page), a figure set screen-large (`.scene__num`), a side title that holds (`lg:sticky`), and the sheet of bone. The class `bone` turns every colour token over inside a block and is used for the price list only (homepage and pricing page). Inside it write colours as tokens, never as hex, or they will not turn over.
+- A figure set as a headline (`display num`) does not wrap; a phrase that happens to carry both classes needs `whitespace-normal`. A text link or text button on its own line takes `.tap`. External links use `<Out />`, never a typed arrow. A page's opening photograph is `loading="eager" fetchPriority="high"`; campus photographs are `quality={60}`.
 - Motion is CSS only and the still page is the default: load animations sit inside `prefers-reduced-motion: no-preference`, scroll-driven ones also inside `@supports (animation-timeline: view())`. Write the animation name in every `animation:` shorthand (the CSS pipeline turns a nameless one into `none`) and set `animation-timeline` after it.
 - Korean and Chinese headlines use display faces cut down to the characters the site uses. After changing Korean or Chinese headlines, run `npm run build-fonts` against a running site and commit `public/fonts/` (`docs/LOCALIZATION.md`).
 - Design review tools (Taste Skill, emil-design-eng, Impeccable, Playwright CLI) are in the repository's `.claude/skills/`, and `PRODUCT.md` here is the brief Impeccable reads. They advise; the brand guidelines decide.
@@ -61,4 +62,4 @@ In Claude Code cloud sessions: set `PLAYWRIGHT_CHROMIUM=/opt/pw-browsers/chromiu
 
 ## Before you say something is done
 
-Run the full check line above, rebuild, run the browser tests and the accessibility audit, and look at the page at 390 and 1440 pixels in all three languages. Update `docs/TESTING_REPORT.md`, `docs/KNOWN_ISSUES.md` and `docs/DECISION_LOG.md` when the facts in them change.
+Run the full check line above, rebuild, run the browser tests, the accessibility audit and the craft check (`npm run craft`: broken words, split figures and lopsided columns at four widths in three languages, which a look at two widths misses), and look at the page at 390 and 1440 pixels in all three languages. Update `docs/TESTING_REPORT.md`, `docs/KNOWN_ISSUES.md` and `docs/DECISION_LOG.md` when the facts in them change.

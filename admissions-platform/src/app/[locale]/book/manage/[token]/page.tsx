@@ -87,7 +87,7 @@ export default async function ManageBookingPage({ params, searchParams }: Params
                 <form action={cancelBookingAction} className="mt-5">
                   <input type="hidden" name="token" value={token} />
                   <input type="hidden" name="locale" value={locale} />
-                  <button type="submit" className="inline-flex min-h-11 items-center rounded-card border border-lamp px-5 font-medium text-lamp hover:bg-ink/[0.07]">
+                  <button type="submit" className="press inline-flex min-h-11 items-center rounded-card border border-lamp px-5 font-[650] text-lamp hover:bg-ink/[0.07]">
                     {t.cancelConfirm}
                   </button>
                 </form>

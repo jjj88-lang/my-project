@@ -21,7 +21,7 @@ export function Timeline({ t, grades, print }: { t: T["timeline"]; grades: T["gr
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => window.print()} className="min-h-10 rounded-card border border-line bg-card px-5 text-sm font-medium hover:border-ink/50">
+        <button type="button" onClick={() => window.print()} className="press min-h-10 rounded-card border border-line bg-card px-5 text-sm font-medium hover:border-ink/50">
           {print}
         </button>
       </div>

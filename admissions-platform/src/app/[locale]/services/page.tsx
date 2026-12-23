@@ -48,7 +48,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
                   return (
                     <li key={slug} className="border-b border-line">
                       <Link href={href(locale, `/services/${slug}`)} className="group grid gap-x-12 gap-y-1.5 py-5 sm:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] sm:items-baseline sm:py-6">
-                        <h3 className="display text-4xl transition-colors duration-200 group-hover:text-lamp sm:text-5xl">{s.name}</h3>
+                        <h3 className="display text-4xl transition-colors duration-200 group-hover:text-lamp xl:text-5xl">{s.name}</h3>
                         <p className="max-w-[44ch] leading-relaxed text-muted transition-colors duration-200 group-hover:text-ink/90">{s.tagline}</p>
                       </Link>
                     </li>

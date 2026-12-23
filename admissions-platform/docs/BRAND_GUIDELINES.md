@@ -128,6 +128,9 @@ Rules:
 - Scenes are separated by a hairline and change scale: a title card, a ledger, a tool, a photograph.
 - **A page must not open every scene the same way.** A title on the left with a paragraph low on the right (`SectionHead split`) is the plain opening; ten of them in a row read as one template. The others: a **wide shot** (`PhotoScene`: the scene's title over a held campus photograph, full width; at most two on a page besides the opening and the close), the **sheet of bone**, a **figure set as large as the screen** (`.scene__num`, for one sourced number), and a **title in a side column that holds** while its list scrolls beside it (`lg:sticky`).
 - **A group's name and the items in it are never the same size.** Where the items are the large lines (the services index), the group is named by a small lamp label that holds beside its list.
+- **A figure never breaks, and a word never breaks inside itself.** A price, a score or a range is one thing (`.display.num` holds it on one line). If a headline word does not fit its column at some width, change the column or the size at that width; do not let the browser split the word. `npm run craft` finds both.
+- **Something a thumb must hit is at least 40 pixels tall** unless it is a link inside a sentence. A text link on its own line takes `.tap`; a row that is a link is tappable across its width.
+- **No typed arrows.** A link that leaves the site carries the drawn mark (`Out`); a back link is just its words.
 - Every page ends with the closing scene (`FinalCta`) and then the footer, which opens with the three founders' names, phone numbers and email addresses.
 - The bar across the top is clear over the first screen and takes a ground once the page moves. It carries the booking link at every width, and the language switcher from 768px.
 

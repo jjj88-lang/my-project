@@ -65,9 +65,9 @@ function Bars({ rows, max, format }: { rows: { label: string; value: number | nu
   );
 }
 
-function Fact({ label, value, note, np }: { label: string; value: string | null; note?: string; np: string }) {
+function Fact({ label, value, note, np, wide = false }: { label: string; value: string | null; note?: string; np: string; wide?: boolean }) {
   return (
-    <div className="border-t border-line py-4">
+    <div className={`border-t border-line py-4 ${wide ? "col-span-2" : ""}`}>
       <dt className="text-sm text-muted">{label}</dt>
       <dd className={value ? "display num mt-2 text-3xl sm:text-4xl" : "mt-1 text-muted"}>{value ?? np}</dd>
       {note ? <dd className="mt-1 text-xs leading-relaxed text-muted">{note}</dd> : null}
@@ -125,13 +125,13 @@ export default async function CollegePage({ params }: Params) {
         {photo ? (
           <>
             <div className="absolute inset-0 -z-20">
-              <Image src={photo.file} alt="" fill preload sizes="(max-width: 899px) 70vw, 100vw" className="still settle object-cover" style={{ objectPosition: photo.focus }} />
+              <Image src={photo.file} alt="" fill quality={60} loading="eager" fetchPriority="high" sizes="(max-width: 899px) 70vw, 100vw" className="still settle object-cover" style={{ objectPosition: photo.focus }} />
             </div>
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(9_12_17/0.62)_0%,rgb(9_12_17/0)_26%),linear-gradient(180deg,rgb(9_12_17/0)_22%,rgb(9_12_17/0.8)_68%,#090c11_100%),linear-gradient(rgb(13_27_56/0.32),rgb(13_27_56/0.32))]" />
           </>
         ) : null}
         <div className={`container-x pb-10 ${photo ? "pt-[calc(var(--bar)+7rem)]" : "pt-[calc(var(--bar)+3rem)]"}`}>
-          <Link href={href(locale, "/colleges")} className="link-underline inline-block py-2 text-sm font-semibold">
+          <Link href={href(locale, "/colleges")} className="link-underline inline-block py-2.5 text-sm font-semibold">
             {d.back}
           </Link>
           <h1 className="display t-title mt-4 max-w-[12em]">
@@ -183,7 +183,7 @@ export default async function CollegePage({ params }: Params) {
               title={d.admissionsTitle}
               body={a.applied && a.admitted ? fmt(d.admissionsBody, { year: admYear, name: c.shortName, applied: fmtInt(a.applied) ?? "", admitted: fmtInt(a.admitted) ?? "" }) : undefined}
             />
-            <div className="reveal mt-10">
+            <div className="mt-10">
               <Bars
                 max={a.applied ?? 1}
                 format={(v) => v.toLocaleString("en-US")}
@@ -199,7 +199,7 @@ export default async function CollegePage({ params }: Params) {
               </dl>
             </div>
           </div>
-          <div className="reveal space-y-8">
+          <div className="space-y-8">
             <div className="rounded-card border border-line bg-card p-6 sm:p-8">
               <h3 className="text-xl font-[650]">{d.scoresTitle}</h3>
               <p className="mt-1 text-sm text-muted">{d.scoresBody}</p>
@@ -231,20 +231,22 @@ export default async function CollegePage({ params }: Params) {
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
           <div>
             <SectionHead id="c-cost" size="sub" title={d.costTitle} body={d.costBody} />
-            <dl className="reveal mt-8">
+            {/* The list is the grid: a public university's two tuitions sit side by side as two groups of the same list.
+                (A wrapper around them inside the <dl> is not valid, and a screen reader loses the pairs.) */}
+            <dl className="mt-8 grid grid-cols-2 gap-x-8">
               {samePrice ? (
-                <Fact label={d.tuition} value={fmtUsd(c.cost.tuitionOutOfState)} np={np} />
+                <Fact wide label={d.tuition} value={fmtUsd(c.cost.tuitionOutOfState)} np={np} />
               ) : (
-                <div className="grid grid-cols-2 gap-x-8">
+                <>
                   <Fact label={d.tuitionIn} value={fmtUsd(c.cost.tuitionInState)} np={np} />
                   <Fact label={d.tuitionOut} value={fmtUsd(c.cost.tuitionOutOfState)} np={np} />
-                </div>
+                </>
               )}
-              <Fact label={d.coa} value={fmtUsd(c.cost.costOfAttendance)} note={`${d.coaNote} ${dataLabels.costAcademicYear ?? ""}`} np={np} />
-              <Fact label={d.net} value={fmtUsd(c.cost.avgNetPrice)} note={`${d.netNote}${c.control === "public" ? ` ${d.netPublicNote}` : ""}`} np={np} />
+              <Fact wide label={d.coa} value={fmtUsd(c.cost.costOfAttendance)} note={`${d.coaNote} ${dataLabels.costAcademicYear ?? ""}`} np={np} />
+              <Fact wide label={d.net} value={fmtUsd(c.cost.avgNetPrice)} note={`${d.netNote}${c.control === "public" ? ` ${d.netPublicNote}` : ""}`} np={np} />
             </dl>
           </div>
-          <div className="reveal">
+          <div>
             <div className="rounded-card border border-line bg-card p-6 sm:p-8">
               <h3 className="text-xl font-[650]">{d.byIncomeTitle}</h3>
               <p className="mt-1 text-sm text-muted">{d.byIncomeBody}</p>
@@ -269,13 +271,13 @@ export default async function CollegePage({ params }: Params) {
         <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
           <div>
             <SectionHead id="c-out" size="sub" title={d.outcomesTitle} />
-            <dl className="reveal mt-8">
+            <dl className="mt-8">
               <Fact label={d.grad} value={fmtPct(c.outcomes.gradRate, 0)} note={d.gradNote} np={np} />
               <Fact label={d.retention} value={fmtPct(c.enrollment.retentionRate, 0)} np={np} />
               <Fact label={d.earnings} value={fmtUsd(c.outcomes.medianEarnings10yr)} note={d.earningsNote} np={np} />
             </dl>
           </div>
-          <div className="reveal">
+          <div>
             <p className="kicker">{d.sizeTitle}</p>
             <dl className="mt-4 grid grid-cols-3 gap-x-4 sm:gap-x-6">
               <Fact label={d.undergrads} value={fmtInt(c.enrollment.undergraduate)} np={np} />
@@ -308,7 +310,8 @@ export default async function CollegePage({ params }: Params) {
           <p className="mt-3 max-w-[72ch] text-xs leading-relaxed text-muted">{dict.site.common.independent}</p>
         </div>
       </Section>
-      <FinalCta locale={locale} dict={dict} title={fmt(d.ctaTitle, { name: c.shortName })} body={d.ctaBody} />
+      {/* "Is this college on your list?" is asked over that college, not over another one. */}
+      <FinalCta locale={locale} dict={dict} title={fmt(d.ctaTitle, { name: c.shortName })} body={d.ctaBody} photo={c.slug} />
     </>
   );
 }

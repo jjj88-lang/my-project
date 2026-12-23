@@ -55,7 +55,7 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-card border border-line bg-card p-6 text-ink sm:p-8">
           <p className="eyebrow text-muted">{grades[grade]}</p>
-          <p className="display num mt-3 text-6xl text-lamp" aria-live="polite">
+          <p className="display num mt-3 whitespace-normal text-6xl text-lamp" aria-live="polite">
             {t.progress.replace("{done}", String(count)).replace("{total}", String(total))}
           </p>
           <ul className="mt-6 space-y-3">
@@ -100,7 +100,7 @@ export function Readiness({ t, grades, gradeLabel, reset, privacy }: { t: T["rea
         <p className="mt-5 text-xs leading-relaxed text-muted">{t.disclaimer}</p>
         <p className="mt-2 text-xs leading-relaxed text-muted">
           {privacy}{" "}
-          <button type="button" onClick={() => setDone([])} className="underline underline-offset-2 hover:text-ink">
+          <button type="button" onClick={() => setDone([])} className="tap underline underline-offset-2 hover:text-ink">
             {reset}
           </button>
         </p>

@@ -15,7 +15,7 @@ export default async function ForgotPasswordPage({ params }: LocaleParams) {
       title={t.forgotTitle}
       body={t.forgotBody}
       footer={
-        <Link href={href(locale, "/login")} className="underline underline-offset-2">
+        <Link href={href(locale, "/login")} className="tap underline underline-offset-2">
           {t.loginSubmit}
         </Link>
       }

@@ -19,7 +19,7 @@ export function RescheduleForm({ mentors, app, locale, dateLocale, token }: { me
           {(app.errors as Record<string, string>)[state.code ?? "generic"] ?? app.errors.generic}
         </p>
       ) : null}
-      <button type="submit" disabled={pending} className="mt-6 inline-flex min-h-12 items-center rounded-card bg-ink px-6 font-medium text-paper hover:bg-lamp disabled:opacity-60">
+      <button type="submit" disabled={pending} className="press mt-6 inline-flex min-h-12 items-center rounded-card border border-ink bg-ink px-6 font-[650] text-paper hover:border-lamp hover:bg-lamp disabled:opacity-60">
         {pending ? app.book.submitting : app.book.rescheduleSubmit}
       </button>
     </form>

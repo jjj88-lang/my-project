@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PageHero, Section, fmt } from "@/components/ui/primitives";
+import { Out, PageHero, Section, fmt } from "@/components/ui/primitives";
 import { collegeBySlug } from "@/lib/colleges";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
 import { campusPhotos } from "@/lib/photos";
@@ -40,8 +40,8 @@ export default async function PhotoCreditsPage({ params }: LocaleParams) {
                     )}
                   </p>
                   <p className="text-muted">{p.modified === "Resized" ? t.resized : t.cropped}</p>
-                  <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-3 inline-block text-lamp">
-                    {t.source} <span aria-hidden="true">↗</span>
+                  <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="link-underline mt-1 inline-flex min-h-11 items-center gap-1.5 text-lamp">
+                    {t.source} <Out />
                   </a>
                 </div>
               </li>

@@ -23,7 +23,7 @@ export function heroPhoto(slug: string | string[], dict: Dictionary): HeroMedia 
   const { line } = photoCredit(photo, dict);
   return {
     // Decorative here: the line under the header names the place and the photographer in text.
-    image: <Image src={photo.file} alt="" fill preload sizes="(max-width: 899px) 70vw, 100vw" className="still settle object-cover" style={{ objectPosition: photo.focus }} />,
+    image: <Image src={photo.file} alt="" fill quality={60} loading="eager" fetchPriority="high" sizes="(max-width: 899px) 70vw, 100vw" className="still settle object-cover" style={{ objectPosition: photo.focus }} />,
     credit: line,
   };
 }

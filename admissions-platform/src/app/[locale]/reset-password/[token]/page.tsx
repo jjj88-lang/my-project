@@ -21,7 +21,7 @@ export default async function ResetPasswordPage({ params }: { params: Promise<{ 
         success={
           <p>
             {t.resetOk}{" "}
-            <Link href={href(locale, "/login")} className="font-medium underline underline-offset-2">
+            <Link href={href(locale, "/login")} className="tap font-medium underline underline-offset-2">
               {t.loginSubmit}
             </Link>
           </p>

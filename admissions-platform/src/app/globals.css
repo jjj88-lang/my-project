@@ -152,6 +152,8 @@ html:lang(ko) {
   }
 
   .num { font-variant-numeric: tabular-nums; }
+  /* A figure set as a headline is one thing: "$113,531", "1500–1570" and "9 of 11" never break across lines. */
+  .display.num { white-space: nowrap; }
 
   /* Text link: bone, underlined in lamp; the whole word turns lamp under a pointer. */
   .link-underline {
@@ -164,6 +166,9 @@ html:lang(ko) {
   @media (hover: hover) and (pointer: fine) {
     .link-underline:hover { color: var(--color-lamp); }
   }
+
+  /* A text link or text button that stands on its own line (not inside a sentence) takes a thumb-sized target. */
+  .tap { display: inline-block; padding-block: 0.6875rem; }
 
   /* Menu link: a hairline draws in from the left under a pointer. */
   .nav-link {
@@ -289,6 +294,11 @@ html:lang(zh-Hans) .t-place, html:lang(ko) .t-place { font-size: clamp(2.75rem, 
 .rise-word > span { display: inline-block; }
 .rise-in { display: block; clip-path: inset(-0.12em -1em -0.18em -1em); }
 .rise-in > span { display: block; }
+
+/* A page that carries the founders' contacts as its own content (the contact page) does not repeat them
+   in the footer straight below. Where :has() is missing the band simply shows twice. */
+body:has([data-own-contacts]) .footer-contacts { display: none; }
+body:has([data-own-contacts]) .footer-contacts + div { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* The progress hairline under the bar. Hidden unless the browser can tie it to scrolling (below):
    a still line would say nothing. Declared before the motion rules so they can switch it on. */
@@ -421,6 +431,8 @@ html:lang(zh-Hans) .t-place, html:lang(ko) .t-place { font-size: clamp(2.75rem, 
 .display { overflow-wrap: anywhere; }
 @media (max-width: 359px) {
   .display {
+    --text-xl: 1.375rem;
+    --text-2xl: 1.75rem;
     --text-3xl: 2.25rem;
     --text-4xl: 2.625rem;
     --text-5xl: 3.125rem;

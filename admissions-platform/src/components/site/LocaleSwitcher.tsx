@@ -29,7 +29,7 @@ export function LocaleSwitcher({ current, label, tone = "light" }: { current: Lo
             onClick={() => {
               document.cookie = `locale=${l}; path=/; max-age=31536000; samesite=lax`;
             }}
-            className={`inline-flex min-h-9 items-center px-1 ${l === current ? `${active} font-semibold underline decoration-lamp decoration-1 underline-offset-[6px]` : idle}`}
+            className={`inline-flex min-h-11 items-center px-1.5 ${l === current ? `${active} font-semibold underline decoration-lamp decoration-1 underline-offset-[6px]` : idle}`}
           >
             {localeMeta[l].short}
           </a>
