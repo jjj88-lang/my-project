@@ -1,6 +1,6 @@
 # Testing report
 
-Last run: 2026-12-20, on the committed code (after the "Blue Hour" redesign described under "Manual review"), in a Linux container with Chromium.
+Last run: 2026-12-23, on the committed code (after the second round on the "Blue Hour" design described under "Manual review"), in a Linux container with Chromium.
 
 ## Summary
 
@@ -74,6 +74,14 @@ Booking, rescheduling and cancelling a consultation; a taken time disappears for
   | Founder profile | 1.0 s | 0.00 | 363 KB |
 
   The homepage before the redesign transferred 956 KB measured the same way. The Chinese and Korean homepages are slower than the English one because each also loads its own headline face (about 110 KB for Chinese, 32 KB for Korean, on the first screen).
+- **Second round on Blue Hour (22 to 23 December 2026):** the finished site was read again screen by screen (the homepage at full size, eleven interior pages in columns) and its weakest moments fixed; `docs/DECISION_LOG.md`, entries 55 to 61, says what changed and why.
+  - *Found by reading:* ten homepage scenes in a row opening the same way, with no picture between the opening and the close; "ACCOUNTABLE" broken across two lines and "3 LANGUAGES" wrapped; an empty column under the admit-rate figure and under the questions' title; the still version of the founders scene using a third of a wide screen; group names and service names at the same size on the services page; Latin figures set thin inside Korean and Chinese headlines.
+  - *Found while checking the fixes:* the progress hairline was switched off by a rule placed after it; the bar turned grey over the sheet of bone; the still founders layout left a gap between score and name. All fixed.
+  - *Captures:* the same 56 pages as before were captured again with the Playwright CLI at 1440 and 390 pixels and compared with the previous round. Moving frames of the pinned scene and of both wide shots opening were read at 1440 by 900.
+  - *Results on the final build:* as in the summary table. The accessibility audit was also run on the Chinese and Korean homepage, pricing and services pages (0 failures), including the sheet of bone, where the deepened lamp colour measures 6:1.
+  - *Phone speed* (same slowed profile as the table below): English homepage 2.8 s and 536 KB on first load, Korean 3.0 s and 586 KB, Chinese 2.9 s and 662 KB, services 2.3 s, pricing 1.1 s, founder profile 1.0 s, college profile 2.0 s; layout shift 0.02 or less everywhere. Scrolling the whole English homepage now transfers 1,221 KB against 1,054 KB before, because of the two wide shots, which load only when reached.
+  - *Detector:* Impeccable reports nothing in `src/app` and `src/components`.
+  - *Not done:* Firefox, Safari and real phones (the answers that open downward and the scroll-linked effects were seen in Chromium only); a screen-reader pass; a fluent reader's view.
 - **Chinese and Korean typography:** headline wrapping and font weight were corrected after review (no mid-word breaks in Chinese; smaller headline sizes for both).
 - **Performance:** current figures are in the table above. No third-party requests. Lighthouse was not run; do it on the deployed site.
 - **Final screenshot pass:** found that the language links on a "not found" page under colleges, services, guides, founders or legal pages triggered a background redirect loop (the visitor saw nothing wrong; the browser logged errors). The language links are now ordinary links, and a browser test covers it.

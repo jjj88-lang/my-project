@@ -40,7 +40,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const dashboard = { href: href(locale, "/dashboard"), label: t.dashboard };
   const people = founders.map((f) => ({ name: f.name, ...f.contact }));
   return (
-    <header className="site-bar sticky top-0 z-40 border-b border-line bg-paper/85 text-ink backdrop-blur-md">
+    <header className="site-bar sticky top-0 z-40 border-b border-line bg-paper/92 text-ink backdrop-blur-md">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-card focus:bg-ink focus:px-4 focus:py-2 focus:font-semibold focus:text-paper">
         {t.skip}
       </a>
@@ -89,6 +89,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           />
         </div>
       </div>
+      <span aria-hidden="true" className="site-progress" />
     </header>
   );
 }

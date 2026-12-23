@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FinalCta } from "@/components/site/FinalCta";
-import { ButtonLink, PageHero, Section, SectionHead } from "@/components/ui/primitives";
+import { ButtonLink, PageHero, Section } from "@/components/ui/primitives";
 import { serviceMeta } from "@/content/en/services";
 import { href } from "@/i18n/config";
 import { loadLocale, pageMeta, type LocaleParams } from "@/lib/page";
@@ -28,28 +28,37 @@ export default async function ServicesPage({ params }: LocaleParams) {
           {dict.site.nav.pricing}
         </ButtonLink>
       </PageHero>
-      {/* A list to read down, not a wall of cards: each group's name set large, each service one line that is a link. */}
-      {GROUPS.map((group) => {
-        const slugs = Object.keys(serviceMeta).filter((s) => serviceMeta[s].group === group);
-        return (
-          <Section key={group} labelledBy={`services-${group}`}>
-            <SectionHead id={`services-${group}`} title={t.page.groups[group].title} body={t.page.groups[group].body} split />
-            <ul className="mt-12 border-t border-line">
-              {slugs.map((slug) => {
-                const s = t.items[slug as keyof typeof t.items];
-                return (
-                  <li key={slug} className="border-b border-line">
-                    <Link href={href(locale, `/services/${slug}`)} className="group grid gap-x-12 gap-y-1.5 py-5 sm:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] sm:items-baseline sm:py-6">
-                      <h3 className="display text-4xl transition-colors duration-200 group-hover:text-lamp sm:text-5xl">{s.name}</h3>
-                      <p className="max-w-[48ch] leading-relaxed text-muted">{s.tagline}</p>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </Section>
-        );
-      })}
+      {/* One index to read down. Each group is named by a small label that holds beside its list while the list
+          scrolls; the services themselves are the large lines, and each one is a link. Group name and service
+          name are never set at the same size. */}
+      <Section>
+        {GROUPS.map((group) => {
+          const slugs = Object.keys(serviceMeta).filter((s) => serviceMeta[s].group === group);
+          return (
+            <section key={group} aria-labelledby={`services-${group}`} className="grid gap-x-16 gap-y-6 border-t border-line py-12 first:border-t-0 first:pt-0 last:pb-0 sm:py-16 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
+              <div className="self-start lg:sticky lg:top-28">
+                <h2 id={`services-${group}`} className="kicker text-lg">
+                  {t.page.groups[group].title}
+                </h2>
+                <p className="mt-2 max-w-[30ch] leading-relaxed text-muted">{t.page.groups[group].body}</p>
+              </div>
+              <ul className="border-t border-line">
+                {slugs.map((slug) => {
+                  const s = t.items[slug as keyof typeof t.items];
+                  return (
+                    <li key={slug} className="border-b border-line">
+                      <Link href={href(locale, `/services/${slug}`)} className="group grid gap-x-12 gap-y-1.5 py-5 sm:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] sm:items-baseline sm:py-6">
+                        <h3 className="display text-4xl transition-colors duration-200 group-hover:text-lamp sm:text-5xl">{s.name}</h3>
+                        <p className="max-w-[44ch] leading-relaxed text-muted transition-colors duration-200 group-hover:text-ink/90">{s.tagline}</p>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+      </Section>
       <FinalCta locale={locale} dict={dict} title={t.page.notSure} body={t.page.notSureBody} />
     </>
   );

@@ -138,6 +138,7 @@ export function Section({
 /**
  * A section's title and, optionally, a paragraph. `split` sets them side by side across the full width,
  * title left and paragraph low on the right; `size="sub"` is for a title that sits in a narrow column.
+ * Not every section should open this way: a page of them reads as one template. See PhotoScene and `.bone`.
  */
 export function SectionHead({
   title,
@@ -146,6 +147,7 @@ export function SectionHead({
   align = "left",
   split = false,
   size = "section",
+  onPhoto = false,
   className = "",
 }: {
   eyebrow?: string;
@@ -155,6 +157,8 @@ export function SectionHead({
   align?: "left" | "center";
   split?: boolean;
   size?: "section" | "sub";
+  /** Set over a photograph: the paragraph takes the brighter text colour so it holds against the picture. */
+  onPhoto?: boolean;
   className?: string;
 }) {
   const heading = (
@@ -164,7 +168,7 @@ export function SectionHead({
       </span>
     </h2>
   );
-  const text = body ? <p className={`max-w-[52ch] text-lg leading-relaxed text-muted ${align === "center" ? "mx-auto" : ""}`}>{body}</p> : null;
+  const text = body ? <p className={`max-w-[52ch] text-lg leading-relaxed ${onPhoto ? "text-ink/90" : "text-muted"} ${align === "center" ? "mx-auto" : ""}`}>{body}</p> : null;
   if (split) {
     return (
       <div className={`grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end ${className}`}>

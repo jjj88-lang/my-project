@@ -94,7 +94,8 @@ Rules:
 
 - **Depth comes from the steps of the ground and a hairline, not from drop shadows.** Only a floating layer (the contact menu, the compare tray) takes a shadow.
 - **Lamp is an accent, never a surface for running text.** A screen that is more than a few per cent lamp is wrong.
-- **One light object per page at most.** A plate of bone with night text (`bg-ink text-paper`, class `on-light` for its focus rings) is used for the main action, for the chosen option of a control, and once on the homepage for the sample monthly report. Do not build pale panels.
+- **One sheet of bone per page at most, and it is the price list.** On the homepage and on the pricing page the prices are set on a full-width sheet of bone with night text: a document lit on the table. Put the class `bone` on the block; inside it every token turns over (the ground is bone, `ink` is night, `muted` is `#4b5058`, hairlines are `#cbc3b2`, and `lamp` deepens to `#7a4d0c`, which is 6:1 on bone and so still passes as text), which means the ordinary utilities and components work there unchanged. Do not use it for anything else, and do not build pale panels.
+- **A plate of bone** with night text (`bg-ink text-paper`, class `on-light` for its focus rings) is a different thing: an object, not a ground. It is used for the main action, for the chosen option of a control, and once on the homepage for the sample monthly report.
 - Text on a plate of bone is `paper`. Text on a photograph is `ink`, over the photograph's dark gradient.
 - Status is never shown by colour alone: every status has a word.
 - Chart colours for the two series of the College Explorer scatter are `#cd8e37` and `#5b97e3`. They were checked for contrast against `card` and for separation under colour-blind simulation; do not swap them for the tokens above.
@@ -112,6 +113,7 @@ Rules:
 - **No label above a headline.** A short lamp-coloured line (`.kicker`) is used only as the name of a list or a group of facts, never as an eyebrow over a title.
 - Running text stays near 52 to 60 characters a line. Secondary text is `muted`; primary running text is `ink`.
 - Links in text are bone with a lamp underline (`.link-underline`). Menu links draw a hairline under themselves (`.nav-link`).
+- **Latin letters and figures inside Korean and Chinese headlines keep their full weight.** The two display faces have one weight; headlines ask for 800 with `font-synthesis-weight: none`, which leaves Hangul and Hanzi exactly as drawn and sets "1:1", "SAT 1600" or "$95" beside them as heavily as in English.
 - Fonts are downloaded at build time and served from our own domain. The Korean and Chinese display faces are cut down to the characters the site sets in headlines (`npm run build-fonts`, output in `public/fonts/`); both are under the SIL Open Font License, and the licence files sit beside them. Korean and Chinese running text uses the reader's system fonts. Signed-in pages use system fonts for Korean and Chinese headlines too, because a name or an essay title someone typed can hold characters the cut-down faces lack. See `docs/LOCALIZATION.md`.
 
 ### Layout and components
@@ -124,6 +126,8 @@ Rules:
 - **Prices are a price list.** One row per package with the same three columns, so every price sits in the same right-hand column down the page.
 - Numbers appear as figures only where the order means something (the steps of a process) or the number is the fact (a score, an admit rate, a price).
 - Scenes are separated by a hairline and change scale: a title card, a ledger, a tool, a photograph.
+- **A page must not open every scene the same way.** A title on the left with a paragraph low on the right (`SectionHead split`) is the plain opening; ten of them in a row read as one template. The others: a **wide shot** (`PhotoScene`: the scene's title over a held campus photograph, full width; at most two on a page besides the opening and the close), the **sheet of bone**, a **figure set as large as the screen** (`.scene__num`, for one sourced number), and a **title in a side column that holds** while its list scrolls beside it (`lg:sticky`).
+- **A group's name and the items in it are never the same size.** Where the items are the large lines (the services index), the group is named by a small lamp label that holds beside its list.
 - Every page ends with the closing scene (`FinalCta`) and then the footer, which opens with the three founders' names, phone numbers and email addresses.
 - The bar across the top is clear over the first screen and takes a ground once the page moves. It carries the booking link at every width, and the language switcher from 768px.
 
@@ -134,6 +138,7 @@ The repository's `.claude/skills/` folder holds four design skills (see its `REA
 ### Photography
 
 - **Campuses are held dark.** Every campus photograph is shown with the `.still` treatment (darker, lower saturation) under a night gradient, so type can sit on it and photographs from different days and cameras belong together. The line that names the place, the photographer and the licence says so: "Shown darkened and cropped."
+- **Wide shots inside a page** (`PhotoScene`) follow the same rules and carry their credit line under the words. The homepage has two: a Cornell building behind the Cornell admit-rate figure, and another university's hall at sunset above the list of what every college costs. The picture should belong to what the scene says.
 - **The first photograph a visitor sees is not a named university building.** The homepage opens on a waterfall. A tower or a hall as the opening picture reads as that university's own page.
 - **Founders:** their own photographs, in colour with the saturation calmed (`.portrait`), in a 4:5 frame with square corners. A founder without an approved photograph is shown by their published score in title-card type, never by a placeholder face, a monogram or a "photo coming soon" line.
 - Campus photographs come from Wikimedia Commons under public-domain, CC0, CC BY or CC BY-SA licences only. Every photograph is listed on the `/photo-credits` page with its author, licence, source link and the changes we made (cropped, resized and darkened), which is what those licences require. The list lives in `src/data/campus-photos.json`; a photograph that is not in that file must not be added to `public/images/campus/`.
@@ -147,6 +152,9 @@ One authored sequence, and quiet feedback everywhere else. All of it is CSS; no 
 - **The homepage opening:** the photograph settles, the title rises word by word behind a mask, and as the visitor scrolls the next sheet rises over the held photograph.
 - **The founders scene:** where the browser can tie an animation to scrolling, the stage holds still for three screens while each founder's portrait, score and city play in turn. Everywhere else the three are set one under another.
 - **Page titles** rise word by word once, when the page opens (`Rise`). **Scene titles** rise into their mask as they scroll into view. Held photographs drift slightly inside their frame.
+- **A wide shot opens** from an inset frame to the full width as it comes up the screen, and the figure set over it rises from under its baseline. Both are tied to scrolling.
+- **A lamp hairline under the bar** fills from the left as the visitor moves down the page. It is shown only where the browser can tie it to scrolling.
+- **An answer opens downward** out of its question and closes faster than it opens (where the browser can animate to an element's natural height; elsewhere it simply opens). **Bars in a chart** move to their new length when the visitor changes the question.
 - **Feedback:** a pressed control shrinks to 97%; hover changes colour or draws a hairline and never moves the element under the pointer; menus fade up in about 0.2 seconds; nothing bounces.
 - Tools and forms (booking, the College Explorer, the dashboards) have no entrance animation: they are there when the page is.
 - **The finished, still page is the default.** Every animation sits inside `prefers-reduced-motion: no-preference`, and the scroll-driven ones inside a check for browser support, so a visitor who asked for reduced motion, or whose browser lacks scroll-driven animations, sees the complete page with nothing hidden. Content never depends on JavaScript to become visible.

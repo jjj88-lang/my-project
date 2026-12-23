@@ -56,7 +56,8 @@ html:lang(zh-Hans) .site-close h2,
 html:lang(ko) .site-close h2 {
   max-width: 14em;
   font-size: clamp(2.4rem, 6.4vw, 5.25rem);
-  font-weight: 400;
+  font-weight: 800;
+  font-synthesis-weight: none;
   line-height: 1.12;
   letter-spacing: 0;
   text-transform: none;

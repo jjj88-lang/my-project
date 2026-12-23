@@ -103,11 +103,9 @@ export function CostExplorer({
               >
                 <span className="truncate font-[650] transition-colors duration-150 group-hover:text-lamp">{r.name}</span>
                 <span className="relative order-3 col-span-2 block h-3 sm:order-none sm:col-span-1 sm:h-3.5">
-                  <span className="absolute inset-y-0 left-0 bg-ink/20 transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${r.sticker ? (r.sticker / max) * 100 : 0}%` }} />
-                  <span
-                    className="absolute inset-y-0 left-0 bg-ink transition-[width] duration-500 ease-out motion-reduce:transition-none"
-                    style={{ width: `${net ? Math.max(1.5, (net / max) * 100) : 0}%` }}
-                  />
+                  {/* Both bars are full width and scaled from the left, so a change of income moves them without re-laying out the row. */}
+                  <span className="bar absolute inset-0 origin-left bg-ink/20" style={{ transform: `scaleX(${r.sticker ? r.sticker / max : 0})` }} />
+                  <span className="bar absolute inset-0 origin-left bg-ink" style={{ transform: `scaleX(${net ? Math.max(0.015, net / max) : 0})` }} />
                 </span>
                 <span className="flex items-baseline justify-end gap-2 sm:min-w-[11.5rem] sm:gap-3">
                   <span className="num text-lg font-semibold">

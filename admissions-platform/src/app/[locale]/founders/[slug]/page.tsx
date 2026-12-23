@@ -58,7 +58,7 @@ export default async function FounderPage({ params }: Params) {
         <Link href={href(locale, "/founders")} className="link-underline inline-block py-2 text-sm font-semibold">
           {t.allFounders}
         </Link>
-        <div className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] md:items-end">
+        <div className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-end">
           <div>
             {f.photo ? (
               <p className="display t-figure num text-lamp">
@@ -77,7 +77,7 @@ export default async function FounderPage({ params }: Params) {
               <ContactLines person={{ name: f.name, ...f.contact }} callLabel={dict.site.contact.call} emailLabel={dict.site.contact.email} />
             </div>
           </div>
-          <FounderPortrait founder={f} preload sizes="(min-width: 768px) 30vw, 90vw" className="w-full max-w-sm md:justify-self-end" />
+          <FounderPortrait founder={f} preload sizes="(min-width: 768px) 36vw, 90vw" className="w-full max-w-sm md:max-w-[30rem] md:justify-self-end" />
         </div>
         <p className="mt-12 sm:mt-16">
           <span className="kicker block">{t.from}</span>
@@ -87,14 +87,28 @@ export default async function FounderPage({ params }: Params) {
 
       <Section>
         <div className="grid gap-x-16 gap-y-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <div className="prose-x space-y-6 text-lg leading-relaxed">
-            {p.bio.map((para) => (
-              <p key={para.slice(0, 32)}>{para}</p>
-            ))}
-            <h2>{t.outside}</h2>
-            <p>{p.outside}</p>
+          <div>
+            <div className="prose-x space-y-6 text-lg leading-relaxed [&>p:first-child]:text-[1.4375rem] [&>p:first-child]:leading-[1.5] [&>p:first-child]:text-ink">
+              {p.bio.map((para) => (
+                <p key={para.slice(0, 32)}>{para}</p>
+              ))}
+              <h2>{t.outside}</h2>
+              <p>{p.outside}</p>
+            </div>
+            {/* The story leads straight to what this founder can do for a student. */}
+            <div className="mt-14 max-w-[68ch]">
+              <h2 className="kicker">{t.helpsWith}</h2>
+              <ul className="mt-3 border-t border-line">
+                {p.helps.map((h) => (
+                  <li key={h} className="border-b border-line py-3.5 text-lg">
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <aside className="space-y-12">
+          {/* Short enough to hold beside the story while it scrolls. */}
+          <aside className="space-y-12 self-start lg:sticky lg:top-28">
             <div>
               <h2 className="kicker">{t.quickFacts}</h2>
               <dl className="mt-3 border-t border-line">
@@ -129,16 +143,6 @@ export default async function FounderPage({ params }: Params) {
                 ))}
               </ul>
               <p className="mt-4 max-w-[52ch] text-xs leading-relaxed text-muted">{t.admittedNote}</p>
-            </div>
-            <div>
-              <h2 className="kicker">{t.helpsWith}</h2>
-              <ul className="mt-3 border-t border-line">
-                {p.helps.map((h) => (
-                  <li key={h} className="border-b border-line py-3">
-                    {h}
-                  </li>
-                ))}
-              </ul>
             </div>
           </aside>
         </div>

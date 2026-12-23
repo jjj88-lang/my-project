@@ -1,0 +1,131 @@
+/*
+ * A scene: a campus photograph held dark across the full width, with a section's title set over it.
+ * It breaks a long run of text the way a film cuts to a wide shot. The close at the foot of a page
+ * (close.css) is the same device with a button.
+ */
+.scene {
+  --scene-from: var(--color-paper);
+  --scene-to: var(--color-paper);
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: min(78svh, 720px);
+  padding: clamp(110px, 18vh, 200px) 0 clamp(22px, 4vh, 44px);
+  overflow: clip;
+  isolation: isolate;
+}
+.scene--tall {
+  min-height: min(100svh, 940px);
+}
+.scene__pic {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.scene__pic img {
+  object-fit: cover;
+  filter: brightness(0.54) contrast(1.08) saturate(0.66);
+}
+/* The dusk over the picture: out of the section above, and down into the ground the words continue on. */
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--scene-from) 0%, rgb(9 12 17 / 0) 24%),
+    linear-gradient(180deg, rgb(9 12 17 / 0) 26%, rgb(9 12 17 / 0.78) 76%, var(--scene-to) 100%),
+    rgb(13 27 56 / 0.3);
+}
+/* After a sheet of bone the picture starts on a hard cut, with only enough shade for the words. */
+.scene--cut::before {
+  background:
+    linear-gradient(180deg, rgb(9 12 17 / 0.5) 0%, rgb(9 12 17 / 0.12) 34%),
+    linear-gradient(180deg, rgb(9 12 17 / 0) 30%, rgb(9 12 17 / 0.8) 78%, var(--scene-to) 100%),
+    rgb(13 27 56 / 0.3);
+}
+.scene__words {
+  display: grid;
+  gap: clamp(28px, 5vh, 56px);
+}
+.scene__credit {
+  max-width: 46rem;
+  color: rgb(239 233 221 / 0.72);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+
+/* One sourced figure, set as large as the screen allows. */
+.scene__figure {
+  display: grid;
+  gap: 18px clamp(28px, 4vw, 72px);
+  align-items: end;
+}
+.scene__num {
+  color: var(--color-lamp);
+  font-family: var(--font-display);
+  font-size: min(46vw, 40svh);
+  font-weight: 800;
+  line-height: 0.74;
+  letter-spacing: -0.012em;
+  font-variant-numeric: tabular-nums;
+}
+.scene__note {
+  display: grid;
+  gap: 8px;
+  max-width: 30rem;
+  padding-bottom: 0.4rem;
+}
+.scene__note > p:first-child {
+  color: rgb(239 233 221 / 0.92);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.scene__note > p:last-child {
+  color: rgb(239 233 221 / 0.72);
+  font-size: 0.75rem;
+}
+@media (min-width: 900px) {
+  .scene__figure {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .scene__num {
+    font-size: min(31vw, 46svh);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The picture opens from a frame to the full width as the scene comes up the screen. */
+    .scene__pic {
+      animation: scene-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    /* The figure comes up from under its own baseline. */
+    .scene__num > span {
+      display: inline-block;
+      animation: scene-figure linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 110%;
+    }
+  }
+}
+.scene__num {
+  /* a mask for the rise above; wide enough that the percent sign is never shaved */
+  clip-path: inset(-0.1em -0.2em -0.06em -0.2em);
+}
+@keyframes scene-open {
+  from {
+    clip-path: inset(16% 8% 0 8%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes scene-figure {
+  from {
+    transform: translateY(46%);
+    opacity: 0.2;
+  }
+}

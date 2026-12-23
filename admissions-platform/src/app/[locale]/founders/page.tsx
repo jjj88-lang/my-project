@@ -32,9 +32,9 @@ export default async function FoundersPage({ params }: LocaleParams) {
                   <span className="kicker block">{t.from}</span>
                   <span className="display t-place mt-2 block">{p.origin}</span>
                 </p>
-                <div className="mt-10 grid gap-x-16 gap-y-10 md:mt-14 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
-                  <Link href={href(locale, `/founders/${f.slug}`)} className="block w-full max-w-sm md:order-2 md:justify-self-end" aria-hidden="true" tabIndex={-1}>
-                    <FounderPortrait founder={f} preload={i === 0} sizes="(min-width: 768px) 30vw, 90vw" />
+                <div className="mt-10 grid gap-x-16 gap-y-10 md:mt-14 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+                  <Link href={href(locale, `/founders/${f.slug}`)} className="block w-full max-w-sm md:order-2 md:max-w-[30rem] md:justify-self-end" aria-hidden="true" tabIndex={-1}>
+                    <FounderPortrait founder={f} preload={i === 0} sizes="(min-width: 768px) 36vw, 90vw" />
                   </Link>
                   <div>
                     {f.photo ? (

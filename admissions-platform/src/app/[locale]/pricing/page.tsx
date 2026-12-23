@@ -26,17 +26,19 @@ export default async function PricingPage({ params }: LocaleParams) {
           {dict.site.nav.book}
         </ButtonLink>
       </PageHero>
+      {/* The price list is this page's sheet of bone, as on the homepage: every figure lit, in plain sight.
+          Each group opens with its name set large, then one row per package. */}
+      <div className="bone bg-paper text-ink">
       {pricingStatus.approved ? null : (
-        <div role="note" className="border-t border-line">
-          <p className="container-x py-4 text-sm text-lamp">{t.proposedBanner}</p>
+        <div role="note" className="border-b border-line">
+          <p className="container-x py-4 text-sm font-semibold text-lamp">{t.proposedBanner}</p>
         </div>
       )}
-      {/* A price list: each group opens with its name set large, then one row per package. */}
-      {ORDER.map((group) => {
+      {ORDER.map((group, gi) => {
         const list = packages.filter((p) => p.group === group);
         const g = t.groups[group];
         return (
-          <Section key={group} labelledBy={`pricing-${group}`} className="!pb-6 sm:!pb-10">
+          <Section key={group} labelledBy={`pricing-${group}`} className={`!pb-6 sm:!pb-10 ${gi === 0 ? "!border-t-0" : ""}`}>
             <SectionHead id={`pricing-${group}`} title={g.title} body={g.body} split />
             <div className="mt-10 border-b border-line sm:mt-14">
               {list.map((pkg) => (
@@ -47,6 +49,7 @@ export default async function PricingPage({ params }: LocaleParams) {
         );
       })}
       <p className="container-x pb-20 pt-2 text-sm text-muted sm:pb-28">{t.currencyNote}</p>
+      </div>
 
       <Section tone="paper-2" labelledBy="pricing-policies">
         <SectionHead id="pricing-policies" title={t.policies.title} />

@@ -212,6 +212,22 @@ html:lang(ko) {
   .still { filter: brightness(0.62) contrast(1.08) saturate(0.72); }
   /* A portrait keeps its light; only the colour is calmed so two different photographs sit together. */
   .portrait { filter: saturate(0.82) contrast(1.04); }
+
+  /* A sheet of bone on the night page: a document lit on the table. Inside it every token turns over,
+     so the same utilities and components read correctly without a second set: the ground is bone, ink is
+     night, and the lamp deepens to an amber that still passes as text (6:1 on bone). One per page. */
+  .bone {
+    --color-paper: #efe9dd;
+    --color-paper-2: #e7e0d2;
+    --color-card: #e7e0d2;
+    --color-sage: #ded6c6;
+    --color-line: #cbc3b2;
+    --color-ink: #090c11;
+    --color-muted: #4b5058;
+    --color-lamp: #7a4d0c;
+    --color-lamp-600: #5f3b07;
+    color-scheme: light;
+  }
 }
 
 /*
@@ -247,8 +263,10 @@ html:lang(zh-Hans) .display, html:lang(ko) .display {
   --text-7xl: 4.25rem;
   --text-8xl: 5.5rem;
 }
-html:lang(zh-Hans) .display { font-weight: 400; }
-html:lang(ko) .display { font-weight: 400; }
+/* The Korean and Chinese display faces have one weight, already heavy. Asking for 800 with synthesis off leaves
+   them exactly as drawn and gives the Latin letters and figures inside the same headline ("1:1", "SAT 1600", "$95")
+   the weight they have in English, instead of a thin 400 beside heavy Hangul or Hanzi. */
+html:lang(zh-Hans) .display, html:lang(ko) .display { font-weight: 800; font-synthesis-weight: none; }
 /* Text a visitor typed (a name, an essay title) can hold characters the cut-down display faces lack, so inside
    the signed-in pages Korean and Chinese headlines use the system face throughout instead of mixing two. */
 html:lang(zh-Hans) .plain-cjk { --font-display: var(--font-sofia), "Trailmark Display Fallback", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
@@ -271,6 +289,19 @@ html:lang(zh-Hans) .t-place, html:lang(ko) .t-place { font-size: clamp(2.75rem, 
 .rise-word > span { display: inline-block; }
 .rise-in { display: block; clip-path: inset(-0.12em -1em -0.18em -1em); }
 .rise-in > span { display: block; }
+
+/* The progress hairline under the bar. Hidden unless the browser can tie it to scrolling (below):
+   a still line would say nothing. Declared before the motion rules so they can switch it on. */
+.site-progress {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-lamp);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
 
 /*
  * Motion. Everything above is the finished state; a visitor who asked for reduced motion, or whose
@@ -310,6 +341,31 @@ html:lang(zh-Hans) .t-place, html:lang(ko) .t-place { font-size: clamp(2.75rem, 
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
     }
+    /* A lamp-coloured hairline under the bar shows how far down a long page the visitor is. */
+    .site-progress {
+      display: block;
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* A bar in a chart moves to its new length when the question changes. */
+  .bar { transition: transform 0.5s var(--ease-out); }
+
+  /* An answer opens downward out of its question; it closes faster than it opens. */
+  @supports selector(::details-content) {
+    .faq-item { interpolate-size: allow-keywords; }
+    .faq-item::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      opacity: 0;
+      transition: block-size 0.2s var(--ease-out), opacity 0.14s ease, content-visibility 0.2s allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+      transition-duration: 0.34s, 0.26s, 0.34s;
+    }
   }
 }
 
@@ -317,15 +373,17 @@ html:lang(zh-Hans) .t-place, html:lang(ko) .t-place { font-size: clamp(2.75rem, 
 @keyframes rise-in { from { transform: translateY(70%); opacity: 0; } }
 @keyframes settle { from { transform: scale(1.07); opacity: 0.2; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes drift { from { transform: translateY(-4%) scale(1.1); } to { transform: translateY(4%) scale(1.1); } }
 @keyframes bar-ground {
   from { background-color: rgb(9 12 17 / 0); border-color: rgb(38 45 55 / 0); backdrop-filter: blur(0); }
-  to { background-color: rgb(9 12 17 / 0.82); border-color: rgb(38 45 55 / 1); backdrop-filter: blur(14px); }
+  to { background-color: rgb(9 12 17 / 0.92); border-color: rgb(38 45 55 / 1); backdrop-filter: blur(14px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .press:active { transform: none; }
 }
+
 
 @media print {
   header, footer, .no-print { display: none !important; }
@@ -349,7 +407,8 @@ html:lang(zh-Hans) .t-place, html:lang(ko) .t-place { font-size: clamp(2.75rem, 
   }
   html:lang(zh-Hans) .tab-title, html:lang(ko) .tab-title {
     font-size: 2.125rem;
-    font-weight: 400;
+    font-weight: 800;
+    font-synthesis-weight: none;
     line-height: 1.18;
     letter-spacing: 0;
     text-transform: none;

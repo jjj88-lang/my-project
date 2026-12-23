@@ -17,6 +17,7 @@ import { FirstSessionPicker } from "./FirstSessionPicker";
 import { Journey } from "./Journey";
 import { ServiceTabs } from "./ServiceTabs";
 import { Island } from "@/components/site/Island";
+import { PhotoScene } from "@/components/site/PhotoScene";
 import "./scenes.css";
 
 type P = { locale: Locale; dict: Dictionary };
@@ -114,11 +115,12 @@ export function ProofSection({ locale, dict }: P) {
   return (
     <Section labelledBy="home-proof">
       <SectionHead id="home-proof" title={t.title} body={t.body} split />
-      <ul className="mt-14 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Four plain statements, two by two: large enough to read as claims, not as a row of small cards. */}
+      <ul className="mt-14 grid gap-x-16 sm:grid-cols-2">
         {t.items.map((it) => (
-          <li key={it.title} className="border-t border-line pb-9 pt-5">
-            <h3 className="display text-4xl">{it.title}</h3>
-            <p className="mt-3 max-w-[40ch] leading-relaxed text-muted">{it.body}</p>
+          <li key={it.title} className="grid gap-x-8 gap-y-3 border-t border-line pb-10 pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-baseline">
+            <h3 className="display text-5xl">{it.title}</h3>
+            <p className="max-w-[40ch] leading-relaxed text-muted">{it.body}</p>
           </li>
         ))}
       </ul>
@@ -164,7 +166,8 @@ export function PricingSection({ locale, dict }: P) {
   const t = dict.home.pricing;
   const pt = dict.pricing;
   return (
-    <Section labelledBy="home-pricing">
+    // The price list is the page's one sheet of bone: a document lit on the table, every figure in plain sight.
+    <Section labelledBy="home-pricing" className="bone">
       <SectionHead id="home-pricing" title={t.title} body={t.body} split />
       {/* A price list, not a row of look-alike cards: name, what you get, the figure. */}
       <ul className="mt-14 border-t border-line">
@@ -217,24 +220,31 @@ export function WhySection({ locale, dict }: P) {
     { title: `${t.languages.stat} ${t.languages.title}`, body: t.languages.body },
   ];
   return (
-    <Section tone="paper-2" labelledBy="home-why">
-      <SectionHead id="home-why" title={t.title} body={t.body} split />
-      <div className="mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        {/* One sourced figure, set as large as a score. */}
-        <div>
-          <p className="display t-figure num text-lamp">{fmt(t.rate.stat, values)}</p>
-          <p className="mt-5 max-w-[34ch] leading-relaxed text-ink/85">{fmt(t.rate.body, values)}</p>
-          <p className="mt-2 text-xs text-muted">{t.rate.source}</p>
+    <section aria-labelledby="home-why" className="bg-paper-2 text-ink">
+      {/* A wide shot of the campus the figure is about, straight after the sheet of bone: a hard cut. */}
+      <PhotoScene photo="cornell-2" dict={dict} cut tall to="paper-2">
+        <SectionHead id="home-why" title={t.title} body={t.body} split onPhoto />
+        {/* One sourced figure, set as large as the screen allows. */}
+        <div className="scene__figure">
+          <p className="scene__num">
+            <span>{fmt(t.rate.stat, values)}</span>
+          </p>
+          <div className="scene__note">
+            <p>{fmt(t.rate.body, values)}</p>
+            <p>{t.rate.source}</p>
+          </div>
         </div>
+      </PhotoScene>
+      <div className="container-x pb-20 pt-10 sm:pb-28">
         <ul className="border-t border-line">
           {reasons.map((r) => (
-            <li key={r.title} className="grid gap-x-10 gap-y-2 border-b border-line py-6 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:items-baseline">
+            <li key={r.title} className="grid gap-x-12 gap-y-3 border-b border-line py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline">
               <div>
-                <h3 className="display text-4xl">{r.title}</h3>
-                {r.meta ? <p className="num mt-1 text-sm font-semibold text-lamp">{r.meta}</p> : null}
+                <h3 className="display text-5xl">{r.title}</h3>
+                {r.meta ? <p className="num mt-1.5 text-sm font-semibold text-lamp">{r.meta}</p> : null}
               </div>
               <div>
-                <p className="max-w-[52ch] leading-relaxed text-ink/85">{r.body}</p>
+                <p className="max-w-[52ch] text-lg leading-relaxed text-ink/85">{r.body}</p>
                 {r.link ? (
                   <Link href={r.link.href} className="link-underline mt-1 inline-block py-2 font-semibold">
                     {r.link.label}
@@ -245,7 +255,7 @@ export function WhySection({ locale, dict }: P) {
           ))}
         </ul>
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -389,19 +399,24 @@ export function CostSection({ locale, dict }: P) {
     byIncome: c.cost.netPriceByIncome ?? {},
   }));
   return (
-    <Section tone="paper-2" labelledBy="home-cost">
-      <SectionHead id="home-cost" title={t.title} body={t.body} split />
-      <Island
-        name="CostExplorer"
-        component={CostExplorer}
-        props={{
-          rows,
-          brackets: Object.entries(income).map(([key, label]) => ({ key, label })),
-          labels: { income: t.incomeLabel, net: t.net, sticker: t.sticker, showAll: t.showAll, showFewer: t.showFewer, none: dict.site.common.notPublished },
-        }}
-      />
-      <p className="mt-5 max-w-[60ch] text-xs leading-relaxed text-muted">{fmt(t.note, { costYear: dataLabels.costAcademicYear ?? "" })}</p>
-    </Section>
+    <section aria-labelledby="home-cost" className="bg-paper-2 text-ink">
+      {/* The second wide shot, two thirds of the way down: another campus, because the list below is all of them. */}
+      <PhotoScene photo="washu" dict={dict} to="paper-2">
+        <SectionHead id="home-cost" title={t.title} body={t.body} split onPhoto />
+      </PhotoScene>
+      <div className="container-x pb-20 sm:pb-28">
+        <Island
+          name="CostExplorer"
+          component={CostExplorer}
+          props={{
+            rows,
+            brackets: Object.entries(income).map(([key, label]) => ({ key, label })),
+            labels: { income: t.incomeLabel, net: t.net, sticker: t.sticker, showAll: t.showAll, showFewer: t.showFewer, none: dict.site.common.notPublished },
+          }}
+        />
+        <p className="mt-5 max-w-[60ch] text-xs leading-relaxed text-muted">{fmt(t.note, { costYear: dataLabels.costAcademicYear ?? "" })}</p>
+      </div>
+    </section>
   );
 }
 
@@ -526,7 +541,7 @@ export function FaqSection({ locale, dict }: P) {
   return (
     <Section labelledBy="home-faq">
       <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div>
+        <div className="self-start lg:sticky lg:top-28">
           <SectionHead id="home-faq" title={t.title} size="sub" />
           <ButtonLink href={href(locale, "/faq")} variant="ghost" className="mt-8">
             {t.cta}
