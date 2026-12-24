@@ -59,7 +59,7 @@ export default async function DataMethodologyPage({ params }: LocaleParams) {
           </div>
         </div>
       </Section>
-      <Blocks blocks={t.blocks} />
+      <Blocks blocks={t.blocks} dict={dict} />
     </>
   );
 }

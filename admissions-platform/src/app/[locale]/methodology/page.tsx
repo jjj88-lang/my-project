@@ -26,7 +26,8 @@ export default async function MethodologyPage({ params }: LocaleParams) {
           {dict.site.nav.pricing}
         </ButtonLink>
       </PageHero>
-      <Blocks blocks={t.blocks} />
+      {/* "Six areas, one student" opens on a wide shot, half-way down the page. */}
+      <Blocks blocks={t.blocks} dict={dict} scenes={{ 1: "mit" }} />
       <FinalCta locale={locale} dict={dict} />
     </>
   );

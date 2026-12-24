@@ -3,7 +3,8 @@
  * Craft check: things a screenshot review misses because they happen at one width, in one language, on one page.
  * Against a running site it opens every public page in three languages at four widths and measures:
  *
- *   breaks  a word broken across two lines inside a headline, or a figure ("$113,531", "1500–1570") split in two
+ *   breaks  a word broken across two lines inside a headline, a figure ("$113,531", "1500–1570") split in two,
+ *           or a full stop or comma stranded on a line of its own (the Chinese case)
  *   uneven  two columns side by side on a wide screen where one is much shorter and is not held in place (lg:sticky)
  *   tiny    text set smaller than 11px
  *   long    running text averaging more than 92 characters a line
@@ -60,6 +61,33 @@ function probe(width) {
         const lines = new Set([...range.getClientRects()].filter((r) => r.width > 0.5).map((r) => Math.round(r.top / 4)));
         if (lines.size > 1) out.breaks.push(`${m[0]} in ${name(h)}`);
       }
+    }
+  }
+
+  // 1b. A line of a headline that is nothing but punctuation: a full stop or comma stranded on a line of its own.
+  //     (Chinese has no spaces, so the word test above cannot see this.)
+  const ONLY_MARKS = /^[\s。，、！？：；.,!?:;…]+$/;
+  for (const h of document.querySelectorAll(".display, h1, h2, h3, .tab-title, .home-title, .home-beat__place")) {
+    if (!visible(h) || inClosedDetails(h)) continue;
+    const lines = new Map();
+    const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement.closest(".sr-only")) continue;
+      const text = node.nodeValue;
+      for (let i = 0; i < text.length; i++) {
+        const range = document.createRange();
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const rect = range.getClientRects()[0];
+        if (!rect || rect.width < 0.5) continue;
+        const line = Math.round(rect.bottom / 6);
+        lines.set(line, (lines.get(line) ?? "") + text[i]);
+      }
+    }
+    if (lines.size < 2) continue;
+    for (const line of lines.values()) {
+      if (line.trim() && ONLY_MARKS.test(line)) out.breaks.push(`"${line.trim()}" alone on a line in ${name(h)}: ${h.textContent.trim().slice(0, 24)}`);
     }
   }
 

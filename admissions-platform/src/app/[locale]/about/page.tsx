@@ -26,7 +26,8 @@ export default async function AboutPage({ params }: LocaleParams) {
           {dict.site.nav.pricing}
         </ButtonLink>
       </PageHero>
-      <Blocks blocks={t.blocks} />
+      {/* "Small on purpose, for now" opens on the falls the homepage opens on: where the trail starts. */}
+      <Blocks blocks={t.blocks} dict={dict} scenes={{ 2: "cornell-4" }} />
       <FinalCta locale={locale} dict={dict} />
     </>
   );

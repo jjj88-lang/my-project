@@ -26,7 +26,8 @@ export default async function StudentsPage({ params }: LocaleParams) {
           {dict.site.nav.pricing}
         </ButtonLink>
       </PageHero>
-      <Blocks blocks={t.blocks} />
+      {/* "Things we wish someone had told us" opens on a wide shot. */}
+      <Blocks blocks={t.blocks} dict={dict} scenes={{ 1: "duke" }} />
       <FinalCta locale={locale} dict={dict} />
     </>
   );

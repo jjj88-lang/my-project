@@ -26,7 +26,7 @@ export default async function HowItWorksPage({ params }: LocaleParams) {
           {dict.site.nav.pricing}
         </ButtonLink>
       </PageHero>
-      <Blocks blocks={t.blocks} />
+      <Blocks blocks={t.blocks} dict={dict} />
       <FinalCta locale={locale} dict={dict} />
     </>
   );

@@ -26,7 +26,8 @@ export default async function ParentsPage({ params }: LocaleParams) {
           {dict.site.nav.pricing}
         </ButtonLink>
       </PageHero>
-      <Blocks blocks={t.blocks} />
+      {/* "What you can see, and what stays your child's" opens on a wide shot, half-way down the page. */}
+      <Blocks blocks={t.blocks} dict={dict} scenes={{ 3: "yale" }} />
       <FinalCta locale={locale} dict={dict} />
     </>
   );

@@ -1,6 +1,6 @@
 # Testing report
 
-Last run: 2026-12-23, on the committed code (after the third round on the "Blue Hour" design described under "Manual review"), in a Linux container with Chromium.
+Last run: 2026-12-24, on the committed code (after the fourth round on the "Blue Hour" design described under "Manual review"), in a Linux container with Chromium.
 
 ## Summary
 
@@ -103,6 +103,12 @@ Booking, rescheduling and cancelling a consultation; a taken time disappears for
   | Founder profile | 1.0 s | 1.0 s | 365 KB | 359 KB |
 
   Scrolling the whole English homepage transfers 873 KB, against 1,221 KB in round two.
+- **Fourth round: the narrative pages (24 December 2026).** The seven pages built from content blocks were given a form per kind of block and one wide shot each on the five longer ones (`docs/DECISION_LOG.md`, entries 69 to 72).
+  - *Read:* each of the seven at 1440 and 390 pixels in English; the about page in Chinese and the international page in Korean at both widths; three Chinese pages on a phone after the line-breaking change.
+  - *Found by reading:* in Chinese on a phone, a full stop and a comma each alone on a line in two headlines of the about page, one of them the page's title. Cause and fix are in entry 71. The craft check was extended to look for a headline line that is only punctuation; run against the old rule re-created in the browser it reports both, and against the new one none.
+  - *Found by the craft check:* one of this round's new headlines ("manufactured") broke inside the word at 320 pixels. Fixed before commit.
+  - *Results on the final build:* as in the summary table; the accessibility audit was also run on eight Chinese and Korean pages at 1280 pixels and three at 390, 0 failures.
+  - *Not done:* a fluent reader's view of where Chinese headlines now break; Firefox, Safari and real phones; a screen-reader pass.
 - **Chinese and Korean typography:** headline wrapping and font weight were corrected after review (no mid-word breaks in Chinese; smaller headline sizes for both).
 - **Performance:** current figures are in the table above. No third-party requests. Lighthouse was not run; do it on the deployed site.
 - **Final screenshot pass:** found that the language links on a "not found" page under colleges, services, guides, founders or legal pages triggered a background redirect loop (the visitor saw nothing wrong; the browser logged errors). The language links are now ordinary links, and a browser test covers it.

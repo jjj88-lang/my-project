@@ -26,7 +26,8 @@ export default async function InternationalPage({ params }: LocaleParams) {
           {dict.site.nav.pricing}
         </ButtonLink>
       </PageHero>
-      <Blocks blocks={t.blocks} />
+      {/* "Support built for applicants abroad" opens on a wide shot. */}
+      <Blocks blocks={t.blocks} dict={dict} scenes={{ 1: "nyu" }} />
       <FinalCta locale={locale} dict={dict} />
     </>
   );

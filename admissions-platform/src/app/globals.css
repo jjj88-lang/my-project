@@ -256,8 +256,6 @@ html:lang(zh-Hans) .display, html:lang(ko) .display {
   text-transform: none;
   letter-spacing: 0;
   line-height: 1.14;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
   --text-lg: 1.25rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.625rem;
@@ -268,6 +266,12 @@ html:lang(zh-Hans) .display, html:lang(ko) .display {
   --text-7xl: 4.25rem;
   --text-8xl: 5.5rem;
 }
+/* Korean has spaces, so a headline breaks between words and never inside one. Chinese has none: it breaks between
+   characters, with the strict rule that keeps a comma or full stop from starting a line. (Treating Chinese like
+   Korean kept whole clauses together, and when a clause was one character too long for a phone the full stop
+   was left alone on a line of its own.) */
+html:lang(ko) .display { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(zh-Hans) .display { word-break: normal; overflow-wrap: normal; line-break: strict; }
 /* The Korean and Chinese display faces have one weight, already heavy. Asking for 800 with synthesis off leaves
    them exactly as drawn and gives the Latin letters and figures inside the same headline ("1:1", "SAT 1600", "$95")
    the weight they have in English, instead of a thin 400 beside heavy Hangul or Hanzi. */
@@ -429,6 +433,7 @@ body:has([data-own-contacts]) .footer-contacts + div { margin-top: 0; padding-to
    ("EXTRACURRICULARS", "INTERNATIONAL") can be wider than the screen. Cut the steps down a size,
    and let a word break as a last resort instead of pushing the page sideways. */
 .display { overflow-wrap: anywhere; }
+html:lang(zh-Hans) .display { overflow-wrap: normal; }
 @media (max-width: 359px) {
   .display {
     --text-xl: 1.375rem;
